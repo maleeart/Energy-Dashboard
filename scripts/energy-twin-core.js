@@ -1396,7 +1396,9 @@
         if (saved) {
           const custom = JSON.parse(saved);
           Object.entries(custom).forEach(([wid, pos]) => {
-            if (this.water[wid]) {
+            if (!this.water[wid]) {
+              this.water[wid] = { ...pos };
+            } else {
               const x = Number(pos.x);
               const z = Number(pos.z);
               if (!isNaN(x)) this.water[wid].x = x;
@@ -1423,7 +1425,9 @@
         } catch (_) {}
 
         Object.entries(waterMap).forEach(([wid, pos]) => {
-          if (this.water[wid]) {
+          if (!this.water[wid]) {
+            this.water[wid] = { ...pos };
+          } else {
             if (pos.x !== undefined && !isNaN(Number(pos.x))) this.water[wid].x = Number(pos.x);
             if (pos.z !== undefined && !isNaN(Number(pos.z))) this.water[wid].z = Number(pos.z);
             if (pos.width !== undefined && !isNaN(Number(pos.width))) this.water[wid].width = Number(pos.width);
@@ -1440,6 +1444,44 @@
         console.error('Failed to save custom water:', e);
         return false;
       }
+    },
+
+    addWater(presetKey = 'pond', x = 0, z = 0, width = null, depth = null) {
+      if (!this.water) this.water = JSON.parse(JSON.stringify(this.defaultWater));
+      let nextIdx = 1;
+      while (this.water[`POND_CUSTOM_${nextIdx}`]) {
+        nextIdx++;
+      }
+      const newId = `POND_CUSTOM_${nextIdx}`;
+      const defW = width || (presetKey === 'large' ? 45 : (presetKey === 'small' ? 20 : 30));
+      const defD = depth || (presetKey === 'large' ? 35 : (presetKey === 'small' ? 15 : 30));
+      const newWater = {
+        name: `บ่อน้ำ ${nextIdx} (${defW}×${defD} ม.)`,
+        category: "สระกักเก็บน้ำ",
+        x: Number(x) || 0,
+        z: Number(z) || 0,
+        width: defW,
+        depth: defD,
+        rotation_y: 0,
+        hidden: false
+      };
+      this.water[newId] = newWater;
+      this.saveCustomWater({ [newId]: newWater });
+      return newId;
+    },
+
+    deleteWater(waterId) {
+      if (!this.water || !this.water[waterId]) return false;
+      delete this.water[waterId];
+      try {
+        let fullWater = {};
+        const existing = localStorage.getItem('sainoi_custom_water');
+        if (existing) fullWater = JSON.parse(existing);
+        delete fullWater[waterId];
+        localStorage.setItem('sainoi_custom_water', JSON.stringify(fullWater));
+      } catch (_) {}
+      this.notify('layout_change');
+      return true;
     },
 
     resetCustomWater() {
@@ -1566,7 +1608,9 @@
             "z": -170,
             "category": "อาคารจอดรถ",
             "rotation_y": 0,
-            "hidden": true
+            "hidden": true,
+            "width": 10,
+            "depth": 26
       },
       "PARKING_SHED_18": {
             "name": "โรงจอดรถยนต์ ต.0018",
@@ -1574,7 +1618,9 @@
             "z": -200,
             "category": "อาคารจอดรถ",
             "rotation_y": 0,
-            "hidden": true
+            "hidden": true,
+            "width": 30,
+            "depth": 10
       },
       "CAMPUS_ENTRANCE": {
             "name": "ซุ้มประตูและป้อมยามทางเข้าหลัก (ท.0021)",
@@ -1595,6 +1641,86 @@
             "hidden": false,
             "width": 36,
             "depth": 24
+      },
+      "SIGN_OFFICE_MAIN_2": {
+            "name": "ป้ายหน้าสำนักงานไทรน้อย (แบบซุ้มเฉลิมพระเกียรติ)",
+            "x": 75,
+            "z": 180,
+            "category": "ป้ายแลนด์มาร์ค",
+            "rotation_y": 0,
+            "hidden": false,
+            "width": 14,
+            "depth": 4
+      },
+      "MASCOT_ENGY_SALUTE": {
+            "name": "มาสคอต ENGY ทานตะวัน 1 (วันทยหัตถ์)",
+            "x": -22,
+            "z": 245,
+            "category": "มาสคอตและจุดเช็คอิน",
+            "rotation_y": 0.2,
+            "hidden": false,
+            "width": 4,
+            "depth": 4
+      },
+      "MASCOT_ENGY_THUMBSUP": {
+            "name": "มาสคอต ENGY ทานตะวัน 2 (ยกนิ้วโป้ง)",
+            "x": -10,
+            "z": 252,
+            "category": "มาสคอตและจุดเช็คอิน",
+            "rotation_y": -0.2,
+            "hidden": false,
+            "width": 4,
+            "depth": 4
+      },
+      "MASCOT_ENGY_CHEER": {
+            "name": "มาสคอต ENGY ทานตะวัน 3 (ชูกำปั้น)",
+            "x": -18,
+            "z": 270,
+            "category": "มาสคอตและจุดเช็คอิน",
+            "rotation_y": 0.1,
+            "hidden": false,
+            "width": 4,
+            "depth": 4
+      },
+      "PYLON_CAMPUS_TALL": {
+            "name": "ป้ายสูงทาวเวอร์หน้าสำนักงาน (Office Pylon Sign)",
+            "x": 50,
+            "z": 165,
+            "category": "ป้ายแลนด์มาร์ค",
+            "rotation_y": 0,
+            "hidden": false,
+            "width": 4,
+            "depth": 4
+      },
+      "SIGN_SUNFLOWER_CHECKIN": {
+            "name": "ป้ายเช็คอินทุ่งทานตะวัน (Check-in Sunflower)",
+            "x": -28,
+            "z": 240,
+            "category": "มาสคอตและจุดเช็คอิน",
+            "rotation_y": 0.3,
+            "hidden": false,
+            "width": 8,
+            "depth": 3
+      },
+      "FENCE_WALL_SIGN": {
+            "name": "ป้ายรั้วทางเข้า EGAT สแตนเลส (Fence Sign)",
+            "x": 105,
+            "z": 215,
+            "category": "ป้ายแลนด์มาร์ค",
+            "rotation_y": -0.15,
+            "hidden": false,
+            "width": 22,
+            "depth": 4
+      },
+      "PARKING_LOT_1": {
+            "name": "ลานจอดรถยนต์กลาง (Main Parking Lot)",
+            "x": 25,
+            "z": -30,
+            "category": "ลานจอดรถ",
+            "rotation_y": 0,
+            "hidden": false,
+            "width": 26,
+            "depth": 16
       }
 },
     landmarks: null,
@@ -1606,7 +1732,9 @@
         if (saved) {
           const custom = JSON.parse(saved);
           Object.entries(custom).forEach(([lid, pos]) => {
-            if (this.landmarks[lid]) {
+            if (!this.landmarks[lid]) {
+              this.landmarks[lid] = { ...pos };
+            } else {
               if (pos.x !== undefined && !isNaN(Number(pos.x))) this.landmarks[lid].x = Number(pos.x);
               if (pos.z !== undefined && !isNaN(Number(pos.z))) this.landmarks[lid].z = Number(pos.z);
               if (pos.width !== undefined && !isNaN(Number(pos.width))) this.landmarks[lid].width = Number(pos.width);
@@ -1637,7 +1765,9 @@
         } catch (_) {}
 
         Object.entries(landmarkMap).forEach(([lid, pos]) => {
-          if (this.landmarks[lid]) {
+          if (!this.landmarks[lid]) {
+            this.landmarks[lid] = { ...pos };
+          } else {
             if (pos.x !== undefined && !isNaN(Number(pos.x))) this.landmarks[lid].x = Number(pos.x);
             if (pos.z !== undefined && !isNaN(Number(pos.z))) this.landmarks[lid].z = Number(pos.z);
             if (pos.width !== undefined && !isNaN(Number(pos.width))) this.landmarks[lid].width = Number(pos.width);
@@ -1654,6 +1784,46 @@
         console.error('Failed to save custom landmarks:', e);
         return false;
       }
+    },
+
+    addParkingLot(presetKey = 'standard', x = 0, z = 0, width = null, depth = null) {
+      if (!this.landmarks) this.landmarks = JSON.parse(JSON.stringify(this.defaultLandmarks));
+      let nextIdx = 1;
+      while (this.landmarks[`PARKING_CUSTOM_${nextIdx}`]) {
+        nextIdx++;
+      }
+      const newId = `PARKING_CUSTOM_${nextIdx}`;
+      const isCovered = presetKey === 'covered';
+      const defW = width || (presetKey === 'large' ? 40 : (isCovered ? 30 : 25));
+      const defD = depth || (presetKey === 'large' ? 25 : (isCovered ? 12 : 15));
+      const newParking = {
+        name: isCovered ? `โรงจอดรถหลังคาโซลาร์ ${nextIdx}` : `ลานจอดรถยนต์ ${nextIdx}`,
+        category: isCovered ? "อาคารจอดรถ" : "ลานจอดรถ",
+        x: Number(x) || 0,
+        z: Number(z) || 0,
+        width: defW,
+        depth: defD,
+        rotation_y: 0,
+        hidden: false,
+        isCovered: isCovered
+      };
+      this.landmarks[newId] = newParking;
+      this.saveCustomLandmarks({ [newId]: newParking });
+      return newId;
+    },
+
+    deleteLandmark(landmarkId) {
+      if (!this.landmarks || !this.landmarks[landmarkId]) return false;
+      delete this.landmarks[landmarkId];
+      try {
+        let fullLandmarks = {};
+        const existing = localStorage.getItem('sainoi_custom_landmarks');
+        if (existing) fullLandmarks = JSON.parse(existing);
+        delete fullLandmarks[landmarkId];
+        localStorage.setItem('sainoi_custom_landmarks', JSON.stringify(fullLandmarks));
+      } catch (_) {}
+      this.notify('layout_change');
+      return true;
     },
 
     resetCustomLandmarks() {
@@ -1675,8 +1845,8 @@
         category: lm.category,
         x: lm.x,
         z: lm.z,
-        width: lm.width || (id === 'SW_YARD' ? 65 : (id === 'SUNFLOWER_FIELD' ? 34 : (id === 'FOOTBALL' ? 28 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15))))),
-        depth: lm.depth || (id === 'SW_YARD' ? 60 : (id === 'SUNFLOWER_FIELD' ? 44 : (id === 'FOOTBALL' ? 56 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15))))),
+        width: lm.width || (this.defaultLandmarks[id] && this.defaultLandmarks[id].width) || (id === 'SW_YARD' ? 65 : (id === 'SUNFLOWER_FIELD' ? 34 : (id === 'FOOTBALL' ? 28 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15))))),
+        depth: lm.depth || (this.defaultLandmarks[id] && this.defaultLandmarks[id].depth) || (id === 'SW_YARD' ? 60 : (id === 'SUNFLOWER_FIELD' ? 44 : (id === 'FOOTBALL' ? 56 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15))))),
         rotation_y: lm.rotation_y || 0,
         hidden: Boolean(lm.hidden)
       }));
@@ -2207,6 +2377,13 @@
       if (clean.startsWith('SW_YARD') || clean.includes('SWITCHYARD') || text.includes('สวิตช์ยาร์ด') || text.includes('สถานีไฟฟ้า')) return 'SW_YARD';
       if (clean.startsWith('FOOTBALL') || text.includes('ฟุตบอล') || text.includes('สนามบอล')) return 'FOOTBALL';
       if (clean.startsWith('TURBINE') || text.includes('กังหัน') || text.includes('ปฏิมากรรม')) return 'TURBINE_SCULPTURE';
+      if (clean.startsWith('MASCOT_1') || clean.includes('SALUTE') || text.includes('วันทยหัตถ์')) return 'MASCOT_ENGY_SALUTE';
+      if (clean.startsWith('MASCOT_2') || clean.includes('THUMB') || text.includes('ยกนิ้ว')) return 'MASCOT_ENGY_THUMBSUP';
+      if (clean.startsWith('MASCOT_3') || clean.includes('CHEER') || text.includes('ชูกำปั้น')) return 'MASCOT_ENGY_CHEER';
+      if (clean.startsWith('SIGN_SUNFLOWER') || clean.includes('CHECKIN') || text.includes('เช็คอิน')) return 'SIGN_SUNFLOWER_CHECKIN';
+      if (clean.startsWith('PYLON') || clean.includes('TALL') || text.includes('ป้ายสูง')) return 'PYLON_CAMPUS_TALL';
+      if (clean.startsWith('FENCE') || text.includes('หน้ารั้ว') || text.includes('รั้ว')) return 'FENCE_WALL_SIGN';
+      if (clean.startsWith('SIGN_OFFICE') || text.includes('ป้ายหน้าสำนักงาน')) return 'SIGN_OFFICE_MAIN_2';
       if (clean.startsWith('SUNFLOW') || text.includes('ทานตะวัน')) return 'SUNFLOWER_FIELD';
       if (clean.startsWith('CAMPUS_S') || clean.includes('CAMPUS_SIGN') || text.includes('ป้าย')) return 'CAMPUS_SIGN';
       if (clean.startsWith('OHK_ROUN') || clean.includes('OHK_ROUNDABOUT') || (text.includes('วงเวียน') && text.includes('อหข'))) return 'OHK_ROUNDABOUT';
@@ -2214,6 +2391,7 @@
       if (clean.startsWith('OHK_GAZE') || clean.includes('OHK_GAZEBO') || text.includes('ศาลา')) return 'OHK_GAZEBO';
       if (clean.startsWith('SHRINE_V') || text.includes('วิษณุ')) return 'SHRINE_VISHNU';
       if (clean.startsWith('SHRINE_S') || clean.includes('SEVEN_KINGS') || text.includes('เจ็ดกษัตริย์')) return 'SHRINE_SEVEN_KINGS';
+      if (clean.startsWith('PARKING_LOT') || text.includes('ลานจอดรถยนต์กลาง')) return 'PARKING_LOT_1';
       if (clean.startsWith('PARKING_SHED_18') || text.includes('ต.0018')) return 'PARKING_SHED_18';
       if (clean.startsWith('PARKING') || text.includes('ต.0016') || text.includes('จอดรถ')) return 'PARKING_SHED_16';
       return null;

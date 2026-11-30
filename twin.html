@@ -1130,6 +1130,26 @@
       color: #FFFFFF;
       border-color: #1E3A8A;
     }
+    .creator-mode-btn {
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+    .creator-mode-btn:hover {
+      background: #F1F5F9;
+      color: #1E3A8A;
+    }
+    .creator-mode-btn.active {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border-color: #1E3A8A;
+    }
     .studio-palette-list {
       flex: 1;
       overflow-y: auto;
@@ -2062,19 +2082,27 @@
               <button type="button" class="studio-cat-chip active" data-cat="ALL" onclick="setStudioCategory('ALL')">🌐 ทั้งหมด</button>
               <button type="button" class="studio-cat-chip" data-cat="bld" onclick="setStudioCategory('bld')">🏢 อาคาร (29)</button>
               <button type="button" class="studio-cat-chip" data-cat="road" onclick="setStudioCategory('road')">🛣️ ถนน <span id="chipCountRoad">(0)</span></button>
-              <button type="button" class="studio-cat-chip" data-cat="water" onclick="setStudioCategory('water')">💧 น้ำ (8)</button>
-              <button type="button" class="studio-cat-chip" data-cat="landmark" onclick="setStudioCategory('landmark')">🚩 อื่นๆ</button>
+              <button type="button" class="studio-cat-chip" data-cat="water" onclick="setStudioCategory('water')">💧 น้ำ <span id="chipCountWater">(8)</span></button>
+              <button type="button" class="studio-cat-chip" data-cat="landmark" onclick="setStudioCategory('landmark')">🚩 อื่นๆ & จอดรถ</button>
               <button type="button" class="studio-cat-chip" data-cat="hidden" onclick="setStudioCategory('hidden')" style="color:#DC2626;" title="ดูเฉพาะวัตถุที่ถูกซ่อน">🚫 ซ่อนอยู่</button>
             </div>
           </div>
 
-          <!-- Road Creator Quick Toolbar (3 Standard Sizes: 12m Main, 8m Secondary, 5m Access Lane) -->
-          <div id="studioRoadCreatorBox" style="padding:8px 10px; background:#F8FAFC; border-bottom:1px solid #E2E8F0; display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700; color:#1E3A8A;">
-              <span>🛣️ วาดถนนใหม่ (3 ขนาดมาตรฐาน):</span>
-              <button type="button" onclick="clearAllStudioRoads()" style="background:none; border:none; color:#DC2626; font-size:10px; cursor:pointer; text-decoration:underline; font-weight:600;" title="ลบเส้นทางถนนทั้งหมดเพื่อเริ่มวาดใหม่">🗑️ ลบถนนทั้งหมด</button>
+          <!-- Asset Creator Quick Toolbar (Roads, Water Ponds, Parking Lots) -->
+          <div id="studioAssetCreatorBox" style="padding:8px 10px; background:#F8FAFC; border-bottom:1px solid #E2E8F0; display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; gap:3px;">
+                <button type="button" id="creatorTabRoad" class="creator-mode-btn active" onclick="switchCreatorSubTab('road')">🛣️ ถนน</button>
+                <button type="button" id="creatorTabWater" class="creator-mode-btn" onclick="switchCreatorSubTab('water')">💧 บ่อน้ำ</button>
+                <button type="button" id="creatorTabParking" class="creator-mode-btn" onclick="switchCreatorSubTab('parking')">🅿️ ลานจอดรถ</button>
+              </div>
+              <div id="creatorSubActionArea">
+                <button type="button" onclick="clearAllStudioRoads()" style="background:none; border:none; color:#DC2626; font-size:10px; cursor:pointer; text-decoration:underline; font-weight:600;" title="ลบเส้นทางถนนทั้งหมดเพื่อเริ่มวาดใหม่">🗑️ ลบถนนทั้งหมด</button>
+              </div>
             </div>
-            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:4px;">
+
+            <!-- Road Panel -->
+            <div id="creatorPanelRoad" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:4px;">
               <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#BFDBFE; color:#1E40AF; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('main')" title="สร้างถนนสายหลัก กว้าง 12 ม. (ยาวเริ่มต้น 100 ม.)">
                 <span style="font-weight:700;">+ สายหลัก</span>
                 <span style="font-size:9px; color:#475569;">12 ม.</span>
@@ -2086,6 +2114,38 @@
               <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#FEF3C7; border-color:#FDE68A; color:#92400E; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('lane')" title="สร้างทางเชื่อมซอย กว้าง 5 ม. (ยาวเริ่มต้น 30 ม.)">
                 <span style="font-weight:700;">+ ทางเชื่อม</span>
                 <span style="font-size:9px; color:#475569;">5 ม.</span>
+              </button>
+            </div>
+
+            <!-- Water Pond Panel -->
+            <div id="creatorPanelWater" style="display:none; grid-template-columns: repeat(3, 1fr); gap:4px;">
+              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#BFDBFE; color:#0369A1; flex-direction:column; gap:1px;" onclick="addNewStudioWater('pond')" title="สร้างบ่อน้ำมาตรฐาน (35×20 ม.)">
+                <span style="font-weight:700;">+ บ่อมาตรฐาน</span>
+                <span style="font-size:9px; color:#0284C7;">35×20 ม.</span>
+              </button>
+              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#F0F9FF; border-color:#BAE6FD; color:#0284C7; flex-direction:column; gap:1px;" onclick="addNewStudioWater('large')" title="สร้างบ่อกักเก็บน้ำขนาดใหญ่ (50×30 ม.)">
+                <span style="font-weight:700;">+ บ่อขนาดใหญ่</span>
+                <span style="font-size:9px; color:#0369A1;">50×30 ม.</span>
+              </button>
+              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#E0F2FE; border-color:#7DD3FC; color:#075985; flex-direction:column; gap:1px;" onclick="addNewStudioWater('small')" title="สร้างบ่อขนาดเล็ก / บ่อซึม (20×15 ม.)">
+                <span style="font-weight:700;">+ บ่อขนาดเล็ก</span>
+                <span style="font-size:9px; color:#0369A1;">20×15 ม.</span>
+              </button>
+            </div>
+
+            <!-- Parking Lot Panel -->
+            <div id="creatorPanelParking" style="display:none; grid-template-columns: repeat(3, 1fr); gap:4px;">
+              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#F8FAFC; border-color:#CBD5E1; color:#1E293B; flex-direction:column; gap:1px;" onclick="addNewStudioParking('standard')" title="สร้างลานจอดรถมาตรฐาน (30×16 ม. ~ 20 คัน)">
+                <span style="font-weight:700;">+ ลานมาตรฐาน</span>
+                <span style="font-size:9px; color:#475569;">30×16 ม.</span>
+              </button>
+              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#F1F5F9; border-color:#94A3B8; color:#0F172A; flex-direction:column; gap:1px;" onclick="addNewStudioParking('large')" title="สร้างลานจอดรถขนาดใหญ่ (45×22 ม. ~ 40 คัน)">
+                <span style="font-weight:700;">+ ลานขนาดใหญ่</span>
+                <span style="font-size:9px; color:#475569;">45×22 ม.</span>
+              </button>
+              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#93C5FD; color:#1D4ED8; flex-direction:column; gap:1px;" onclick="addNewStudioParking('covered')" title="สร้างโรงจอดรถหลังคาโซลาร์ (25×15 ม.)">
+                <span style="font-weight:700;">+ โรงจอดโซลาร์</span>
+                <span style="font-size:9px; color:#2563EB;">25×15 ม.</span>
               </button>
             </div>
           </div>
@@ -2268,26 +2328,34 @@
       }
 
       // 3. Sync Water (Position, Rotation, Dimensions & Visibility)
-      const wList = EnergyTwin.getWaterList ? EnergyTwin.getWaterList() : [];
-      wList.forEach(w => {
-        if (campusScene.updateWaterPosition) campusScene.updateWaterPosition(w.id, w.x, w.z);
-        if (campusScene.updateWaterRotation) campusScene.updateWaterRotation(w.id, w.rotation_y || 0);
-        if (campusScene.updateWaterDimensions) campusScene.updateWaterDimensions(w.id, w.width, w.depth);
-        if (campusScene.setWaterVisible) campusScene.setWaterVisible(w.id, !w.hidden);
-      });
+      if (campusScene.syncWaterFromModel) {
+        campusScene.syncWaterFromModel();
+      } else {
+        const wList = EnergyTwin.getWaterList ? EnergyTwin.getWaterList() : [];
+        wList.forEach(w => {
+          if (campusScene.updateWaterPosition) campusScene.updateWaterPosition(w.id, w.x, w.z);
+          if (campusScene.updateWaterRotation) campusScene.updateWaterRotation(w.id, w.rotation_y || 0);
+          if (campusScene.updateWaterDimensions) campusScene.updateWaterDimensions(w.id, w.width, w.depth);
+          if (campusScene.setWaterVisible) campusScene.setWaterVisible(w.id, !w.hidden);
+        });
+      }
 
       // 4. Sync Landmarks (Position, Rotation, Dimensions & Visibility)
-      const lmList = EnergyTwin.getLandmarksList ? EnergyTwin.getLandmarksList() : [];
-      lmList.forEach(l => {
-        if (campusScene.updateLandmarkPosition) campusScene.updateLandmarkPosition(l.id, l.x, l.z);
-        if (campusScene.updateLandmarkRotation && l.rotation_y !== undefined) {
-          campusScene.updateLandmarkRotation(l.id, l.rotation_y);
-        }
-        if (campusScene.updateLandmarkDimensions && l.width && l.depth) {
-          campusScene.updateLandmarkDimensions(l.id, l.width, l.depth);
-        }
-        if (campusScene.setLandmarkVisible) campusScene.setLandmarkVisible(l.id, !l.hidden);
-      });
+      if (campusScene.syncLandmarksFromModel) {
+        campusScene.syncLandmarksFromModel();
+      } else {
+        const lmList = EnergyTwin.getLandmarksList ? EnergyTwin.getLandmarksList() : [];
+        lmList.forEach(l => {
+          if (campusScene.updateLandmarkPosition) campusScene.updateLandmarkPosition(l.id, l.x, l.z);
+          if (campusScene.updateLandmarkRotation && l.rotation_y !== undefined) {
+            campusScene.updateLandmarkRotation(l.id, l.rotation_y);
+          }
+          if (campusScene.updateLandmarkDimensions && l.width && l.depth) {
+            campusScene.updateLandmarkDimensions(l.id, l.width, l.depth);
+          }
+          if (campusScene.setLandmarkVisible) campusScene.setLandmarkVisible(l.id, !l.hidden);
+        });
+      }
 
       // 5. Sync Landscaping Trees (Avoid roads, water ponds & buildings dynamically)
       if (campusScene.syncTreesFromLayout) {
@@ -4018,8 +4086,9 @@
       } else if (item.type === 'landmark') {
         const lm = EnergyTwin.landmarks?.[item.id] || EnergyTwin.defaultLandmarks?.[item.id];
         if (lm) {
-          const defW = (item.id === 'SW_YARD' ? 65 : (item.id === 'SUNFLOWER_FIELD' ? 34 : (item.id === 'FOOTBALL' ? 28 : (item.id === 'OHK_ROUNDABOUT' ? 28 : (item.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
-          const defD = (item.id === 'SW_YARD' ? 60 : (item.id === 'SUNFLOWER_FIELD' ? 44 : (item.id === 'FOOTBALL' ? 56 : (item.id === 'OHK_ROUNDABOUT' ? 28 : (item.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
+          const defLm = EnergyTwin.defaultLandmarks?.[item.id] || {};
+          const defW = defLm.width || (item.id === 'SW_YARD' ? 65 : (item.id === 'SUNFLOWER_FIELD' ? 34 : (item.id === 'FOOTBALL' ? 28 : (item.id === 'OHK_ROUNDABOUT' ? 28 : (item.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
+          const defD = defLm.depth || (item.id === 'SW_YARD' ? 60 : (item.id === 'SUNFLOWER_FIELD' ? 44 : (item.id === 'FOOTBALL' ? 56 : (item.id === 'OHK_ROUNDABOUT' ? 28 : (item.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
           w = lm.width || defW;
           d = lm.depth || defD;
           rotRad = lm.rotation_y || 0;
@@ -4040,6 +4109,33 @@
       return { halfX, halfZ, w, d, effectiveW, effectiveD, rotDeg, rotRad };
     }
 
+    // Asset Creator Sub-Tab Switcher (Roads, Water, Parking)
+    function switchCreatorSubTab(tab) {
+      const roadTab = document.getElementById('creatorTabRoad');
+      const waterTab = document.getElementById('creatorTabWater');
+      const parkTab = document.getElementById('creatorTabParking');
+      const roadPanel = document.getElementById('creatorPanelRoad');
+      const waterPanel = document.getElementById('creatorPanelWater');
+      const parkPanel = document.getElementById('creatorPanelParking');
+      const actArea = document.getElementById('creatorSubActionArea');
+
+      if (roadTab) roadTab.classList.toggle('active', tab === 'road');
+      if (waterTab) waterTab.classList.toggle('active', tab === 'water');
+      if (parkTab) parkTab.classList.toggle('active', tab === 'parking');
+
+      if (roadPanel) roadPanel.style.display = (tab === 'road') ? 'grid' : 'none';
+      if (waterPanel) waterPanel.style.display = (tab === 'water') ? 'grid' : 'none';
+      if (parkPanel) parkPanel.style.display = (tab === 'parking') ? 'grid' : 'none';
+
+      if (actArea) {
+        if (tab === 'road') {
+          actArea.innerHTML = `<button type="button" onclick="clearAllStudioRoads()" style="background:none; border:none; color:#DC2626; font-size:10px; cursor:pointer; text-decoration:underline; font-weight:600;" title="ลบเส้นทางถนนทั้งหมดเพื่อเริ่มวาดใหม่">🗑️ ลบถนนทั้งหมด</button>`;
+        } else {
+          actArea.innerHTML = '';
+        }
+      }
+    }
+
     // Palette Category Filter
     function setStudioCategory(cat) {
       studioCategory = cat;
@@ -4047,10 +4143,13 @@
         if (el.dataset.cat === cat) el.classList.add('active');
         else el.classList.remove('active');
       });
-      const roadCreatorBox = document.getElementById('studioRoadCreatorBox');
-      if (roadCreatorBox) {
-        roadCreatorBox.style.display = (cat === 'road' || cat === 'ALL') ? 'flex' : 'none';
+      const creatorBox = document.getElementById('studioAssetCreatorBox');
+      if (creatorBox) {
+        creatorBox.style.display = (cat === 'hidden') ? 'none' : 'flex';
       }
+      if (cat === 'road') switchCreatorSubTab('road');
+      else if (cat === 'water') switchCreatorSubTab('water');
+      else if (cat === 'landmark') switchCreatorSubTab('parking');
       renderLayoutStudioPalette();
     }
 
@@ -4058,10 +4157,14 @@
       const listEl = document.getElementById('studioPaletteList');
       if (!listEl) return;
 
-      // Update dynamic road count in category chip
+      // Update dynamic road & water counts in category chips
       const roadCount = EnergyTwin.getRoadsList ? EnergyTwin.getRoadsList().length : 0;
       const chipRoad = document.getElementById('chipCountRoad');
       if (chipRoad) chipRoad.textContent = `(${roadCount})`;
+
+      const waterCount = EnergyTwin.getWaterList ? EnergyTwin.getWaterList().length : 0;
+      const chipWater = document.getElementById('chipCountWater');
+      if (chipWater) chipWater.textContent = `(${waterCount})`;
 
       const q = (document.getElementById('studioPaletteSearch')?.value || '').toLowerCase().trim();
       const allItems = getAllPaletteItems();
@@ -4091,7 +4194,7 @@
 
       listEl.innerHTML = filtered.map(it => {
         const isSelected = selectedGridItem && selectedGridItem.type === it.type && selectedGridItem.id === it.id;
-        const icon = it.type === 'bld' ? '🏢' : it.type === 'road' ? '🛣️' : it.type === 'water' ? '💧' : '🚩';
+        const icon = it.type === 'bld' ? '🏢' : it.type === 'road' ? '🛣️' : it.type === 'water' ? '💧' : (it.id.startsWith('PARKING_') ? '🅿️' : '🚩');
         const isHidden = !!it.hidden;
 
         return `
@@ -4123,6 +4226,18 @@
                 <button type="button" class="card-eye-btn" style="color:#DC2626; padding:2px 4px; font-size:11px;" 
                         onclick="event.stopPropagation(); deleteSelectedStudioRoad('${it.id}')" 
                         title="ลบถนนเส้นนี้">
+                  🗑️
+                </button>
+              ` : (it.type === 'water' && (it.id.startsWith('POND_CUSTOM_') || it.id.includes('CUSTOM'))) ? `
+                <button type="button" class="card-eye-btn" style="color:#DC2626; padding:2px 4px; font-size:11px;" 
+                        onclick="event.stopPropagation(); deleteSelectedStudioWater('${it.id}')" 
+                        title="ลบบ่อน้ำนี้">
+                  🗑️
+                </button>
+              ` : (it.type === 'landmark' && (it.id.startsWith('PARKING_') || it.id.includes('CUSTOM'))) ? `
+                <button type="button" class="card-eye-btn" style="color:#DC2626; padding:2px 4px; font-size:11px;" 
+                        onclick="event.stopPropagation(); deleteSelectedStudioLandmark('${it.id}')" 
+                        title="ลบลานจอดรถ/วัตถุนี้">
                   🗑️
                 </button>
               ` : ''}
@@ -4174,6 +4289,110 @@
           layout2DStudio.renderFloatingDock();
         }
         showLayoutSaveToast(`🗑️ ลบถนน ${targetId} เรียบร้อยแล้ว`);
+      }
+    }
+
+    // ── Water Pond Management Helpers ──
+    function addNewStudioWater(presetKey = 'pond') {
+      const snap = (layout2DStudio && layout2DStudio.snap) ? layout2DStudio.snap : 5;
+      let camX = 0, camZ = 0;
+      if (layout2DStudio && layout2DStudio.camera) {
+        camX = Math.round(layout2DStudio.camera.x / snap) * snap;
+        camZ = Math.round(layout2DStudio.camera.z / snap) * snap;
+      }
+      const newWaterId = EnergyTwin.addWater ? EnergyTwin.addWater(presetKey, camX, camZ) : null;
+      if (newWaterId) {
+        renderLayoutStudioPalette();
+        if (campusScene && campusScene.syncWaterFromModel) {
+          campusScene.syncWaterFromModel();
+        }
+        if (layout2DStudio && layout2DStudio.isInitialized) {
+          layout2DStudio.selectItem('water', newWaterId, false);
+          layout2DStudio.render();
+        }
+        showLayoutSaveToast(`💧 เพิ่มบ่อน้ำ ${newWaterId} เรียบร้อยแล้ว`);
+      }
+    }
+
+    function deleteSelectedStudioWater(waterId) {
+      const targetId = waterId || (selectedGridItem && selectedGridItem.type === 'water' ? selectedGridItem.id : null);
+      if (!targetId) return;
+
+      if (confirm(`🗑️ ยืนยันการลบบ่อน้ำ ${targetId} ออกจากผังหรือไม่?`)) {
+        if (EnergyTwin.deleteWater) {
+          EnergyTwin.deleteWater(targetId);
+        } else if (EnergyTwin.water) {
+          delete EnergyTwin.water[targetId];
+          try {
+            const cur = JSON.parse(localStorage.getItem('sainoi_custom_water') || '{}');
+            delete cur[targetId];
+            localStorage.setItem('sainoi_custom_water', JSON.stringify(cur));
+          } catch (_) {}
+        }
+        if (campusScene && campusScene.syncWaterFromModel) {
+          campusScene.syncWaterFromModel();
+        }
+        if (selectedGridItem && selectedGridItem.id === targetId) {
+          clearGridSelection();
+        }
+        renderLayoutStudioPalette();
+        if (layout2DStudio && layout2DStudio.isInitialized) {
+          layout2DStudio.render();
+          layout2DStudio.renderFloatingDock();
+        }
+        showLayoutSaveToast(`🗑️ ลบบ่อน้ำ ${targetId} เรียบร้อยแล้ว`);
+      }
+    }
+
+    // ── Parking Lot Management Helpers ──
+    function addNewStudioParking(presetKey = 'standard') {
+      const snap = (layout2DStudio && layout2DStudio.snap) ? layout2DStudio.snap : 5;
+      let camX = 0, camZ = 0;
+      if (layout2DStudio && layout2DStudio.camera) {
+        camX = Math.round(layout2DStudio.camera.x / snap) * snap;
+        camZ = Math.round(layout2DStudio.camera.z / snap) * snap;
+      }
+      const newParkingId = EnergyTwin.addParkingLot ? EnergyTwin.addParkingLot(presetKey, camX, camZ) : null;
+      if (newParkingId) {
+        renderLayoutStudioPalette();
+        if (campusScene && campusScene.syncLandmarksFromModel) {
+          campusScene.syncLandmarksFromModel();
+        }
+        if (layout2DStudio && layout2DStudio.isInitialized) {
+          layout2DStudio.selectItem('landmark', newParkingId, false);
+          layout2DStudio.render();
+        }
+        showLayoutSaveToast(`🅿️ เพิ่มลานจอดรถ ${newParkingId} เรียบร้อยแล้ว`);
+      }
+    }
+
+    function deleteSelectedStudioLandmark(landmarkId) {
+      const targetId = landmarkId || (selectedGridItem && selectedGridItem.type === 'landmark' ? selectedGridItem.id : null);
+      if (!targetId) return;
+
+      if (confirm(`🗑️ ยืนยันการลบวัตถุ ${targetId} หรือไม่?`)) {
+        if (EnergyTwin.deleteLandmark) {
+          EnergyTwin.deleteLandmark(targetId);
+        } else if (EnergyTwin.landmarks) {
+          delete EnergyTwin.landmarks[targetId];
+          try {
+            const cur = JSON.parse(localStorage.getItem('sainoi_custom_landmarks') || '{}');
+            delete cur[targetId];
+            localStorage.setItem('sainoi_custom_landmarks', JSON.stringify(cur));
+          } catch (_) {}
+        }
+        if (campusScene && campusScene.syncLandmarksFromModel) {
+          campusScene.syncLandmarksFromModel();
+        }
+        if (selectedGridItem && selectedGridItem.id === targetId) {
+          clearGridSelection();
+        }
+        renderLayoutStudioPalette();
+        if (layout2DStudio && layout2DStudio.isInitialized) {
+          layout2DStudio.render();
+          layout2DStudio.renderFloatingDock();
+        }
+        showLayoutSaveToast(`🗑️ ลบ ${targetId} เรียบร้อยแล้ว`);
       }
     }
 
@@ -4272,16 +4491,32 @@
 
       if (type === 'bld') {
         const b = EnergyTwin.mappingData?.buildings?.[id];
-        if (b) b.rotation_y = rad;
+        if (b) {
+          b.rotation_y = rad;
+          if (campusScene && campusScene.updateBuildingRotation) campusScene.updateBuildingRotation(id, rad);
+          if (EnergyTwin.saveCustomLayout) EnergyTwin.saveCustomLayout({ [id]: { rotation_y: rad } });
+        }
       } else if (type === 'road') {
-        const r = EnergyTwin.roads?.[id];
-        if (r) r.rotation_y = rad;
+        const r = EnergyTwin.roads?.[id] || EnergyTwin.defaultRoads?.[id];
+        if (r) {
+          r.rotation_y = rad;
+          if (campusScene && campusScene.updateRoadRotation) campusScene.updateRoadRotation(id, rad);
+          if (EnergyTwin.saveCustomRoads) EnergyTwin.saveCustomRoads({ [id]: { rotation_y: rad } });
+        }
       } else if (type === 'water') {
-        const w = EnergyTwin.water?.[id];
-        if (w) w.rotation_y = rad;
+        const w = EnergyTwin.water?.[id] || EnergyTwin.defaultWater?.[id];
+        if (w) {
+          w.rotation_y = rad;
+          if (campusScene && campusScene.updateWaterRotation) campusScene.updateWaterRotation(id, rad);
+          if (EnergyTwin.saveCustomWater) EnergyTwin.saveCustomWater({ [id]: { rotation_y: rad } });
+        }
       } else if (type === 'landmark') {
-        const lm = EnergyTwin.landmarks?.[id];
-        if (lm) lm.rotation_y = rad;
+        const lm = EnergyTwin.landmarks?.[id] || EnergyTwin.defaultLandmarks?.[id];
+        if (lm) {
+          lm.rotation_y = rad;
+          if (campusScene && campusScene.updateLandmarkRotation) campusScene.updateLandmarkRotation(id, rad);
+          if (EnergyTwin.saveCustomLandmarks) EnergyTwin.saveCustomLandmarks({ [id]: { rotation_y: rad } });
+        }
       }
 
       if (layout2DStudio && layout2DStudio.isInitialized) {
@@ -4650,8 +4885,9 @@
           const lms = EnergyTwin.landmarks;
           for (const id in lms) {
             const lm = lms[id];
-            const defW = (id === 'SW_YARD' ? 65 : (id === 'SUNFLOWER_FIELD' ? 34 : (id === 'FOOTBALL' ? 28 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
-            const defD = (id === 'SW_YARD' ? 60 : (id === 'SUNFLOWER_FIELD' ? 44 : (id === 'FOOTBALL' ? 56 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
+            const defLm = EnergyTwin.defaultLandmarks?.[id] || {};
+            const defW = defLm.width || (id === 'SW_YARD' ? 65 : (id === 'SUNFLOWER_FIELD' ? 34 : (id === 'FOOTBALL' ? 28 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
+            const defD = defLm.depth || (id === 'SW_YARD' ? 60 : (id === 'SUNFLOWER_FIELD' ? 44 : (id === 'FOOTBALL' ? 56 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
             const hw = (lm.width || defW) * 0.5;
             const hd = (lm.depth || defD) * 0.5;
             const rad = lm.rotation_y || 0;
@@ -4806,6 +5042,22 @@
             const activeCardCoord = document.querySelector(`.palette-card.active .palette-coord`);
             if (activeCardCoord) {
               activeCardCoord.textContent = `(${this.draggedItem.x}, ${this.draggedItem.z})`;
+            }
+
+            // Sync dragged item to 3D Scene and persist
+            const { type, id, x, z } = this.draggedItem;
+            if (type === 'bld') {
+              if (campusScene && campusScene.updateBuildingPosition) campusScene.updateBuildingPosition(id, x, z);
+              if (EnergyTwin.saveCustomLayout) EnergyTwin.saveCustomLayout({ [id]: { x, z } });
+            } else if (type === 'road') {
+              if (campusScene && campusScene.updateRoadPosition) campusScene.updateRoadPosition(id, x, z);
+              if (EnergyTwin.saveCustomRoads) EnergyTwin.saveCustomRoads({ [id]: { x, z } });
+            } else if (type === 'water') {
+              if (campusScene && campusScene.updateWaterPosition) campusScene.updateWaterPosition(id, x, z);
+              if (EnergyTwin.saveCustomWater) EnergyTwin.saveCustomWater({ [id]: { x, z } });
+            } else if (type === 'landmark') {
+              if (campusScene && campusScene.updateLandmarkPosition) campusScene.updateLandmarkPosition(id, x, z);
+              if (EnergyTwin.saveCustomLandmarks) EnergyTwin.saveCustomLandmarks({ [id]: { x, z } });
             }
           }
           this.draggedItem = null;
@@ -5189,8 +5441,9 @@
         const isSel = selectedGridItem && selectedGridItem.type === 'landmark' && selectedGridItem.id === lm.id;
         const isHov = this.hoveredItem && this.hoveredItem.type === 'landmark' && this.hoveredItem.id === lm.id;
         const p = this.worldToScreen(lm.x, lm.z);
-        const defW = (lm.id === 'SW_YARD' ? 65 : (lm.id === 'SUNFLOWER_FIELD' ? 34 : (lm.id === 'FOOTBALL' ? 28 : (lm.id === 'OHK_ROUNDABOUT' ? 28 : (lm.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
-        const defD = (lm.id === 'SW_YARD' ? 60 : (lm.id === 'SUNFLOWER_FIELD' ? 44 : (lm.id === 'FOOTBALL' ? 56 : (lm.id === 'OHK_ROUNDABOUT' ? 28 : (lm.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
+        const defLm = EnergyTwin.defaultLandmarks?.[lm.id] || {};
+        const defW = defLm.width || (lm.id === 'SW_YARD' ? 65 : (lm.id === 'SUNFLOWER_FIELD' ? 34 : (lm.id === 'FOOTBALL' ? 28 : (lm.id === 'OHK_ROUNDABOUT' ? 28 : (lm.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
+        const defD = defLm.depth || (lm.id === 'SW_YARD' ? 60 : (lm.id === 'SUNFLOWER_FIELD' ? 44 : (lm.id === 'FOOTBALL' ? 56 : (lm.id === 'OHK_ROUNDABOUT' ? 28 : (lm.id === 'EAST_ROUNDABOUT' ? 24 : 15)))));
         const width = (lm.width || defW) * this.camera.zoom;
         const depth = (lm.depth || defD) * this.camera.zoom;
         const rad = lm.rotRad || 0;
@@ -5338,6 +5591,173 @@
               ctx.fill();
             }
           }
+        } else if (lm.id.startsWith('PARKING_') || lm.id.startsWith('PARKING_LOT') || lm.id.startsWith('PARKING_CUSTOM')) {
+          // Asphalt pavement
+          const isCovered = lm.id.includes('SHED') || lm.id.includes('COVERED') || (lm.name && lm.name.includes('หลังคา'));
+          ctx.fillStyle = isCovered ? '#1E293B' : '#334155';
+          ctx.fillRect(-width / 2, -depth / 2, width, depth);
+
+          // Curb border
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(-width / 2, -depth / 2, width, depth);
+
+          // White parking stall lines along length
+          const stallW = Math.max(5, 4.5 * this.camera.zoom);
+          const numStalls = Math.max(2, Math.floor(width / stallW));
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = Math.max(1, 1 * this.camera.zoom);
+
+          // Top row stalls
+          for (let i = 0; i <= numStalls; i++) {
+            const sx = -width / 2 + (width / numStalls) * i;
+            ctx.beginPath();
+            ctx.moveTo(sx, -depth / 2);
+            ctx.lineTo(sx, -depth / 2 + Math.min(depth * 0.38, 12 * this.camera.zoom));
+            ctx.stroke();
+          }
+
+          // Bottom row stalls
+          for (let i = 0; i <= numStalls; i++) {
+            const sx = -width / 2 + (width / numStalls) * i;
+            ctx.beginPath();
+            ctx.moveTo(sx, depth / 2);
+            ctx.lineTo(sx, depth / 2 - Math.min(depth * 0.38, 12 * this.camera.zoom));
+            ctx.stroke();
+          }
+
+          // Blue EV / Disabled stall highlight at first bay
+          ctx.fillStyle = '#0284C7';
+          const evW = width / numStalls - 2;
+          ctx.fillRect(-width / 2 + 1, -depth / 2 + 1, evW, Math.min(depth * 0.36, 11 * this.camera.zoom));
+
+          // If covered (Solar Carport Shed), draw translucent solar panel canopy with grid
+          if (isCovered) {
+            ctx.fillStyle = 'rgba(30, 64, 175, 0.45)';
+            ctx.fillRect(-width / 2 + 2, -depth / 2 + 2, width - 4, depth - 4);
+            ctx.strokeStyle = '#60A5FA';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(-width / 2 + 2, -depth / 2 + 2, width - 4, depth - 4);
+            // Solar cell grid
+            ctx.strokeStyle = 'rgba(147, 197, 253, 0.5)';
+            ctx.lineWidth = 0.8;
+            for (let i = 1; i < 4; i++) {
+              ctx.beginPath();
+              ctx.moveTo(-width / 2 + (width / 4) * i, -depth / 2 + 2);
+              ctx.lineTo(-width / 2 + (width / 4) * i, depth / 2 - 2);
+              ctx.stroke();
+            }
+          }
+
+          // Center lane yellow "P" indicator
+          ctx.font = `bold ${Math.max(9, Math.round(11 * this.camera.zoom))}px sans-serif`;
+          ctx.fillStyle = '#FBBF24';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🅿️', 0, 0);
+        } else if (lm.id === 'SIGN_OFFICE_MAIN_2') {
+          // Ceremonial gold/navy base
+          ctx.fillStyle = '#1E3A8A';
+          ctx.fillRect(-width / 2, -depth / 2, width, depth);
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-width / 2, -depth / 2, width, depth);
+
+          // Purple flower planter box strip at bottom
+          ctx.fillStyle = '#7C3AED';
+          ctx.fillRect(-width / 2 + 2, depth / 2 - 4 * this.camera.zoom, width - 4, 3 * this.camera.zoom);
+
+          // Gold ceremonial arch emblem in center
+          ctx.fillStyle = '#FBBF24';
+          ctx.beginPath();
+          ctx.arc(0, -depth * 0.1, Math.min(width, depth) * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Miniature Thai flag markers at left and right corners
+          [-width / 2 + 3, width / 2 - 7].forEach(fx => {
+            ctx.fillStyle = '#DC2626';
+            ctx.fillRect(fx, -depth / 2 + 2, 5, 4);
+          });
+        } else if (lm.id.startsWith('MASCOT_ENGY')) {
+          const r = Math.min(width, depth) / 2;
+          // ENGY golden-yellow circular robot body
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#78350F';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Cyan chest arc reactor dot
+          ctx.fillStyle = '#06B6D4';
+          ctx.beginPath();
+          ctx.arc(0, r * 0.28, r * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Visor / eyes
+          ctx.fillStyle = '#1E293B';
+          ctx.fillRect(-r * 0.45, -r * 0.35, r * 0.9, r * 0.35);
+
+          // Poses:
+          if (lm.id.includes('SALUTE')) {
+            // Navy captain visor cap
+            ctx.fillStyle = '#1E3A8A';
+            ctx.beginPath();
+            ctx.arc(0, -r * 0.35, r * 0.55, Math.PI, 0);
+            ctx.fill();
+          } else if (lm.id.includes('THUMBSUP')) {
+            // Thumbs up badge on right
+            ctx.fillStyle = '#22C55E';
+            ctx.beginPath();
+            ctx.arc(r * 0.65, 0, r * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (lm.id.includes('CHEER')) {
+            // Raised cheer hands
+            ctx.fillStyle = '#EA580C';
+            ctx.fillRect(-r * 0.9, -r * 0.7, r * 0.25, r * 0.45);
+            ctx.fillRect(r * 0.65, -r * 0.7, r * 0.25, r * 0.45);
+          }
+        } else if (lm.id === 'PYLON_CAMPUS_TALL') {
+          // Deep royal blue pylon base
+          ctx.fillStyle = '#1E3A8A';
+          ctx.fillRect(-width / 2, -depth / 2, width, depth);
+          // White perforated side column
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillRect(-width / 2, -depth / 2, width * 0.3, depth);
+          // Yellow crest dot & border
+          ctx.strokeStyle = '#FBBF24';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-width / 2, -depth / 2, width, depth);
+          ctx.fillStyle = '#FBBF24';
+          ctx.beginPath();
+          ctx.arc(width * 0.15, -depth * 0.15, Math.min(width, depth) * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (lm.id === 'SIGN_SUNFLOWER_CHECKIN') {
+          // Sunny yellow & forest green check-in board
+          ctx.fillStyle = '#15803D';
+          ctx.fillRect(-width / 2, -depth / 2, width, depth);
+          ctx.strokeStyle = '#FACC15';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-width / 2, -depth / 2, width, depth);
+          // Red location pin icon 📍
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath();
+          ctx.arc(-width * 0.3, 0, Math.min(width, depth) * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (lm.id === 'FENCE_WALL_SIGN') {
+          // Green hedge background
+          ctx.fillStyle = '#166534';
+          ctx.fillRect(-width / 2, -depth / 2, width, depth);
+          // White perforated architectural wall in center
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillRect(-width / 2 + 1, -depth * 0.25, width - 2, depth * 0.5);
+          // Golden accent ribbon
+          ctx.fillStyle = '#EAB308';
+          ctx.fillRect(-width / 2 + 1, depth * 0.15, width - 2, 2 * this.camera.zoom);
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-width / 2, -depth / 2, width, depth);
         } else {
           ctx.fillStyle = '#FEF3C7';
           ctx.fillRect(-width / 2, -depth / 2, width, depth);
@@ -5362,6 +5782,18 @@
             ctx.lineWidth = 2.5;
             ctx.strokeText(lm.name, 0, 0);
             ctx.fillText(lm.name, 0, 0);
+          } else if (lm.id.startsWith('PARKING_')) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#0F172A';
+            ctx.lineWidth = 2;
+            ctx.strokeText(lm.name, 0, depth * 0.35);
+            ctx.fillText(lm.name, 0, depth * 0.35);
+          } else if (lm.id.startsWith('MASCOT_ENGY')) {
+            ctx.fillStyle = '#78350F';
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2;
+            ctx.strokeText(lm.name, 0, depth * 0.65);
+            ctx.fillText(lm.name, 0, depth * 0.65);
           } else {
             ctx.fillStyle = '#1E293B';
             ctx.fillText(lm.name, 0, 0);
@@ -5522,24 +5954,36 @@
         } else if (type === 'water') {
           const wtObj = EnergyTwin.water?.[id] || EnergyTwin.defaultWater?.[id];
           const curW = wtObj?.width || 20;
-          const curL = wtObj?.depth || 40;
+          const curD = wtObj?.depth || 40;
 
           dimHtml = `
-            <div style="background:#F1F5F9; border-radius:6px; padding:6px 8px; border:1px solid #CBD5E1; display:flex; flex-direction:column; gap:4px;">
+            <div style="background:#F1F5F9; border-radius:6px; padding:6px 8px; border:1px solid #CBD5E1; display:flex; flex-direction:column; gap:5px;">
               <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px;">
-                <span style="font-weight:700; color:#1E3A8A;">📏 ขนาดแหล่งน้ำ (กว้าง × ลึก):</span>
-                <span style="font-weight:700; color:#0284C7;">${curW} ม. × ${curL} ม.</span>
+                <span style="font-weight:700; color:#1E3A8A;">📏 ปรับขนาดบ่อน้ำ (กว้าง × ลึก):</span>
+                <span style="font-weight:700; color:#0284C7; font-family:'JetBrains Mono';">ก ${curW} ม. × ล ${curD} ม.</span>
               </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                <span style="font-size:10.5px; color:#475569;">กว้าง:</span>
-                <div style="display:flex; gap:3px;">
-                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('width', -5)">-5m</button>
-                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('width', 5)">+5m</button>
+
+              <!-- Width Adjuster -->
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
+                <span style="font-size:10.5px; font-weight:600; color:#334155; width:45px;">↔️ กว้าง:</span>
+                <div style="display:flex; align-items:center; gap:3px;">
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('width', -5)" title="ลดความกว้าง 5 ม.">-5m</button>
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('width', -1)" title="ลดความกว้าง 1 ม.">-1m</button>
+                  <input type="number" min="2" max="300" step="1" value="${curW}" onchange="updateStudioDimension('width', this.value)" style="width:44px; padding:1px 3px; font-size:11px; font-family:'JetBrains Mono'; font-weight:700; text-align:center; border:1px solid #CBD5E1; border-radius:4px;">
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('width', 1)" title="เพิ่มความกว้าง 1 ม.">+1m</button>
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('width', 5)" title="เพิ่มความกว้าง 5 ม.">+5m</button>
                 </div>
-                <span style="font-size:10.5px; color:#475569; margin-left:4px;">ลึก:</span>
-                <div style="display:flex; gap:3px;">
-                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('depth', -5)">-5m</button>
-                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('depth', 5)">+5m</button>
+              </div>
+
+              <!-- Depth Adjuster -->
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
+                <span style="font-size:10.5px; font-weight:600; color:#334155; width:45px;">↕️ ลึก:</span>
+                <div style="display:flex; align-items:center; gap:3px;">
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('depth', -5)" title="ลดความลึก 5 ม.">-5m</button>
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('depth', -1)" title="ลดความลึก 1 ม.">-1m</button>
+                  <input type="number" min="2" max="300" step="1" value="${curD}" onchange="updateStudioDimension('depth', this.value)" style="width:44px; padding:1px 3px; font-size:11px; font-family:'JetBrains Mono'; font-weight:700; text-align:center; border:1px solid #CBD5E1; border-radius:4px;">
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('depth', 1)" title="เพิ่มความลึก 1 ม.">+1m</button>
+                  <button type="button" class="dim-preset-chip" onclick="layout2DStudio.adjustDimension('depth', 5)" title="เพิ่มความลึก 5 ม.">+5m</button>
                 </div>
               </div>
             </div>
@@ -5729,6 +6173,24 @@
                 🗑️ ลบถนน
               </button>
             </div>
+          ` : (type === 'water' && (id.startsWith('POND_CUSTOM_') || id.includes('CUSTOM'))) ? `
+            <div style="display:flex; gap:4px; margin-top:2px;">
+              <button type="button" class="btn-action ${isHidden ? 'primary' : 'secondary'}" style="flex:1; justify-content:center; padding:5px 8px; font-size:11px;" onclick="toggleSelectedGridItemVisibility()">
+                ${isHidden ? '👁️ เปิดแสดงบ่อน้ำ' : '🚫 ซ่อนบ่อน้ำ'}
+              </button>
+              <button type="button" class="btn-action danger" style="padding:5px 8px; font-size:11px; color:#DC2626; border-color:#FECACA;" onclick="deleteSelectedStudioWater('${id}')" title="ลบบ่อน้ำนี้">
+                🗑️ ลบบ่อ
+              </button>
+            </div>
+          ` : (type === 'landmark' && (id.startsWith('PARKING_') || id.includes('CUSTOM'))) ? `
+            <div style="display:flex; gap:4px; margin-top:2px;">
+              <button type="button" class="btn-action ${isHidden ? 'primary' : 'secondary'}" style="flex:1; justify-content:center; padding:5px 8px; font-size:11px;" onclick="toggleSelectedGridItemVisibility()">
+                ${isHidden ? '👁️ เปิดแสดง' : '🚫 ซ่อน'}
+              </button>
+              <button type="button" class="btn-action danger" style="padding:5px 8px; font-size:11px; color:#DC2626; border-color:#FECACA;" onclick="deleteSelectedStudioLandmark('${id}')" title="ลบวัตถุนี้">
+                🗑️ ลบ
+              </button>
+            </div>
           ` : `
             <div style="display:flex; gap:4px; margin-top:2px;">
               <button type="button" class="btn-action ${isHidden ? 'primary' : 'danger'}" style="flex:1; justify-content:center; padding:5px 8px; font-size:11px;" onclick="toggleSelectedGridItemVisibility()">
@@ -5865,6 +6327,8 @@
         if (!b.layout_position) b.layout_position = { x: 0, y: 0, z: 0 };
         b.layout_position.x = numX;
         b.layout_position.z = numZ;
+        if (campusScene && campusScene.updateBuildingPosition) campusScene.updateBuildingPosition(id, numX, numZ);
+        if (EnergyTwin.saveCustomLayout) EnergyTwin.saveCustomLayout({ [id]: { x: numX, z: numZ } });
 
         const infoEl = document.getElementById('gridSelectedInfo');
         if (infoEl) {
@@ -5875,6 +6339,8 @@
         const r = EnergyTwin.roads[id];
         r.x = numX;
         r.z = numZ;
+        if (campusScene && campusScene.updateRoadPosition) campusScene.updateRoadPosition(id, numX, numZ);
+        if (EnergyTwin.saveCustomRoads) EnergyTwin.saveCustomRoads({ [id]: { x: numX, z: numZ } });
 
         const infoEl = document.getElementById('gridSelectedInfo');
         if (infoEl) {
@@ -5886,6 +6352,8 @@
         const w = EnergyTwin.water[id];
         w.x = numX;
         w.z = numZ;
+        if (campusScene && campusScene.updateWaterPosition) campusScene.updateWaterPosition(id, numX, numZ);
+        if (EnergyTwin.saveCustomWater) EnergyTwin.saveCustomWater({ [id]: { x: numX, z: numZ } });
 
         const infoEl = document.getElementById('gridSelectedInfo');
         if (infoEl) {
@@ -5897,6 +6365,8 @@
         const lm = EnergyTwin.landmarks[id];
         lm.x = numX;
         lm.z = numZ;
+        if (campusScene && campusScene.updateLandmarkPosition) campusScene.updateLandmarkPosition(id, numX, numZ);
+        if (EnergyTwin.saveCustomLandmarks) EnergyTwin.saveCustomLandmarks({ [id]: { x: numX, z: numZ } });
 
         const infoEl = document.getElementById('gridSelectedInfo');
         if (infoEl) {

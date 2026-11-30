@@ -413,132 +413,184 @@
       this.waterMeshes.set('WEST_CANAL', canalGroup);
     }
 
-    // Campus Retention Ponds and Water Features (8 water bodies)
-    setupCentralRetentionPonds() {
-      const pondSpecs = [
-        { id: 'POND_RETENTION_1', name: 'สระน้ำ 1', x: -120, z: -45, width: 36, depth: 44, type: 'lake' },
-        { id: 'POND_RETENTION_2', name: 'สระน้ำ 2 (ข้างแฟลต)', x: -125, z: 25, width: 36, depth: 38, type: 'lake' },
-        { id: 'POND_RETENTION_3', name: 'สระน้ำ 3', x: 335, z: -140, width: 32, depth: 38, type: 'lake' },
-        { id: 'LAKE_PROMENADE', name: 'สระน้ำและสะพานไม้ริมน้ำหลัง ท.0019', x: 165, z: -40, width: 26, depth: 47, type: 'lake' },
-        { id: 'LAKE_FOUNTAIN', name: 'สระน้ำพุวงเวียนหอนาฬิกา', x: 345, z: -230, width: 14, depth: 14, type: 'fountain' },
-        { id: 'SWIMMING_POOL', name: 'สระว่ายน้ำสโมสรไทรน้อย', x: 345, z: -185, width: 16, depth: 25, type: 'pool' }
-      ];
+    // Procedural Water Mesh Generator (Standard, Retention Ponds, Swimming Pool, Fountains, Custom Ponds)
+    createDynamicWaterMesh(p) {
+      if (!this.lakeWaterMat) {
+        const lakeTex = this.createWaterTexture('lake');
+        this.lakeWaterMat = new THREE.MeshStandardMaterial({
+          map: lakeTex,
+          color: 0x0284C7,
+          roughness: 0.35,
+          metalness: 0.08,
+          transparent: true,
+          opacity: 0.95,
+          depthWrite: true
+        });
+      }
+      if (!this.poolWaterMat) {
+        const poolTex = this.createWaterTexture('pool');
+        this.poolWaterMat = new THREE.MeshStandardMaterial({
+          map: poolTex,
+          color: 0x06B6D4,
+          roughness: 0.25,
+          metalness: 0.08,
+          transparent: true,
+          opacity: 0.96,
+          depthWrite: true
+        });
+      }
+      if (!this.waterCurbMat) {
+        this.waterCurbMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, roughness: 0.8 });
+        this.poolCurbMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.5 });
+      }
 
-      const lakeTex = this.createWaterTexture('lake');
-      const poolTex = this.createWaterTexture('pool');
+      const w = Math.max(4, Number(p.width) || 30);
+      const d = Math.max(4, Number(p.depth) || 30);
+      const isPool = p.id === 'SWIMMING_POOL' || p.category === 'สระว่ายน้ำสวัสดิการ';
+      const isFountain = p.id === 'LAKE_FOUNTAIN' || p.category === 'สระน้ำพุและภูมิทัศน์';
+      const waterMat = isPool ? this.poolWaterMat : this.lakeWaterMat;
+      const curMat = isPool ? this.poolCurbMat : this.waterCurbMat;
 
-      const lakeWaterMat = new THREE.MeshStandardMaterial({
-        map: lakeTex,
-        color: 0x0284C7,
-        roughness: 0.35,
-        metalness: 0.08,
-        transparent: true,
-        opacity: 0.95,
-        depthWrite: true
-      });
+      const pondGroup = new THREE.Group();
+      pondGroup.name = 'Water_' + p.id;
+      pondGroup.userData = { id: p.id, origW: w, origD: d };
 
-      const poolWaterMat = new THREE.MeshStandardMaterial({
-        map: poolTex,
-        color: 0x06B6D4,
-        roughness: 0.25,
-        metalness: 0.08,
-        transparent: true,
-        opacity: 0.96,
-        depthWrite: true
-      });
+      // 1. Water Plane (Elevated at Y=0.12 - safely above turf ground Y=0, completely visible)
+      const pondWater = new THREE.Mesh(new THREE.PlaneGeometry(w, d), waterMat);
+      pondWater.name = 'waterPlane';
+      pondWater.rotation.x = -Math.PI / 2;
+      pondWater.position.set(0, 0.12, 0);
+      pondWater.receiveShadow = true;
+      pondGroup.add(pondWater);
 
-      const curbMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, roughness: 0.8 });
-      const poolCurbMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.5 }); // White coping tile
+      // 2. Perimeter Curb Enclosure (Hollow border around water edges)
+      const curbThick = isPool ? 0.6 : 0.8;
+      const curbH = isPool ? 0.22 : 0.28;
+      const curbY = curbH / 2;
 
-      pondSpecs.forEach(p => {
-        const pondGroup = new THREE.Group();
-        pondGroup.name = 'Water_' + p.id;
-        pondGroup.position.set(p.x, 0, p.z);
+      // North curb
+      const nCurb = new THREE.Mesh(new THREE.BoxGeometry(w + curbThick * 2, curbH, curbThick), curMat);
+      nCurb.position.set(0, curbY, -d / 2 - curbThick / 2);
+      nCurb.receiveShadow = true;
+      pondGroup.add(nCurb);
 
-        const isPool = p.type === 'pool';
-        const isFountain = p.type === 'fountain';
-        const waterMat = isPool ? poolWaterMat : lakeWaterMat;
-        const curMat = isPool ? poolCurbMat : curbMat;
+      // South curb
+      const sCurb = new THREE.Mesh(new THREE.BoxGeometry(w + curbThick * 2, curbH, curbThick), curMat);
+      sCurb.position.set(0, curbY, d / 2 + curbThick / 2);
+      sCurb.receiveShadow = true;
+      pondGroup.add(sCurb);
 
-        // 1. Water Plane (Elevated at Y=0.12 - safely above turf ground Y=0, completely visible)
-        const pondWater = new THREE.Mesh(new THREE.PlaneGeometry(p.width, p.depth), waterMat);
-        pondWater.rotation.x = -Math.PI / 2;
-        pondWater.position.set(0, 0.12, 0);
-        pondWater.receiveShadow = true;
-        pondGroup.add(pondWater);
+      // East curb
+      const eCurb = new THREE.Mesh(new THREE.BoxGeometry(curbThick, curbH, d), curMat);
+      eCurb.position.set(w / 2 + curbThick / 2, curbY, 0);
+      eCurb.receiveShadow = true;
+      pondGroup.add(eCurb);
 
-        // 2. Perimeter Curb Enclosure (Hollow border around water edges, NOT a solid box)
-        const curbThick = isPool ? 0.6 : 0.8;
-        const curbH = isPool ? 0.22 : 0.28;
-        const curbY = curbH / 2;
+      // West curb
+      const wCurb = new THREE.Mesh(new THREE.BoxGeometry(curbThick, curbH, d), curMat);
+      wCurb.position.set(-w / 2 - curbThick / 2, curbY, 0);
+      wCurb.receiveShadow = true;
+      pondGroup.add(wCurb);
 
-        // North curb
-        const nCurb = new THREE.Mesh(new THREE.BoxGeometry(p.width + curbThick * 2, curbH, curbThick), curMat);
-        nCurb.position.set(0, curbY, -p.depth / 2 - curbThick / 2);
-        nCurb.receiveShadow = true;
-        pondGroup.add(nCurb);
+      // Special features for specific bodies of water:
+      if (p.id === 'LAKE_PROMENADE') {
+        const pierMat = new THREE.MeshStandardMaterial({ color: 0x92400E, roughness: 0.75 });
+        const pier = new THREE.Mesh(new THREE.BoxGeometry(w * 0.75, 0.35, 3.2), pierMat);
+        pier.position.set(0, 0.22, -d / 2 + 1.6);
+        pier.receiveShadow = true;
+        pondGroup.add(pier);
 
-        // South curb
-        const sCurb = new THREE.Mesh(new THREE.BoxGeometry(p.width + curbThick * 2, curbH, curbThick), curMat);
-        sCurb.position.set(0, curbY, p.depth / 2 + curbThick / 2);
-        sCurb.receiveShadow = true;
-        pondGroup.add(sCurb);
+        const railMat = new THREE.MeshStandardMaterial({ color: 0x78350F, roughness: 0.6 });
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(w * 0.75, 0.6, 0.15), railMat);
+        rail.position.set(0, 0.65, -d / 2 + 3.0);
+        pondGroup.add(rail);
+      } else if (isFountain) {
+        const fountainBase = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.8, 0.6, 16), curMat);
+        fountainBase.position.set(0, 0.3, 0);
+        pondGroup.add(fountainBase);
 
-        // East curb
-        const eCurb = new THREE.Mesh(new THREE.BoxGeometry(curbThick, curbH, p.depth), curMat);
-        eCurb.position.set(p.width / 2 + curbThick / 2, curbY, 0);
-        eCurb.receiveShadow = true;
-        pondGroup.add(eCurb);
+        const sprayMat = new THREE.MeshStandardMaterial({
+          color: 0xBAE6FD,
+          roughness: 0.1,
+          metalness: 0.1,
+          transparent: true,
+          opacity: 0.7
+        });
+        const spray = new THREE.Mesh(new THREE.ConeGeometry(0.8, 3.5, 8), sprayMat);
+        spray.position.set(0, 2.0, 0);
+        pondGroup.add(spray);
+      } else if (isPool) {
+        const laneMat = new THREE.MeshBasicMaterial({ color: 0x0284C7 });
+        [-w / 4, 0, w / 4].forEach(lx => {
+          const lane = new THREE.Mesh(new THREE.PlaneGeometry(0.2, d - 2), laneMat);
+          lane.rotation.x = -Math.PI / 2;
+          lane.position.set(lx, 0.13, 0);
+          pondGroup.add(lane);
+        });
+      } else {
+        // Decorative water lilies / lotus leaves on natural retention ponds
+        const padMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.8 });
+        [[-w * 0.25, -d * 0.2], [w * 0.2, d * 0.25], [-w * 0.1, d * 0.15]].forEach(([lx, lz]) => {
+          const pad = new THREE.Mesh(new THREE.CircleGeometry(0.7, 8), padMat);
+          pad.rotation.x = -Math.PI / 2;
+          pad.position.set(lx, 0.13, lz);
+          pondGroup.add(pad);
+        });
+      }
 
-        // West curb
-        const wCurb = new THREE.Mesh(new THREE.BoxGeometry(curbThick, curbH, p.depth), curMat);
-        wCurb.position.set(-p.width / 2 - curbThick / 2, curbY, 0);
-        wCurb.receiveShadow = true;
-        pondGroup.add(wCurb);
+      return pondGroup;
+    }
 
-        // Special features for specific bodies of water:
-        if (p.id === 'LAKE_PROMENADE') {
-          // Teak wooden boardwalk pier along water edge (หลัง ท.0019)
-          const pierMat = new THREE.MeshStandardMaterial({ color: 0x92400E, roughness: 0.75 });
-          const pier = new THREE.Mesh(new THREE.BoxGeometry(p.width * 0.75, 0.35, 3.2), pierMat);
-          pier.position.set(0, 0.22, -p.depth / 2 + 1.6);
-          pier.receiveShadow = true;
-          pondGroup.add(pier);
+    // Dynamic Synchronizer for all Water Features (Standard + Custom Ponds)
+    syncWaterFromModel() {
+      if (!this.waterMeshes) this.waterMeshes = new Map();
+      const waterList = window.EnergyTwin && window.EnergyTwin.getWaterList ? window.EnergyTwin.getWaterList() : [];
+      const currentIds = new Set(waterList.map(w => w.id));
 
-          const railMat = new THREE.MeshStandardMaterial({ color: 0x78350F, roughness: 0.6 });
-          const rail = new THREE.Mesh(new THREE.BoxGeometry(p.width * 0.75, 0.6, 0.15), railMat);
-          rail.position.set(0, 0.65, -p.depth / 2 + 3.0);
-          pondGroup.add(rail);
-        } else if (isFountain) {
-          // Decorative fountain basin & water spray
-          const fountainBase = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.8, 0.6, 16), curbMat);
-          fountainBase.position.set(0, 0.3, 0);
-          pondGroup.add(fountainBase);
-
-          const sprayMat = new THREE.MeshStandardMaterial({
-            color: 0xBAE6FD,
-            roughness: 0.1,
-            metalness: 0.1,
-            transparent: true,
-            opacity: 0.7
-          });
-          const spray = new THREE.Mesh(new THREE.ConeGeometry(0.8, 3.5, 8), sprayMat);
-          spray.position.set(0, 2.0, 0);
-          pondGroup.add(spray);
-        } else if (isPool) {
-          // Swimming lane lines
-          const laneMat = new THREE.MeshBasicMaterial({ color: 0x0284C7 });
-          [-p.width / 4, 0, p.width / 4].forEach(lx => {
-            const lane = new THREE.Mesh(new THREE.PlaneGeometry(0.2, p.depth - 2), laneMat);
-            lane.rotation.x = -Math.PI / 2;
-            lane.position.set(lx, 0.13, 0);
-            pondGroup.add(lane);
-          });
+      // 1. Remove deleted custom water meshes
+      for (const [id, mesh] of this.waterMeshes.entries()) {
+        if (id === 'WEST_CANAL') continue; // Preserve canal
+        if (!currentIds.has(id)) {
+          if (mesh.parent) mesh.parent.remove(mesh);
+          else this.scene.remove(mesh);
+          if (mesh.traverse) {
+            mesh.traverse(c => {
+              if (c.geometry) c.geometry.dispose();
+              if (c.material) {
+                if (Array.isArray(c.material)) c.material.forEach(m => m.dispose());
+                else c.material.dispose();
+              }
+            });
+          }
+          this.waterMeshes.delete(id);
         }
+      }
 
-        this.scene.add(pondGroup);
-        this.waterMeshes.set(p.id, pondGroup);
+      // 2. Add or update water features
+      waterList.forEach(w => {
+        let mesh = this.waterMeshes.get(w.id);
+        if (!mesh) {
+          mesh = this.createDynamicWaterMesh(w);
+          this.scene.add(mesh);
+          this.waterMeshes.set(w.id, mesh);
+        }
+        mesh.position.set(Number(w.x) || 0, 0, Number(w.z) || 0);
+        if (mesh.isGroup) {
+          mesh.rotation.y = Number(w.rotation_y) || 0;
+        } else {
+          mesh.rotation.z = -(Number(w.rotation_y) || 0);
+        }
+        mesh.visible = !w.hidden;
+        if (w.width && w.depth) {
+          this.updateWaterDimensions(w.id, w.width, w.depth);
+        }
       });
+      this.needsRender = true;
+    }
+
+    // Campus Retention Ponds and Water Features Initializer
+    setupCentralRetentionPonds() {
+      this.syncWaterFromModel();
     }
 
     // 500 kV Switchyard: High-voltage gantry structures, transformers, busbars, control house, gravel ground
@@ -1379,6 +1431,961 @@
       this.scene.add(lampsGroup);
     }
 
+    // ── Procedural Textures & Photo-Based Asset Generators (Sai Noi Reference Photos) ──
+
+    // 1. Thai National Flag Texture (1:1:2:1:1 Regulation Tricolor Stripes)
+    createThaiFlagTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 300;
+      canvas.height = 200;
+      const ctx = canvas.getContext('2d');
+      const h = 200 / 6;
+      ctx.fillStyle = '#DC2626'; // Red outer stripes
+      ctx.fillRect(0, 0, 300, 200);
+      ctx.fillStyle = '#FFFFFF'; // White inner stripes
+      ctx.fillRect(0, h, 300, h * 4);
+      ctx.fillStyle = '#1E3A8A'; // Blue center stripe (double width)
+      ctx.fillRect(0, h * 2, 300, h * 2);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // 2. Official EGAT Sai Noi Office Entrance Sign Texture (ป้ายหน้าสำนักงาน (2).jpg)
+    createOfficeSignTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+
+      // Architectural silver composite panel background with vertical grooved joints
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(0, 0, 1024, 360);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      for (let x = 160; x < 1024; x += 150) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 360); ctx.stroke();
+      }
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(4, 4, 1016, 352);
+
+      // EGAT Crest Emblem on Left (Thailand Map + Red Lightning)
+      ctx.fillStyle = '#EAB308';
+      ctx.beginPath();
+      ctx.ellipse(110, 155, 52, 75, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.moveTo(115, 105); ctx.lineTo(92, 155); ctx.lineTo(112, 155);
+      ctx.lineTo(98, 205); ctx.lineTo(128, 145); ctx.lineTo(108, 145); ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#0369A1';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(110, 155, 68, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Sharp Official Typography
+      ctx.fillStyle = '#0369A1';
+      ctx.font = 'bold 36px "Sarabun", "Prompt", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย', 210, 75);
+
+      ctx.font = 'bold 32px "Sarabun", "Prompt", sans-serif';
+      ctx.fillText('สำนักงานไทรน้อย', 210, 125);
+
+      ctx.font = 'bold 22px "Prompt", "Helvetica Neue", sans-serif';
+      ctx.fillText('ELECTRICITY GENERATING AUTHORITY OF THAILAND', 210, 180);
+      ctx.fillText('SAINOI OFFICE', 210, 220);
+
+      ctx.font = 'bold 20px "Sarabun", sans-serif';
+      ctx.fillStyle = '#0284C7';
+      ctx.fillText('สถานีไฟฟ้าแรงสูงไทรน้อย • SAINOI SUBSTATION', 210, 280);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    // 3. Royal Ceremonial Portrait Texture for Office Entrance Arch
+    createRoyalPortraitTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 400;
+      canvas.height = 600;
+      const ctx = canvas.getContext('2d');
+
+      // Golden ornate frame
+      ctx.fillStyle = '#CA8A04';
+      ctx.fillRect(0, 0, 400, 600);
+      ctx.fillStyle = '#FEF08A';
+      ctx.fillRect(20, 20, 360, 560);
+
+      const grad = ctx.createRadialGradient(200, 270, 30, 200, 270, 170);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.7, '#FEF9C3');
+      grad.addColorStop(1, '#FDE047');
+      ctx.fillStyle = grad;
+      ctx.fillRect(32, 32, 336, 460);
+
+      // Royal Silhouette / Portrait
+      ctx.fillStyle = '#854D0E';
+      ctx.beginPath();
+      ctx.arc(200, 175, 48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(200, 300, 80, 95, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Royal Insignia & "ทรงพระเจริญ"
+      ctx.fillStyle = '#B45309';
+      ctx.font = 'bold 34px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('👑', 200, 65);
+      ctx.font = 'bold 18px "Sarabun", sans-serif';
+      ctx.fillStyle = '#713F12';
+      ctx.fillText('ทรงพระเจริญ', 200, 540);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // 4. Tall Office Totem Pylon Texture (ป้ายสูงหน้าสนง.JPG)
+    createPylonTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      // White architectural tower facade
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(0, 0, 512, 1024);
+
+      // Perforated micro-dot pattern
+      ctx.fillStyle = '#E2E8F0';
+      for (let y = 60; y < 1000; y += 14) {
+        for (let x = 30; x < 490; x += 14) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Golden EGAT map crest
+      ctx.fillStyle = '#EAB308';
+      ctx.beginPath();
+      ctx.ellipse(256, 170, 60, 85, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.moveTo(260, 120); ctx.lineTo(235, 170); ctx.lineTo(256, 170);
+      ctx.lineTo(242, 220); ctx.lineTo(275, 160); ctx.lineTo(254, 160); ctx.closePath();
+      ctx.fill();
+
+      // Curved Thai Arched Text
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 22px "Sarabun", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย', 256, 290);
+
+      // Prominent EGAT Blue Lettering
+      ctx.fillStyle = '#0284C7';
+      ctx.font = 'bold 74px "Prompt", "Helvetica Neue", sans-serif';
+      ctx.fillText('EGAT', 256, 420);
+
+      // Lower modern louver bars
+      ctx.fillStyle = '#CBD5E1';
+      for (let y = 500; y < 950; y += 22) {
+        ctx.fillRect(70, y, 372, 8);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // 5. Sunflower Field Check-In Board Texture (ป้ายทานตะวัน.jpg)
+    createSunflowerCheckinTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 200;
+      const ctx = canvas.getContext('2d');
+
+      // Crisp white signboard
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 600, 200);
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(4, 4, 592, 192);
+
+      // Red pin icon & text: "📍 CHECK IN ทุ่งทานตะวัน"
+      ctx.font = 'bold 44px "Prompt", "Sarabun", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#EF4444';
+      ctx.fillText('📍', 75, 90);
+      ctx.fillStyle = '#0F172A';
+      ctx.fillText('CHECK IN ทุ่งทานตะวัน', 330, 90);
+
+      // Sub-line: "@กฟผ.ไทรน้อย" in bright golden amber
+      ctx.font = 'bold 38px "Prompt", "Sarabun", sans-serif';
+      ctx.fillStyle = '#D97706';
+      ctx.fillText('@กฟผ.ไทรน้อย', 300, 155);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // 6. Perimeter Entrance Fence Wall Texture (ป้ายหน้ารั้ว.jpg)
+    createFenceWallTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      // White architectural wall with perforated texture
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(0, 0, 1024, 256);
+      ctx.fillStyle = '#E2E8F0';
+      for (let y = 20; y < 200; y += 12) {
+        for (let x = 20; x < 1000; x += 12) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Golden flowing wave ribbon across bottom
+      ctx.fillStyle = '#EAB308';
+      ctx.beginPath();
+      ctx.moveTo(0, 210);
+      ctx.bezierCurveTo(250, 190, 500, 240, 750, 205);
+      ctx.bezierCurveTo(880, 190, 980, 215, 1024, 210);
+      ctx.lineTo(1024, 256);
+      ctx.lineTo(0, 256);
+      ctx.closePath();
+      ctx.fill();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // 7. ENGY Robot Mascot Face Texture (mascot ทานตะวัน 1-3)
+    createEngyFaceTexture(variant = 'salute') {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      // White robot face chassis
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Cheerful robotic LED eyes (Cyan-blue glow)
+      if (variant === 'thumbsup') {
+        // Left eye open, right eye winking 😉
+        ctx.fillStyle = '#0284C7';
+        ctx.beginPath();
+        ctx.ellipse(80, 115, 22, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(74, 105, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Right eye winking arc with star twinkle
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.arc(176, 120, 20, 0.8 * Math.PI, 0.2 * Math.PI, true);
+        ctx.stroke();
+      } else {
+        // Both eyes wide & cheerful
+        ctx.fillStyle = '#0284C7';
+        [80, 176].forEach(ex => {
+          ctx.beginPath();
+          ctx.ellipse(ex, 115, 22, 28, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(ex - 6, 105, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0284C7';
+        });
+      }
+
+      // Rosy cheeks
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
+      ctx.beginPath(); ctx.arc(60, 155, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(196, 155, 15, 0, Math.PI * 2); ctx.fill();
+
+      // Big cheerful smile
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      if (variant === 'cheer') {
+        ctx.fillStyle = '#DC2626';
+        ctx.arc(128, 155, 30, 0, Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.arc(128, 155, 26, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // 8. Procedural Parking Lot Surface Texture (Stalls, Wheel Stops, Accessible/EV Bays, Direction Arrows)
+    createParkingLotTexture(w = 26, d = 16, isCovered = false) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      // Charcoal asphalt surface
+      ctx.fillStyle = isCovered ? '#1E293B' : '#334155';
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Fine asphalt noise
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+      for (let i = 0; i < 2000; i++) {
+        const nx = Math.random() * 512;
+        const ny = Math.random() * 512;
+        ctx.fillRect(nx, ny, 2, 2);
+      }
+
+      // Yellow outer border curb
+      ctx.strokeStyle = '#EAB308';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, 500, 500);
+
+      // White parking stall divider stripes
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 4;
+      const numStalls = 8;
+      const stallW = 500 / numStalls;
+
+      // North row stalls
+      for (let i = 1; i < numStalls; i++) {
+        const sx = 6 + i * stallW;
+        ctx.beginPath();
+        ctx.moveTo(sx, 6);
+        ctx.lineTo(sx, 180);
+        ctx.stroke();
+      }
+      // South row stalls
+      for (let i = 1; i < numStalls; i++) {
+        const sx = 6 + i * stallW;
+        ctx.beginPath();
+        ctx.moveTo(sx, 332);
+        ctx.lineTo(sx, 506);
+        ctx.stroke();
+      }
+
+      // One Accessible / EV Charging bay in vibrant blue
+      ctx.fillStyle = '#0284C7';
+      ctx.fillRect(6, 6, stallW, 174);
+      ctx.font = 'bold 36px serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('♿', 6 + stallW / 2, 95);
+      ctx.font = 'bold 24px serif';
+      ctx.fillText('⚡ EV', 6 + stallW / 2, 145);
+
+      // Driving lane arrows (Center driveway)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      // Arrow Right
+      ctx.moveTo(220, 256); ctx.lineTo(260, 240); ctx.lineTo(260, 250);
+      ctx.lineTo(310, 250); ctx.lineTo(310, 262); ctx.lineTo(260, 262);
+      ctx.lineTo(260, 272); ctx.closePath();
+      ctx.fill();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // ── 3D Asset Mesh Builders ──
+
+    // 1. Office Entrance Monument Sign 2 with Royal Arch, Draped Swag Garland & 6 Thai Flags
+    createOfficeEntranceSign2Mesh() {
+      const group = new THREE.Group();
+      group.name = 'OfficeEntranceSign2';
+      group.userData = { id: 'SIGN_OFFICE_MAIN_2', origW: 14, origD: 4 };
+
+      // Base Curb Planter Bed
+      const curbMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.75 });
+      const basePlanter = new THREE.Mesh(new THREE.BoxGeometry(14, 0.45, 3.8), curbMat);
+      basePlanter.position.set(0, 0.225, 0);
+      basePlanter.receiveShadow = true;
+      group.add(basePlanter);
+
+      // Planter Soil
+      const soilMat = new THREE.MeshStandardMaterial({ color: 0x3E2723, roughness: 0.95 });
+      const soilMesh = new THREE.Mesh(new THREE.PlaneGeometry(13.4, 3.4), soilMat);
+      soilMesh.rotation.x = -Math.PI / 2;
+      soilMesh.position.set(0, 0.46, 0);
+      group.add(soilMesh);
+
+      // Purple Flower Bushes (Ruellia tuberosa / ดอกต้อยติ่งเทศ as in reference photo)
+      const bushMat = new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.8 });
+      const flowerMat = new THREE.MeshStandardMaterial({ color: 0x9333EA, roughness: 0.5 });
+      for (let fx = -6.0; fx <= 6.0; fx += 0.85) {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 6, 6), bushMat);
+        b.position.set(fx + (Math.random() - 0.5) * 0.2, 0.65, 1.2 + (Math.random() - 0.5) * 0.3);
+        group.add(b);
+
+        // Purple flower dot accents
+        [-0.1, 0.1].forEach(dx => {
+          const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 4, 4), flowerMat);
+          fl.position.set(b.position.x + dx, b.position.y + 0.18, b.position.z + 0.08);
+          group.add(fl);
+        });
+      }
+
+      // Silver Architectural Monument Sign Wall
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.3, roughness: 0.4 });
+      const signFaceTex = this.createOfficeSignTexture();
+      const signFaceMat = new THREE.MeshStandardMaterial({ map: signFaceTex, roughness: 0.45 });
+
+      // Multi-material box: front face (+Z) has sign text texture
+      const signBoxGeo = new THREE.BoxGeometry(12.5, 2.8, 0.45);
+      const signBoxMats = [silverMat, silverMat, silverMat, silverMat, signFaceMat, silverMat];
+      const signBox = new THREE.Mesh(signBoxGeo, signBoxMats);
+      signBox.position.set(0, 1.85, 0.2);
+      signBox.castShadow = true;
+      signBox.receiveShadow = true;
+      group.add(signBox);
+
+      // Festive Draped Swag Garland (ผ้าระบายสีเหลืองสลับขาว) along Top Edge
+      const yellowSwagMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.6 });
+      const whiteSwagMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.5 });
+      const swagCount = 11;
+      const swagSpacing = 12.0 / (swagCount - 1);
+      for (let i = 0; i < swagCount; i++) {
+        const sx = -6.0 + i * swagSpacing;
+        const sMat = (i % 2 === 0) ? yellowSwagMat : whiteSwagMat;
+        const swag = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.08, 6, 12, Math.PI), sMat);
+        swag.rotation.z = Math.PI;
+        swag.position.set(sx, 3.25, 0.45);
+        group.add(swag);
+      }
+
+      // Royal Ceremonial Portrait Arch Above Sign
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xEAB308, metalness: 0.85, roughness: 0.25 });
+      const archFrame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.2, 0.15), goldMat);
+      archFrame.position.set(0, 4.9, 0.2);
+      group.add(archFrame);
+
+      const portraitTex = this.createRoyalPortraitTexture();
+      const portraitPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.9), new THREE.MeshStandardMaterial({ map: portraitTex }));
+      portraitPlane.position.set(0, 4.9, 0.29);
+      group.add(portraitPlane);
+
+      // Golden Crown Emblem at Top
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.15, 0.6, 8), goldMat);
+      crown.position.set(0, 6.7, 0.2);
+      group.add(crown);
+
+      // Gold & Silver Urns (พานพุ่มทอง-เงิน)
+      const urnGold = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.7, 8), goldMat);
+      urnGold.position.set(-1.6, 3.6, 0.3);
+      group.add(urnGold);
+
+      const silverUrnMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.9, roughness: 0.2 });
+      const urnSilver = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.7, 8), silverUrnMat);
+      urnSilver.position.set(1.6, 3.6, 0.3);
+      group.add(urnSilver);
+
+      // 6 Thai National Flags on Silver Flagpoles (3 left, 3 right)
+      const flagPoleMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.9, roughness: 0.2 });
+      const flagTex = this.createThaiFlagTexture();
+      const flagMat = new THREE.MeshStandardMaterial({ map: flagTex, side: THREE.DoubleSide });
+
+      const flagOffsets = [-4.6, -3.6, -2.6, 2.6, 3.6, 4.6];
+      flagOffsets.forEach((fx, idx) => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 3.0, 8), flagPoleMat);
+        const tilt = (idx < 3 ? -0.12 : 0.12);
+        pole.rotation.z = tilt;
+        pole.position.set(fx, 4.4, 0.1);
+        group.add(pole);
+
+        const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.8), flagMat);
+        banner.position.set(fx + (idx < 3 ? 0.6 : 0.6), 5.4, 0.15);
+        banner.rotation.y = 0.2;
+        group.add(banner);
+      });
+
+      return group;
+    }
+
+    // 2. ENGY Mascot 3D Model with Poses (Salute, Thumbs-up, Cheer)
+    createEngyMascotMesh(variant = 'salute') {
+      const group = new THREE.Group();
+      group.name = 'Mascot_Engy_' + variant;
+      group.userData = { id: 'MASCOT_ENGY_' + variant.toUpperCase(), origW: 4, origD: 4 };
+
+      // Round Concrete Pedestal
+      const pedBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.2, 1.35, 0.35, 16),
+        new THREE.MeshStandardMaterial({ color: 0xF1F5F9, roughness: 0.8 })
+      );
+      pedBase.position.set(0, 0.175, 0);
+      pedBase.receiveShadow = true;
+      group.add(pedBase);
+
+      const pedTrim = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.22, 1.22, 0.08, 16),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 })
+      );
+      pedTrim.position.set(0, 0.36, 0);
+      group.add(pedTrim);
+
+      // Mascot Body Hierarchy
+      const mascot = new THREE.Group();
+      mascot.position.set(0, 0.4, 0);
+
+      // Sturdy Dark Blue Robot Legs
+      const blueSuitMat = new THREE.MeshStandardMaterial({ color: 0x1E3A8A, roughness: 0.5 });
+      const yellowBootMat = new THREE.MeshStandardMaterial({ color: 0xEAB308, roughness: 0.4 });
+      [-0.26, 0.26].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.65, 8), blueSuitMat);
+        leg.position.set(lx, 0.325, 0);
+        mascot.add(leg);
+
+        const boot = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.22, 0.42), yellowBootMat);
+        boot.position.set(lx, 0.11, 0.08);
+        mascot.add(boot);
+      });
+
+      // Torso (White Robot Chassis with Utility Belt & EGAT Lightning Badge)
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.35 });
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.44, 0.85, 16), whiteMat);
+      torso.position.set(0, 1.05, 0);
+      mascot.add(torso);
+
+      // Dark Blue Utility Belt
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.49, 0.12, 16), blueSuitMat);
+      belt.position.set(0, 0.72, 0);
+      mascot.add(belt);
+
+      // Chest Emblem (EGAT Lightning)
+      const badge = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.05), yellowBootMat);
+      badge.position.set(0, 1.15, 0.46);
+      mascot.add(badge);
+
+      // Spherical Robot Head
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 16), whiteMat);
+      head.position.set(0, 1.9, 0);
+      mascot.add(head);
+
+      // Face Plane with Variant Expression
+      const faceTex = this.createEngyFaceTexture(variant);
+      const facePlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.68, 0.68),
+        new THREE.MeshStandardMaterial({ map: faceTex, transparent: true })
+      );
+      facePlane.position.set(0, 1.9, 0.48);
+      mascot.add(facePlane);
+
+      // Arm & Head Accessories by Variant
+      const yellowGloveMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.4 });
+
+      if (variant === 'salute') {
+        // Pilot / Captain Hat
+        const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 16), blueSuitMat);
+        hatBrim.position.set(0, 2.32, 0.06);
+        hatBrim.rotation.x = -0.15;
+        mascot.add(hatBrim);
+
+        const hatCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.58, 0.24, 16), blueSuitMat);
+        hatCrown.position.set(0, 2.45, 0.04);
+        hatCrown.rotation.x = -0.15;
+        mascot.add(hatCrown);
+
+        const hatVisor = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.06, 0.25), yellowBootMat);
+        hatVisor.position.set(0, 2.32, 0.42);
+        hatVisor.rotation.x = 0.2;
+        mascot.add(hatVisor);
+
+        // Right Arm Saluting
+        const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.45, 8), blueSuitMat);
+        rUpper.position.set(0.55, 1.3, 0.1);
+        rUpper.rotation.z = -Math.PI / 4;
+        mascot.add(rUpper);
+
+        const rForearm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.42, 8), blueSuitMat);
+        rForearm.position.set(0.65, 1.65, 0.25);
+        rForearm.rotation.z = Math.PI / 3;
+        mascot.add(rForearm);
+
+        const rHand = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), yellowGloveMat);
+        rHand.position.set(0.48, 2.1, 0.38);
+        mascot.add(rHand);
+
+        // Left Arm Relaxed at side
+        const lArm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.6, 8), blueSuitMat);
+        lArm.position.set(-0.55, 1.15, 0);
+        mascot.add(lArm);
+        const lHand = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), yellowGloveMat);
+        lHand.position.set(-0.55, 0.8, 0);
+        mascot.add(lHand);
+
+      } else if (variant === 'thumbsup') {
+        // Yellow Spiky Lightning Hair
+        [-0.15, 0, 0.15].forEach((hx, idx) => {
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.45, 6), yellowGloveMat);
+          spike.position.set(hx, 2.5, 0);
+          spike.rotation.z = (idx - 1) * -0.25;
+          mascot.add(spike);
+        });
+
+        // Right Arm Extended with Big Thumbs-Up 👍
+        const rArm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.55, 8), blueSuitMat);
+        rArm.position.set(0.55, 1.15, 0.2);
+        rArm.rotation.x = Math.PI / 3;
+        mascot.add(rArm);
+
+        const rFist = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), yellowGloveMat);
+        rFist.position.set(0.55, 1.25, 0.52);
+        mascot.add(rFist);
+
+        const rThumb = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.18, 6), yellowGloveMat);
+        rThumb.position.set(0.55, 1.4, 0.52);
+        mascot.add(rThumb);
+
+        // Left Arm Bent on Hip
+        const lArm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 8), blueSuitMat);
+        lArm.position.set(-0.55, 1.15, 0.05);
+        lArm.rotation.z = 0.3;
+        mascot.add(lArm);
+        const lHand = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), yellowGloveMat);
+        lHand.position.set(-0.48, 0.88, 0.15);
+        mascot.add(lHand);
+
+      } else {
+        // 'cheer' - Both Arms Raised High Celebrating 🙌
+        [-0.15, 0, 0.15].forEach((hx, idx) => {
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.45, 6), yellowGloveMat);
+          spike.position.set(hx, 2.5, 0);
+          spike.rotation.z = (idx - 1) * -0.25;
+          mascot.add(spike);
+        });
+
+        [-1, 1].forEach(side => {
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.65, 8), blueSuitMat);
+          arm.position.set(side * 0.65, 1.6, 0);
+          arm.rotation.z = side * -0.65;
+          mascot.add(arm);
+
+          const fist = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), yellowGloveMat);
+          fist.position.set(side * 0.85, 1.95, 0);
+          mascot.add(fist);
+        });
+      }
+
+      group.add(mascot);
+      return group;
+    }
+
+    // 3. Tall Office Totem Pylon Monument Sign (ป้ายสูงหน้าสนง.JPG)
+    createOfficePylonMesh() {
+      const group = new THREE.Group();
+      group.name = 'OfficePylonTall';
+      group.userData = { id: 'PYLON_CAMPUS_TALL', origW: 4, origD: 4 };
+
+      // Stepped Base Plinth
+      const plinthMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.8 });
+      const base1 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.5, 2.8), plinthMat);
+      base1.position.set(0, 0.25, 0);
+      group.add(base1);
+
+      const base2 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.3, 2.4), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
+      base2.position.set(0, 0.65, 0);
+      group.add(base2);
+
+      // Vertical Modern Tower Facade
+      const pylonTex = this.createPylonTexture();
+      const towerFaceMat = new THREE.MeshStandardMaterial({ map: pylonTex, roughness: 0.45 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.4 });
+
+      const towerGeo = new THREE.BoxGeometry(1.6, 10.5, 0.65);
+      const towerMats = [whiteMat, whiteMat, whiteMat, whiteMat, towerFaceMat, whiteMat];
+      const tower = new THREE.Mesh(towerGeo, towerMats);
+      tower.position.set(0, 5.9, 0);
+      tower.castShadow = true;
+      group.add(tower);
+
+      // High-Relief 3D Blue Letters "EGAT" on front
+      const egatBlueMat = new THREE.MeshStandardMaterial({
+        color: 0x0284C7,
+        metalness: 0.6,
+        roughness: 0.2
+      });
+      const letterBlock = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.35, 0.12), egatBlueMat);
+      letterBlock.position.set(0, 5.5, 0.38);
+      group.add(letterBlock);
+
+      // Modern Vertical Louver Side Fins
+      const finMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.7 });
+      [-0.85, 0.85].forEach(fx => {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 10.2, 0.4), finMat);
+        fin.position.set(fx, 5.9, 0);
+        group.add(fin);
+      });
+
+      return group;
+    }
+
+    // 4. Sunflower Field Check-In Board & 3D Standing Letters (ป้ายทานตะวัน.jpg)
+    createSunflowerCheckinSignMesh() {
+      const group = new THREE.Group();
+      group.name = 'SunflowerCheckinSign';
+      group.userData = { id: 'SIGN_SUNFLOWER_CHECKIN', origW: 8, origD: 3 };
+
+      // Twin Black Steel Upright Stanchions
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.6, metalness: 0.5 });
+      [-1.8, 1.8].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), legMat);
+        leg.position.set(lx, 1.1, 0);
+        group.add(leg);
+      });
+
+      // Horizontal Check-In Signboard
+      const checkinTex = this.createSunflowerCheckinTexture();
+      const boardMat = new THREE.MeshStandardMaterial({ map: checkinTex, roughness: 0.5 });
+      const board = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.4, 0.12), [legMat, legMat, legMat, legMat, boardMat, legMat]);
+      board.position.set(0, 1.9, 0);
+      board.castShadow = true;
+      group.add(board);
+
+      // Freestanding Golden-Yellow 3D Block Letters: "กฟผ.ไทรน้อย"
+      const yellowLetterMat = new THREE.MeshStandardMaterial({
+        color: 0xFACC15,
+        roughness: 0.3,
+        metalness: 0.2
+      });
+      const letterBar = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.65, 0.25), yellowLetterMat);
+      letterBar.position.set(0, 0.35, 0.6);
+      group.add(letterBar);
+
+      // Sunflower Flowerhead accents around sign base
+      const petalMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.7 });
+      const centerMat = new THREE.MeshStandardMaterial({ color: 0x78350F, roughness: 0.9 });
+      [-2.4, -1.2, 1.2, 2.4].forEach(sx => {
+        const flower = new THREE.Group();
+        flower.position.set(sx, 0.4, 0.3);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 6), new THREE.MeshStandardMaterial({ color: 0x15803D }));
+        flower.add(stem);
+        const headDisc = new THREE.Mesh(new THREE.CircleGeometry(0.22, 12), petalMat);
+        headDisc.position.set(0, 0.3, 0.05);
+        flower.add(headDisc);
+        const seedDisc = new THREE.Mesh(new THREE.CircleGeometry(0.10, 10), centerMat);
+        seedDisc.position.set(0, 0.3, 0.06);
+        flower.add(seedDisc);
+        group.add(flower);
+      });
+
+      return group;
+    }
+
+    // 5. Perimeter Entrance Fence Wall with 3D Stainless Steel EGAT Letters (ป้ายหน้ารั้ว.jpg)
+    createFenceWallSignMesh() {
+      const group = new THREE.Group();
+      group.name = 'FenceWallSign';
+      group.userData = { id: 'FENCE_WALL_SIGN', origW: 22, origD: 4 };
+
+      // Manicured Deep Green Hedge Wall Backdrop
+      const hedgeMat = new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.85 });
+      const hedge = new THREE.Mesh(new THREE.BoxGeometry(22, 2.6, 1.2), hedgeMat);
+      hedge.position.set(0, 1.3, -0.6);
+      hedge.castShadow = true;
+      group.add(hedge);
+
+      // White Perforated Architectural Wall with Wave Ribbon
+      const fenceTex = this.createFenceWallTexture();
+      const wallMat = new THREE.MeshStandardMaterial({ map: fenceTex, roughness: 0.5 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.4 });
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(19, 1.9, 0.35), [whiteMat, whiteMat, whiteMat, whiteMat, wallMat, whiteMat]);
+      wall.position.set(0, 0.95, 0.1);
+      group.add(wall);
+
+      // Golden Circular EGAT Crest on Left
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xEAB308, metalness: 0.85, roughness: 0.25 });
+      const emblem = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.08, 16), goldMat);
+      emblem.rotation.x = Math.PI / 2;
+      emblem.position.set(-6.5, 1.1, 0.32);
+      group.add(emblem);
+
+      // Large 3D Brushed Stainless Steel Letters: "EGAT"
+      const steelMat = new THREE.MeshStandardMaterial({
+        color: 0xE2E8F0,
+        metalness: 0.92,
+        roughness: 0.18
+      });
+
+      const letterPositions = [
+        { char: 'E', x: -3.0 },
+        { char: 'G', x: -0.5 },
+        { char: 'A', x: 2.0 },
+        { char: 'T', x: 4.5 }
+      ];
+      letterPositions.forEach(lp => {
+        const block = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.14), steelMat);
+        block.position.set(lp.x, 1.1, 0.35);
+        block.castShadow = true;
+        group.add(block);
+      });
+
+      return group;
+    }
+
+    // 6. Resizable Parking Lot / Covered Solar Shed Mesh Generator
+    createParkingLotMesh(spec = {}) {
+      const group = new THREE.Group();
+      const id = spec.id || 'PARKING_LOT';
+      group.name = 'Parking_' + id;
+
+      const w = Math.max(6, Number(spec.width) || 26);
+      const d = Math.max(6, Number(spec.depth) || 16);
+      const isCovered = Boolean(spec.isCovered || (spec.id && spec.id.startsWith('PARKING_SHED')) || spec.category === 'อาคารจอดรถ');
+      group.userData = { id, origW: w, origD: d, isCovered };
+
+      // Asphalt Surface Plane (Elevated at Y=0.06 safely above ground)
+      const asphaltTex = this.createParkingLotTexture(w, d, isCovered);
+      const asphaltMat = new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.8 });
+      const asphaltPlane = new THREE.Mesh(new THREE.PlaneGeometry(w, d), asphaltMat);
+      asphaltPlane.name = 'asphaltPlane';
+      asphaltPlane.rotation.x = -Math.PI / 2;
+      asphaltPlane.position.set(0, 0.06, 0);
+      asphaltPlane.receiveShadow = true;
+      group.add(asphaltPlane);
+
+      // Concrete Wheel Stops (แท่งคอนกรีตกั้นล้อ)
+      const curbMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, roughness: 0.75 });
+      const stallCount = Math.max(2, Math.floor(w / 3.2));
+      const stallSpacing = (w - 2) / stallCount;
+      for (let i = 0; i < stallCount; i++) {
+        const sx = -w / 2 + 1 + i * stallSpacing + stallSpacing / 2;
+        // North row stop
+        const stopN = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.14, 0.22), curbMat);
+        stopN.position.set(sx, 0.13, -d / 2 + 0.9);
+        group.add(stopN);
+        // South row stop
+        const stopS = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.14, 0.22), curbMat);
+        stopS.position.set(sx, 0.13, d / 2 - 0.9);
+        group.add(stopS);
+      }
+
+      // If Covered Parking Shed: Steel Frame Canopy & Solar PV Roof
+      if (isCovered) {
+        const columnMat = new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.8, roughness: 0.3 });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0x1E40AF, metalness: 0.5, roughness: 0.4 });
+
+        // Galvanized Steel Columns along center/edges
+        const colCount = Math.max(2, Math.floor(w / 6));
+        const colSpacing = (w - 2) / (colCount - 1);
+        for (let i = 0; i < colCount; i++) {
+          const cx = -w / 2 + 1 + i * colSpacing;
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.6, 8), columnMat);
+          col.position.set(cx, 1.8, 0);
+          col.castShadow = true;
+          group.add(col);
+
+          // Roof cantilever crossbeam
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.18, d * 0.9), columnMat);
+          beam.position.set(cx, 3.55, 0);
+          group.add(beam);
+        }
+
+        // Slanted Solar Canopy Roof
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d * 0.92), roofMat);
+        roof.position.set(0, 3.65, 0);
+        roof.rotation.x = 0.08; // ~5 degree solar angle
+        roof.castShadow = true;
+        group.add(roof);
+      }
+
+      return group;
+    }
+
+    // Dynamic Landmark Router: builds high-fidelity mesh for any known landmark or custom parking lot
+    createDynamicLandmarkMesh(l) {
+      const id = l.id || '';
+      if (id === 'SIGN_OFFICE_MAIN_2') {
+        return this.createOfficeEntranceSign2Mesh();
+      } else if (id === 'MASCOT_ENGY_SALUTE') {
+        return this.createEngyMascotMesh('salute');
+      } else if (id === 'MASCOT_ENGY_THUMBSUP') {
+        return this.createEngyMascotMesh('thumbsup');
+      } else if (id === 'MASCOT_ENGY_CHEER') {
+        return this.createEngyMascotMesh('cheer');
+      } else if (id === 'PYLON_CAMPUS_TALL') {
+        return this.createOfficePylonMesh();
+      } else if (id === 'SIGN_SUNFLOWER_CHECKIN') {
+        return this.createSunflowerCheckinSignMesh();
+      } else if (id === 'FENCE_WALL_SIGN') {
+        return this.createFenceWallSignMesh();
+      } else if (id.startsWith('PARKING_') || l.category === 'อาคารจอดรถ' || l.category === 'ลานจอดรถ') {
+        return this.createParkingLotMesh(l);
+      }
+      return null;
+    }
+
+    // Dynamic Synchronizer for all Landmarks (Standard + Custom Parking Lots & Mascots)
+    syncLandmarksFromModel() {
+      if (!this.landmarkMeshes) this.landmarkMeshes = new Map();
+      const lmList = window.EnergyTwin && window.EnergyTwin.getLandmarksList ? window.EnergyTwin.getLandmarksList() : [];
+      const currentIds = new Set(lmList.map(l => l.id));
+
+      // 1. Remove deleted custom landmarks
+      for (const [id, mesh] of this.landmarkMeshes.entries()) {
+        const isCore = ['SW_YARD', 'FOOTBALL', 'TURBINE_SCULPTURE', 'SUNFLOWER_FIELD', 'CAMPUS_SIGN', 'OHK_ROUNDABOUT', 'EAST_ROUNDABOUT', 'OHK_GAZEBO', 'SHRINE_VISHNU', 'SHRINE_SEVEN_KINGS', 'CAMPUS_ENTRANCE', 'STORAGE_YARD'].includes(id);
+        if (!isCore && !currentIds.has(id)) {
+          if (mesh.parent) mesh.parent.remove(mesh);
+          else this.scene.remove(mesh);
+          if (mesh.traverse) {
+            mesh.traverse(c => {
+              if (c.geometry) c.geometry.dispose();
+              if (c.material) {
+                if (Array.isArray(c.material)) c.material.forEach(m => m.dispose());
+                else c.material.dispose();
+              }
+            });
+          }
+          this.landmarkMeshes.delete(id);
+        }
+      }
+
+      // 2. Add or update landmark meshes
+      lmList.forEach(l => {
+        let mesh = this.landmarkMeshes.get(l.id);
+        if (!mesh) {
+          mesh = this.createDynamicLandmarkMesh(l);
+          if (mesh) {
+            this.scene.add(mesh);
+            this.landmarkMeshes.set(l.id, mesh);
+          }
+        }
+        if (mesh) {
+          mesh.position.set(Number(l.x) || 0, mesh.position.y || 0, Number(l.z) || 0);
+          mesh.rotation.y = Number(l.rotation_y) || 0;
+          mesh.visible = !l.hidden;
+          if (l.width && l.depth) {
+            this.updateLandmarkDimensions(l.id, l.width, l.depth);
+          }
+        }
+      });
+      this.needsRender = true;
+    }
+
     setupSunflowerFieldAndEntranceSign() {
       this.setupSunflowerField();
       this.setupCampusEntranceSign();
@@ -1435,25 +2442,20 @@
       this.scene.add(shrine2Group);
       this.landmarkMeshes.set('SHRINE_SEVEN_KINGS', shrine2Group);
 
-      // 3. Blue Parking Sheds: ต.0016 and ต.0018
-      const shedMat = new THREE.MeshStandardMaterial({ color: 0x1E40AF, roughness: 0.5 });
-      // ต.0016 โรงจอดรถยนต์ (Between T.0008 and T.0011)
-      const shed16 = new THREE.Mesh(new THREE.BoxGeometry(6, 3.5, 26), shedMat);
-      shed16.position.set(65, 1.75, -45);
+      // 3. Upgraded Parking Sheds: ต.0016 and ต.0018 with Realistic Solar Canopy & Stalls
+      const shed16 = this.createParkingLotMesh({ id: 'PARKING_SHED_16', width: 10, depth: 26, isCovered: true });
+      shed16.position.set(65, 0, -45);
       this.scene.add(shed16);
       this.landmarkMeshes.set('PARKING_SHED_16', shed16);
 
-      // ต.0018 โรงจอดรถยนต์ (In front of T.0012)
-      const shed18 = new THREE.Mesh(new THREE.BoxGeometry(30, 3.5, 7), shedMat);
-      shed18.position.set(15, 1.75, -165);
+      const shed18 = this.createParkingLotMesh({ id: 'PARKING_SHED_18', width: 30, depth: 10, isCovered: true });
+      shed18.position.set(15, 0, -165);
       this.scene.add(shed18);
       this.landmarkMeshes.set('PARKING_SHED_18', shed18);
 
       // 4. ลานกองของ อบค. (Behind T.0012)
       const yardGroup = new THREE.Group();
       yardGroup.name = 'StorageYard';
-
-      // Base pad: asphalt/gravel
       const yardBase = new THREE.Mesh(
         new THREE.BoxGeometry(36, 0.2, 24),
         new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 })
@@ -1462,7 +2464,6 @@
       yardBase.receiveShadow = true;
       yardGroup.add(yardBase);
 
-      // Concrete perimeter curb
       const yardCurb = new THREE.Mesh(
         new THREE.BoxGeometry(36.8, 0.35, 24.8),
         new THREE.MeshStandardMaterial({ color: 0x64748B, roughness: 0.8 })
@@ -1470,7 +2471,6 @@
       yardCurb.position.set(0, 0.18, 0);
       yardGroup.add(yardCurb);
 
-      // Stored equipment crates & industrial containers
       const c1 = new THREE.Mesh(new THREE.BoxGeometry(6, 2.4, 2.5), new THREE.MeshStandardMaterial({ color: 0x0284C7, roughness: 0.45 }));
       c1.position.set(-10, 1.4, -5);
       c1.castShadow = true;
@@ -1494,6 +2494,58 @@
       yardGroup.position.set(15, 0, -195);
       this.scene.add(yardGroup);
       this.landmarkMeshes.set('STORAGE_YARD', yardGroup);
+
+      // ── New Photo-Based Sai Noi Landmarks ──
+      // 5. Office Entrance Monument Sign 2 with Royal Portrait Arch & 6 Flags
+      const sign2Mesh = this.createOfficeEntranceSign2Mesh();
+      sign2Mesh.position.set(75, 0, 180);
+      this.scene.add(sign2Mesh);
+      this.landmarkMeshes.set('SIGN_OFFICE_MAIN_2', sign2Mesh);
+
+      // 6. ENGY Sunflower Mascots 1, 2, 3
+      const engy1 = this.createEngyMascotMesh('salute');
+      engy1.position.set(-22, 0, 245);
+      engy1.rotation.y = 0.2;
+      this.scene.add(engy1);
+      this.landmarkMeshes.set('MASCOT_ENGY_SALUTE', engy1);
+
+      const engy2 = this.createEngyMascotMesh('thumbsup');
+      engy2.position.set(-10, 0, 252);
+      engy2.rotation.y = -0.2;
+      this.scene.add(engy2);
+      this.landmarkMeshes.set('MASCOT_ENGY_THUMBSUP', engy2);
+
+      const engy3 = this.createEngyMascotMesh('cheer');
+      engy3.position.set(-18, 0, 270);
+      engy3.rotation.y = 0.1;
+      this.scene.add(engy3);
+      this.landmarkMeshes.set('MASCOT_ENGY_CHEER', engy3);
+
+      // 7. Tall Office Totem Pylon Sign
+      const pylonMesh = this.createOfficePylonMesh();
+      pylonMesh.position.set(50, 0, 165);
+      this.scene.add(pylonMesh);
+      this.landmarkMeshes.set('PYLON_CAMPUS_TALL', pylonMesh);
+
+      // 8. Sunflower Check-in Signboard & Yellow Standing Letters
+      const checkinMesh = this.createSunflowerCheckinSignMesh();
+      checkinMesh.position.set(-28, 0, 240);
+      checkinMesh.rotation.y = 0.3;
+      this.scene.add(checkinMesh);
+      this.landmarkMeshes.set('SIGN_SUNFLOWER_CHECKIN', checkinMesh);
+
+      // 9. Perimeter Fence Entrance Sign with Hedge & Stainless Steel EGAT
+      const fenceSignMesh = this.createFenceWallSignMesh();
+      fenceSignMesh.position.set(105, 0, 215);
+      fenceSignMesh.rotation.y = -0.15;
+      this.scene.add(fenceSignMesh);
+      this.landmarkMeshes.set('FENCE_WALL_SIGN', fenceSignMesh);
+
+      // 10. Central Main Parking Lot
+      const park1Mesh = this.createParkingLotMesh({ id: 'PARKING_LOT_1', width: 26, depth: 16, isCovered: false });
+      park1Mesh.position.set(25, 0, -30);
+      this.scene.add(park1Mesh);
+      this.landmarkMeshes.set('PARKING_LOT_1', park1Mesh);
     }
 
     createTreeMesh() {
@@ -1845,6 +2897,12 @@
         { id: 'EAST_ROUNDABOUT', text: '🧪 วงเวียนหน้า ท.0018 / ท.0016', x: 200, y: 8, z: -165, color: '#2563EB' },
         { id: 'TURBINE_SCULPTURE', text: '⚙️ ปฏิมากรรมกังหันไอน้ำ', x: 95, y: 14, z: 30, color: '#EA580C' },
         { id: 'SUNFLOWER_FIELD', text: '🌻 ทุ่งทานตะวัน & ป้าย กฟผ.', x: -15, y: 8, z: 260, color: '#EAB308' },
+        { id: 'SIGN_OFFICE_MAIN_2', text: '🏢 ป้ายหน้าสำนักงาน & ซุ้มเฉลิมพระเกียรติ', x: 75, y: 8, z: 180, color: '#0284C7' },
+        { id: 'PYLON_CAMPUS_TALL', text: '📍 ป้ายทาวเวอร์หน้าสำนักงาน EGAT', x: 50, y: 12, z: 165, color: '#0369A1' },
+        { id: 'SIGN_SUNFLOWER_CHECKIN', text: '🌻 จุดเช็คอินทุ่งทานตะวัน', x: -28, y: 7, z: 240, color: '#EAB308' },
+        { id: 'FENCE_WALL_SIGN', text: '🏛️ ป้ายหน้ารั้ว EGAT สแตนเลส', x: 105, y: 7, z: 215, color: '#475569' },
+        { id: 'MASCOT_ENGY_SALUTE', text: '🤖 น้อง ENGY ทานตะวัน', x: -22, y: 6, z: 245, color: '#EAB308' },
+        { id: 'PARKING_LOT_1', text: '🅿️ ลานจอดรถยนต์กลาง', x: 25, y: 6, z: -30, color: '#2563EB' },
         // OHK Specific Landmark Pins (No Soccer field in OHK)
         { id: 'OHK_ROUNDABOUT', text: '🚛 วงเวียนใหญ่ศูนย์ขนส่ง อหข.', x: -265, y: 10, z: -160, color: '#7C3AED' },
         { id: 'OHK_RETENTION_POND', text: '💧 สระน้ำ & ศาลาริมน้ำ อหข.', x: -200, y: 8, z: -95, color: '#0284C7' },
@@ -3818,16 +4876,20 @@
 
     updateWaterDimensions(waterId, newWidth, newDepth) {
       if (!this.waterMeshes) return;
-      const water = this.waterMeshes.get(waterId);
-      if (!water) return;
+      let water = this.waterMeshes.get(waterId);
+      if (!water) {
+        this.syncWaterFromModel();
+        water = this.waterMeshes.get(waterId);
+        if (!water) return;
+      }
       const w = Number(newWidth);
       const d = Number(newDepth);
-      const def = window.EnergyTwin && window.EnergyTwin.defaultWater && window.EnergyTwin.defaultWater[waterId];
-      if (!def) return;
-      const origW = def.width || 20;
-      const origD = def.depth || 40;
+      const def = (window.EnergyTwin && window.EnergyTwin.water && window.EnergyTwin.water[waterId])
+        || (window.EnergyTwin && window.EnergyTwin.defaultWater && window.EnergyTwin.defaultWater[waterId]);
+      const origW = (def && def.width) ? def.width : (water.userData && water.userData.origW ? water.userData.origW : 30);
+      const origD = (def && def.depth) ? def.depth : (water.userData && water.userData.origD ? water.userData.origD : 30);
 
-      if (!isNaN(w) && w > 0 && !isNaN(d) && d > 0) {
+      if (!isNaN(w) && w > 0 && !isNaN(d) && d > 0 && origW > 0 && origD > 0) {
         const scaleW = w / origW;
         const scaleD = d / origD;
         if (water.isGroup) {
@@ -3871,13 +4933,18 @@
 
     updateLandmarkDimensions(landmarkId, newWidth, newDepth) {
       if (!this.landmarkMeshes) return;
-      const lm = this.landmarkMeshes.get(landmarkId);
-      if (!lm) return;
+      let lm = this.landmarkMeshes.get(landmarkId);
+      if (!lm) {
+        this.syncLandmarksFromModel();
+        lm = this.landmarkMeshes.get(landmarkId);
+        if (!lm) return;
+      }
       const w = Number(newWidth);
       const d = Number(newDepth);
-      const def = window.EnergyTwin && window.EnergyTwin.defaultLandmarks && window.EnergyTwin.defaultLandmarks[landmarkId];
-      const origW = (def && def.width) ? def.width : (landmarkId === 'SW_YARD' ? 65 : (landmarkId === 'SUNFLOWER_FIELD' ? 34 : (landmarkId === 'FOOTBALL' ? 28 : (landmarkId === 'OHK_ROUNDABOUT' ? 28 : (landmarkId === 'EAST_ROUNDABOUT' ? 24 : 15)))));
-      const origD = (def && def.depth) ? def.depth : (landmarkId === 'SW_YARD' ? 60 : (landmarkId === 'SUNFLOWER_FIELD' ? 44 : (landmarkId === 'FOOTBALL' ? 56 : (landmarkId === 'OHK_ROUNDABOUT' ? 28 : (landmarkId === 'EAST_ROUNDABOUT' ? 24 : 15)))));
+      const def = (window.EnergyTwin && window.EnergyTwin.landmarks && window.EnergyTwin.landmarks[landmarkId])
+        || (window.EnergyTwin && window.EnergyTwin.defaultLandmarks && window.EnergyTwin.defaultLandmarks[landmarkId]);
+      const origW = (def && def.width) ? def.width : (lm.userData && lm.userData.origW ? lm.userData.origW : (landmarkId === 'SW_YARD' ? 65 : (landmarkId === 'SUNFLOWER_FIELD' ? 34 : (landmarkId === 'FOOTBALL' ? 28 : (landmarkId === 'OHK_ROUNDABOUT' ? 28 : (landmarkId === 'EAST_ROUNDABOUT' ? 24 : 15))))));
+      const origD = (def && def.depth) ? def.depth : (lm.userData && lm.userData.origD ? lm.userData.origD : (landmarkId === 'SW_YARD' ? 60 : (landmarkId === 'SUNFLOWER_FIELD' ? 44 : (landmarkId === 'FOOTBALL' ? 56 : (landmarkId === 'OHK_ROUNDABOUT' ? 28 : (landmarkId === 'EAST_ROUNDABOUT' ? 24 : 15))))));
       if (!isNaN(w) && w > 0 && !isNaN(d) && d > 0 && origW > 0 && origD > 0) {
         lm.scale.set(w / origW, 1, d / origD);
       }
