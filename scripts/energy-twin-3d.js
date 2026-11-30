@@ -3183,41 +3183,106 @@
       group.add(plaza);
     }
 
-    // T.0027: อาคารโรงจอดยานพาหนะ (อขน.) - 62m Steel Frame Multi-Bay Shed
+    // T.0027: อาคารปฏิบัติการและโรงจอดยานพาหนะ อหข. (Workshop & Garage - Curved Dome Hangar matching T.0028 & aerial photo)
     buildOHKGarageT0027(group, width, depth, height) {
-      const steelMat = new THREE.MeshStandardMaterial({ color: 0xB91C1C, metalness: 0.6, roughness: 0.4 }); // Red steel trusses
-      const roofMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.75 });
+      const roofRadius = width * 0.52; // ~31.2m radius to span 60m width
+      const roofMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.68, metalness: 0.25 });
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.6 });
+      const doorMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.85 });
+      const hazardMat = new THREE.MeshStandardMaterial({ color: 0xF59E0B });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x60A5FA, roughness: 0.2, metalness: 0.8 });
 
-      // Corrugated Pitched Roof
-      const roof = new THREE.Mesh(
-        new THREE.ConeGeometry(Math.max(width, depth) * 0.55, 3.5, 4),
-        roofMat
+      // 1. Curved Dome / Barrel Vault Roof (Matching T.0028 & T.0029 dome hangar profile)
+      const curveGeo = new THREE.CylinderGeometry(roofRadius, roofRadius, depth + 1.2, 36, 1, false, 0, Math.PI);
+      const curvedRoof = new THREE.Mesh(curveGeo, roofMat);
+      curvedRoof.rotation.z = Math.PI / 2;
+      curvedRoof.rotation.y = Math.PI / 2;
+      // Proportional dome height matching T.0028
+      curvedRoof.scale.set(0.68, 1, 1);
+      curvedRoof.position.set(0, height + 0.2, 0);
+      curvedRoof.castShadow = true;
+      group.add(curvedRoof);
+
+      // Central Roof Ridge Monitor / Ventilation Clerestory (Matching T.0028)
+      const ridgeH = 1.4;
+      const ridge = new THREE.Mesh(
+        new THREE.BoxGeometry(width * 0.72, ridgeH, depth * 0.32),
+        new THREE.MeshStandardMaterial({ color: 0x64748B, roughness: 0.55 })
       );
-      roof.rotation.y = Math.PI / 4;
-      roof.scale.set(width / Math.max(width, depth), 1, depth / Math.max(width, depth));
-      roof.position.y = height + 1.75 + 0.2;
-      roof.castShadow = true;
-      group.add(roof);
+      ridge.position.y = height + (roofRadius * 0.68) * 0.45 + ridgeH / 2;
+      ridge.castShadow = true;
+      group.add(ridge);
 
-      // 12 Drive-Through Open Service / Inspection Bays along the length
-      const bayCount = 10;
-      const baySpacing = depth / bayCount;
-      const bayMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.9 });
+      // 2. Front Concrete Apron / Inspection Yard Threshold
+      const apron = new THREE.Mesh(
+        new THREE.BoxGeometry(width + 2, 0.15, 6),
+        new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.8 })
+      );
+      apron.position.set(0, 0.08, depth / 2 + 3);
+      apron.receiveShadow = true;
+      group.add(apron);
 
-      for (let i = 0; i < bayCount; i++) {
-        const bz = -depth / 2 + (i + 0.5) * baySpacing;
-
-        // Structural steel columns
-        const col = new THREE.Mesh(new THREE.BoxGeometry(0.5, height, 0.5), steelMat);
-        col.position.set(-width / 2 - 0.1, height / 2 + 0.2, bz);
+      // 3. Western Section (Left half, x: -width/2 to 0): Open-Air High Clearance Drive-Through Inspection Bays
+      // Structural Steel Columns along the front opening
+      const westColCount = 5;
+      const westColSpacing = (width * 0.48) / (westColCount - 1);
+      for (let i = 0; i < westColCount; i++) {
+        const cx = -width * 0.48 + i * westColSpacing;
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.7, height, 0.7), steelMat);
+        col.position.set(cx, height / 2 + 0.2, depth / 2 + 0.1);
         col.castShadow = true;
         group.add(col);
 
-        // Service Door Openings
-        const door = new THREE.Mesh(new THREE.PlaneGeometry(0.1, height * 0.75), bayMat);
-        door.position.set(-width / 2 - 0.05, height * 0.4 + 0.2, bz);
-        group.add(door);
+        // Column Footing Hazard Stripe
+        const baseStripe = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.35, 0.9), hazardMat);
+        baseStripe.position.set(cx, 0.18, depth / 2 + 0.1);
+        group.add(baseStripe);
       }
+
+      // Overhead Structural Beam across Western Open Bays
+      const overheadBeam = new THREE.Mesh(
+        new THREE.BoxGeometry(width * 0.5, 0.8, 0.8),
+        steelMat
+      );
+      overheadBeam.position.set(-width * 0.24, height - 0.2, depth / 2 + 0.1);
+      overheadBeam.castShadow = true;
+      group.add(overheadBeam);
+
+      // Western Open Bay Recess Wall (Dark interior service bay depth effect)
+      const bayInner = new THREE.Mesh(
+        new THREE.PlaneGeometry(width * 0.48, height * 0.78),
+        new THREE.MeshStandardMaterial({ color: 0x0F172A, roughness: 0.95 })
+      );
+      bayInner.position.set(-width * 0.24, height * 0.4 + 0.2, depth / 2 + 0.02);
+      group.add(bayInner);
+
+      // 4. Eastern Section (Right half, x: 0 to width/2): Enclosed Workshop & Inspection Facility
+      // 3 Heavy Workshop Roller Shutter Doors
+      const eastDoorCount = 3;
+      const eastDoorW = width * 0.11;
+      const eastDoorH = height * 0.65;
+      const eastDoorSpacing = (width * 0.46) / eastDoorCount;
+      for (let i = 0; i < eastDoorCount; i++) {
+        const dx = width * 0.08 + (i + 0.5) * eastDoorSpacing;
+        const door = new THREE.Mesh(new THREE.PlaneGeometry(eastDoorW, eastDoorH), doorMat);
+        door.position.set(dx, eastDoorH / 2 + 0.2, depth / 2 + 0.06);
+        group.add(door);
+
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(eastDoorW + 0.2, 0.25, 0.35), hazardMat);
+        stripe.position.set(dx, 0.12, depth / 2 + 0.18);
+        group.add(stripe);
+
+        // Upper Ribbon Clerestory Windows above each roller door
+        const win = new THREE.Mesh(new THREE.PlaneGeometry(eastDoorW, height * 0.18), glassMat);
+        win.position.set(dx, eastDoorH + height * 0.12 + 0.2, depth / 2 + 0.06);
+        group.add(win);
+      }
+
+      // Dividing Fascia Column between West Open Bays and East Enclosed Workshop
+      const dividerCol = new THREE.Mesh(new THREE.BoxGeometry(1.0, height + 0.4, 0.9), steelMat);
+      dividerCol.position.set(0, (height + 0.4) / 2 + 0.2, depth / 2 + 0.15);
+      dividerCol.castShadow = true;
+      group.add(dividerCol);
     }
 
     // T.0028 & T.0029: อาคารปฏิบัติการ 1-2 (ซ่อมเครื่องจักรกลหนัก) with Overhead Crane Bay
