@@ -5,6 +5,10 @@ echo ===========================================================================
 echo    กำลังเริ่มระบบ Sainoi Energy Dashboard & 3D Building Digital Twin...
 echo ==============================================================================
 echo.
+where node >nul 2>nul && (
+  echo กำลังเริ่ม Local Layout Save Server บนพอร์ต 3333...
+  start /b "" node scripts\save-default-layout-server.js
+)
 echo กำลังเปิด Web Server บนพอร์ต 8088...
 echo.
 

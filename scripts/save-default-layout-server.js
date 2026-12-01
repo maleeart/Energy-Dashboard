@@ -266,6 +266,14 @@ function applyDefaultLayout(payload) {
 }
 
 if (require.main === module) {
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.log(`[Layout Sync Server] Port ${PORT} already in use; assuming existing instance is active.`);
+      process.exit(0);
+    }
+    console.error('[Layout Sync Server] Error:', err);
+    process.exit(1);
+  });
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`[Layout Sync Server] Listening on http://0.0.0.0:${PORT} (All network interfaces)`);
   });

@@ -1775,31 +1775,40 @@
   </div>
 
   <!-- 6. GitHub Token Setup Modal -->
-  <div class="modal-overlay" id="githubTokenModal">
-    <div class="modal-box" style="max-width:550px;">
+  <div class="modal-overlay" id="githubTokenModal" style="z-index:2500;">
+    <div class="modal-box" style="max-width:560px;">
       <div class="modal-hdr">
         <h3>🔐 ตั้งค่า GitHub Personal Access Token (PAT)</h3>
         <button class="modal-close" onclick="closeGitHubTokenModal()">&times;</button>
       </div>
       <div class="modal-body">
+        <div id="githubTokenLayoutHint" style="display:none; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:6px; padding:10px; font-size:12px; color:#1E40AF; line-height:1.5;">
+          ☁️ การกด <strong>"บันทึกลง GitHub"</strong> ต้องใช้ Token เพื่อ Commit ไฟล์เข้า Repository บนคลาวด์โดยตรง<br>
+          💡 <strong>หากไม่มี Token หรือต้องการบันทึกแค่ในเครื่อง:</strong> กดปุ่ม <em>"📌 บันทึกลงเครื่อง (ไม่ใช้ Token)"</em> ด้านล่างได้เลยครับ ระบบจะอัปเดตไฟล์ <code>campus_layout_default.json</code> ให้ทันที
+        </div>
         <div style="font-size:12px; color:var(--txt2); line-height:1.6;">
-          สำหรับผู้ดูแลระบบที่ต้องการบันทึกสัดส่วนการจัดสรรพลังงานถาวรกลับสู่ GitHub Repository 
-          <code>maleeart/Energy-Dashboard</code> เพื่อสั่งรัน GitHub Actions Workflow อัตโนมัติ
+          สำหรับผู้ดูแลระบบที่ต้องการบันทึกผัง 3D หรือสัดส่วนการจัดสรรพลังงานกลับสู่ GitHub Repository
+          <code>maleeart/Energy-Dashboard</code> โดยตรงจากหน้าเว็บ
         </div>
         <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:6px; padding:10px; font-size:11px; color:#92400E;">
-          🛡️ <strong>ความปลอดภัย:</strong> Token จะถูกจัดเก็บไว้เฉพาะใน <code>localStorage</code> บนเบราว์เซอร์ของท่านเท่านั้น และส่งตรงไปยัง GitHub REST API ไม่มีการส่งผ่านเซิร์ฟเวอร์บุคคลที่สาม
+          🛡️ <strong>ความปลอดภัย:</strong> Token จะถูกจัดเก็บไว้เฉพาะใน <code>localStorage</code> บนเบราว์เซอร์ของท่านเท่านั้น และส่งตรงไปยัง GitHub REST API (รองรับทั้ง Classic Token <code>ghp_...</code> สิทธิ์ <code>repo</code> และ Fine-grained Token <code>github_pat_...</code> สิทธิ์ <code>Contents: Read and write</code>)
         </div>
         <div>
           <label style="font-size:12px; font-weight:700; color:var(--pri); display:block; margin-bottom:4px;">
-            GitHub Personal Access Token (scope: repo หรือ contents:write):
+            GitHub Personal Access Token (PAT):
           </label>
-          <input type="password" id="inputGitHubPat" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" 
+          <input type="password" id="inputGitHubPat" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx หรือ github_pat_..."
                  style="width:100%; padding:8px 12px; border:1px solid var(--bdr); border-radius:6px; font-family:'JetBrains Mono'; font-size:12px;">
         </div>
       </div>
-      <div class="modal-ftr">
-        <button class="btn-action" style="color:var(--txt2);" onclick="closeGitHubTokenModal()">ยกเลิก</button>
-        <button class="btn-action primary" onclick="saveGitHubToken()">💾 บันทึก Token</button>
+      <div class="modal-ftr" style="justify-content:space-between; flex-wrap:wrap;">
+        <button type="button" id="btnFallbackSaveLocalFromToken" class="btn-action" style="display:none; background:#059669; color:#fff; border-color:#047857; font-weight:700;" onclick="closeGitHubTokenModal(); saveCurrentLayoutAsSystemDefault();">
+          📌 บันทึกลงเครื่อง (ไม่ใช้ Token)
+        </button>
+        <div style="display:flex; gap:8px; margin-left:auto;">
+          <button type="button" class="btn-action" style="color:var(--txt2);" onclick="closeGitHubTokenModal()">ยกเลิก</button>
+          <button type="button" class="btn-action primary" onclick="saveGitHubToken()">💾 บันทึก Token</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3206,9 +3215,9 @@
         return;
       }
 
-      const pat = localStorage.getItem('egat_github_pat');
+      const pat = (localStorage.getItem('egat_github_pat') || '').trim();
       if (!pat) {
-        openGitHubTokenModal();
+        openGitHubTokenModal('commitAllocations');
         return;
       }
 
@@ -3516,22 +3525,48 @@
     function openTutorialModal() { document.getElementById('tutorialModal').style.display = 'flex'; }
     function closeTutorialModal() { document.getElementById('tutorialModal').style.display = 'none'; }
 
-    function openGitHubTokenModal() {
-      document.getElementById('githubTokenModal').style.display = 'flex';
+    window._pendingGitHubAction = null;
+    function openGitHubTokenModal(pendingAction = null) {
+      window._pendingGitHubAction = pendingAction;
+      const modal = document.getElementById('githubTokenModal');
+      modal.style.display = 'flex';
       const cur = localStorage.getItem('egat_github_pat') || '';
-      document.getElementById('inputGitHubPat').value = cur;
+      const inputEl = document.getElementById('inputGitHubPat');
+      if (inputEl) {
+        inputEl.value = cur;
+        setTimeout(() => inputEl.focus(), 50);
+      }
+      const isLayoutCtx = pendingAction === 'commitLayout';
+      const hintEl = document.getElementById('githubTokenLayoutHint');
+      const fallbackBtn = document.getElementById('btnFallbackSaveLocalFromToken');
+      if (hintEl) hintEl.style.display = isLayoutCtx ? 'block' : 'none';
+      if (fallbackBtn) fallbackBtn.style.display = isLayoutCtx ? 'inline-flex' : 'none';
     }
-    function closeGitHubTokenModal() { document.getElementById('githubTokenModal').style.display = 'none'; }
+    function closeGitHubTokenModal(clearPending = true) {
+      document.getElementById('githubTokenModal').style.display = 'none';
+      if (clearPending) window._pendingGitHubAction = null;
+    }
     function saveGitHubToken() {
       const val = document.getElementById('inputGitHubPat').value.trim();
+      const pending = window._pendingGitHubAction;
+      window._pendingGitHubAction = null;
       if (val) {
         localStorage.setItem('egat_github_pat', val);
+        closeGitHubTokenModal(false);
+        if (pending === 'commitLayout') {
+          commitLayoutToGitHub();
+          return;
+        }
+        if (pending === 'commitAllocations') {
+          commitAllocations();
+          return;
+        }
         alert('บันทึก GitHub Token เรียบร้อยแล้ว');
       } else {
         localStorage.removeItem('egat_github_pat');
+        closeGitHubTokenModal(false);
         alert('ลบ GitHub Token เรียบร้อย');
       }
-      closeGitHubTokenModal();
     }
 
     /* ═════════════════════════════════════════════════════════════════
@@ -7022,6 +7057,10 @@
       saveLayoutEditorChanges(true);
 
       const exportData = EnergyTwin.getLayoutExportData();
+      exportData.version = exportData.version || '2026.11.18';
+      exportData.updated_at = new Date().toISOString();
+      const jsonStr = JSON.stringify(exportData, null, 2);
+
       const bldCount = Object.keys(exportData.buildings || {}).length;
       const roadCount = Object.keys(exportData.roads || {}).length;
       const waterCount = Object.keys(exportData.water || {}).length;
@@ -7041,12 +7080,15 @@
           const resp = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(exportData),
+            body: jsonStr,
             signal: AbortSignal.timeout ? AbortSignal.timeout(3000) : undefined
           });
 
           if (resp.ok) {
             const res = await resp.json();
+            try {
+              if (res.updated_at) localStorage.setItem('sainoi_layout_last_synced', res.updated_at);
+            } catch (_) {}
             alert(`✅ สำเร็จ! ${res.message}\n\nไฟล์ที่อัปเดตถาวร:\n• ` + (res.updated || []).join('\n• '));
             return;
           }
@@ -7100,10 +7142,9 @@
       // 1. Ensure current edits are saved to memory and 3D scene
       saveLayoutEditorChanges(true);
 
-      const pat = localStorage.getItem('egat_github_pat');
+      const pat = (localStorage.getItem('egat_github_pat') || '').trim();
       if (!pat) {
-        alert('🔐 ยังไม่พบ GitHub Personal Access Token (PAT) ในเครื่องนี้\n\nระบบจะเปิดหน้าต่างตั้งค่า Token ให้ท่านกรอกเพื่อเชื่อมต่อกับ GitHub');
-        openGitHubTokenModal();
+        openGitHubTokenModal('commitLayout');
         return;
       }
 
@@ -7143,7 +7184,7 @@
         console.error('GitHub layout commit error:', err);
         if (err.message && (err.message.includes('401') || err.message.includes('Bad credentials') || err.message.includes('403'))) {
           alert(`❌ เกิดข้อผิดพลาดด้านสิทธิ์ของ GitHub Token:\n${err.message}\n\nกรุณาตรวจสอบว่า Token ยังไม่หมดอายุ และมีสิทธิ์ (scope: repo หรือ contents:write)`);
-          openGitHubTokenModal();
+          openGitHubTokenModal('commitLayout');
         } else {
           alert(`❌ บันทึกขึ้น GitHub ไม่สำเร็จ: ${err.message}`);
         }

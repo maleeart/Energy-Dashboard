@@ -5,6 +5,10 @@ echo ===========================================================================
 echo    Starting Sainoi Energy Dashboard & 3D Building Digital Twin...
 echo ==============================================================================
 echo.
+where node >nul 2>nul && (
+  echo Starting Local Layout Save Server on Port 3333...
+  start /b "" node scripts\save-default-layout-server.js
+)
 echo Launching Web Server on Port 8088...
 echo.
 

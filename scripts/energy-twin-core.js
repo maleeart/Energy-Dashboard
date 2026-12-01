@@ -3031,7 +3031,8 @@
 
     // Commit campus layout default JSON to GitHub repository via GitHub REST API
     async commitLayoutToGithub(pat, commitMessage) {
-      if (!pat) throw new Error('กรุณาระบุ GitHub Personal Access Token (PAT)');
+      const cleanPat = String(pat || '').trim();
+      if (!cleanPat) throw new Error('กรุณาระบุ GitHub Personal Access Token (PAT)');
       const repo = 'maleeart/Energy-Dashboard';
       const branch = 'main';
 
@@ -3046,16 +3047,18 @@
       const path = 'data/campus_layout_default.json';
       const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
 
-      // 2. Get current file SHA
-      const getRes = await fetch(apiUrl, {
+      // 2. Get current file SHA (bypass browser cache to prevent stale SHA 409 conflict)
+      const getRes = await fetch(`${apiUrl}?ref=${branch}&t=${Date.now()}`, {
+        cache: 'no-store',
         headers: {
-          'Authorization': `Bearer ${pat}`,
+          'Authorization': `Bearer ${cleanPat}`,
           'Accept': 'application/vnd.github.v3+json'
         }
       });
 
       if (!getRes.ok && getRes.status !== 404) {
-        throw new Error(`ไม่สามารถเข้าถึง GitHub ได้ (HTTP ${getRes.status}) กรุณาตรวจสอบสิทธิ์ของ Token`);
+        const errInfo = await getRes.json().catch(() => ({}));
+        throw new Error(`ไม่สามารถเข้าถึง GitHub ได้ (HTTP ${getRes.status}: ${errInfo.message || getRes.statusText}) กรุณาตรวจสอบสิทธิ์ของ Token`);
       }
 
       let currentSha = null;
@@ -3077,7 +3080,7 @@
       const putRes = await fetch(apiUrl, {
         method: 'PUT',
         headers: {
-          'Authorization': `Bearer ${pat}`,
+          'Authorization': `Bearer ${cleanPat}`,
           'Accept': 'application/vnd.github.v3+json',
           'Content-Type': 'application/json'
         },
@@ -3113,15 +3116,16 @@
 
           const mapPath = 'data/building_mapping.json';
           const mapApiUrl = `https://api.github.com/repos/${repo}/contents/${mapPath}`;
-          const mapGet = await fetch(mapApiUrl, {
-            headers: { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github.v3+json' }
+          const mapGet = await fetch(`${mapApiUrl}?ref=${branch}&t=${Date.now()}`, {
+            cache: 'no-store',
+            headers: { 'Authorization': `Bearer ${cleanPat}`, 'Accept': 'application/vnd.github.v3+json' }
           });
           if (mapGet.ok) {
             const mapData = await mapGet.json();
             await fetch(mapApiUrl, {
               method: 'PUT',
               headers: {
-                'Authorization': `Bearer ${pat}`,
+                'Authorization': `Bearer ${cleanPat}`,
                 'Accept': 'application/vnd.github.v3+json',
                 'Content-Type': 'application/json'
               },
