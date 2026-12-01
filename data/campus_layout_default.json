@@ -826,8 +826,8 @@
       "category": "ระบบส่งไฟฟ้าแรงสูง",
       "x": -15,
       "z": 100,
-      "width": 65,
-      "depth": 60,
+      "width": 75,
+      "depth": 70,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -859,7 +859,7 @@
       "category": "ภูมิทัศน์ธรรมชาติ",
       "x": -30,
       "z": 175,
-      "width": 34,
+      "width": 54,
       "depth": 44,
       "rotation_y": 0,
       "rotation_deg": 0,
@@ -934,10 +934,10 @@
     "PARKING_SHED_16": {
       "name": "โรงจอดรถยนต์ ต.0016",
       "category": "อาคารจอดรถ",
-      "x": -55,
+      "x": -70,
       "z": 0,
-      "width": 10,
-      "depth": 26,
+      "width": 50,
+      "depth": 55,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -947,8 +947,8 @@
       "category": "อาคารจอดรถ",
       "x": -75,
       "z": -150,
-      "width": 30,
-      "depth": 10,
+      "width": 45,
+      "depth": 20,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -968,11 +968,11 @@
       "name": "ลานกองของ อบค. (Storage Yard)",
       "category": "ลานจัดเก็บพัสดุ",
       "x": -5,
-      "z": -200,
+      "z": -190,
       "width": 36,
       "depth": 24,
-      "rotation_y": 0,
-      "rotation_deg": 0,
+      "rotation_y": 1.5707963267948966,
+      "rotation_deg": 90,
       "hidden": false
     },
     "SIGN_OFFICE_MAIN_2": {
@@ -989,7 +989,7 @@
     "MASCOT_ENGY_SALUTE": {
       "name": "มาสคอต ENGY ทานตะวัน 1 (วันทยหัตถ์)",
       "category": "มาสคอตและจุดเช็คอิน",
-      "x": -90,
+      "x": -65,
       "z": 160,
       "width": 4,
       "depth": 4,
@@ -1023,11 +1023,11 @@
       "name": "ป้ายสูงทาวเวอร์หน้าสำนักงาน (Office Pylon Sign)",
       "category": "ป้ายแลนด์มาร์ค",
       "x": -65,
-      "z": 195,
+      "z": 190,
       "width": 4,
       "depth": 4,
-      "rotation_y": 0,
-      "rotation_deg": 0,
+      "rotation_y": 1.5707963267948966,
+      "rotation_deg": 90,
       "hidden": false
     },
     "SIGN_SUNFLOWER_CHECKIN": {
@@ -1064,5 +1064,5 @@
       "hidden": false
     }
   },
-  "updated_at": "2026-12-01T02:12:33.436Z"
+  "updated_at": "2026-12-01T02:14:23.711Z"
 }
