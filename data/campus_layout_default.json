@@ -969,8 +969,8 @@
       "category": "ลานจัดเก็บพัสดุ",
       "x": -5,
       "z": -190,
-      "width": 36,
-      "depth": 24,
+      "width": 32,
+      "depth": 21,
       "rotation_y": 1.5707963267948966,
       "rotation_deg": 90,
       "hidden": false
@@ -1064,5 +1064,5 @@
       "hidden": false
     }
   },
-  "updated_at": "2026-12-01T02:14:23.711Z"
+  "updated_at": "2026-12-01T02:14:55.099Z"
 }
