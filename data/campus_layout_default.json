@@ -826,6 +826,8 @@
       "category": "ระบบส่งไฟฟ้าแรงสูง",
       "x": -15,
       "z": 100,
+      "width": 65,
+      "depth": 60,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -835,6 +837,8 @@
       "category": "สันทนาการและกีฬา",
       "x": 145,
       "z": -125,
+      "width": 28,
+      "depth": 56,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -844,6 +848,8 @@
       "category": "แลนด์มาร์คสำคัญ",
       "x": 95,
       "z": 30,
+      "width": 15,
+      "depth": 15,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -853,6 +859,8 @@
       "category": "ภูมิทัศน์ธรรมชาติ",
       "x": -30,
       "z": 175,
+      "width": 34,
+      "depth": 44,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -860,17 +868,21 @@
     "CAMPUS_SIGN": {
       "name": "ป้ายสัญลักษณ์ กฟผ. ไทรน้อย",
       "category": "ป้ายแลนด์มาร์ค",
-      "x": 110,
-      "z": 195,
+      "x": 350,
+      "z": -70,
+      "width": 15,
+      "depth": 15,
       "rotation_y": 0,
       "rotation_deg": 0,
-      "hidden": false
+      "hidden": true
     },
     "OHK_ROUNDABOUT": {
       "name": "วงเวียนใหญ่ศูนย์ขนส่ง อหข.",
       "category": "ระบบการจราจร",
       "x": -265,
       "z": -160,
+      "width": 28,
+      "depth": 28,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -880,6 +892,8 @@
       "category": "อาคารสันทนาการริมน้ำ",
       "x": -220,
       "z": -70,
+      "width": 15,
+      "depth": 15,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -889,6 +903,8 @@
       "category": "ระบบการจราจร",
       "x": 200,
       "z": -165,
+      "width": 24,
+      "depth": 24,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -898,6 +914,8 @@
       "category": "สถานที่ศักดิ์สิทธิ์",
       "x": 140,
       "z": -35,
+      "width": 15,
+      "depth": 15,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -907,6 +925,8 @@
       "category": "สถานที่ศักดิ์สิทธิ์",
       "x": -170,
       "z": -115,
+      "width": 15,
+      "depth": 15,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -916,6 +936,8 @@
       "category": "อาคารจอดรถ",
       "x": -55,
       "z": 0,
+      "width": 10,
+      "depth": 26,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -925,6 +947,8 @@
       "category": "อาคารจอดรถ",
       "x": -75,
       "z": -150,
+      "width": 30,
+      "depth": 10,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -934,6 +958,8 @@
       "category": "ระบบรักษาความปลอดภัย",
       "x": 70,
       "z": 200,
+      "width": 14,
+      "depth": 10,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -943,6 +969,8 @@
       "category": "ลานจัดเก็บพัสดุ",
       "x": -5,
       "z": -200,
+      "width": 36,
+      "depth": 24,
       "rotation_y": 0,
       "rotation_deg": 0,
       "hidden": false
@@ -950,8 +978,8 @@
     "SIGN_OFFICE_MAIN_2": {
       "name": "ป้ายหน้าสำนักงานไทรน้อย (แบบซุ้มเฉลิมพระเกียรติ)",
       "category": "ป้ายแลนด์มาร์ค",
-      "x": 75,
-      "z": 180,
+      "x": 45,
+      "z": 200,
       "width": 14,
       "depth": 4,
       "rotation_y": 0,
@@ -961,8 +989,8 @@
     "MASCOT_ENGY_SALUTE": {
       "name": "มาสคอต ENGY ทานตะวัน 1 (วันทยหัตถ์)",
       "category": "มาสคอตและจุดเช็คอิน",
-      "x": -22,
-      "z": 245,
+      "x": -90,
+      "z": 160,
       "width": 4,
       "depth": 4,
       "rotation_y": 0.2,
@@ -972,8 +1000,8 @@
     "MASCOT_ENGY_THUMBSUP": {
       "name": "มาสคอต ENGY ทานตะวัน 2 (ยกนิ้วโป้ง)",
       "category": "มาสคอตและจุดเช็คอิน",
-      "x": -10,
-      "z": 252,
+      "x": -5,
+      "z": 185,
       "width": 4,
       "depth": 4,
       "rotation_y": -0.2,
@@ -983,8 +1011,8 @@
     "MASCOT_ENGY_CHEER": {
       "name": "มาสคอต ENGY ทานตะวัน 3 (ชูกำปั้น)",
       "category": "มาสคอตและจุดเช็คอิน",
-      "x": -18,
-      "z": 270,
+      "x": -5,
+      "z": 165,
       "width": 4,
       "depth": 4,
       "rotation_y": 0.1,
@@ -994,8 +1022,8 @@
     "PYLON_CAMPUS_TALL": {
       "name": "ป้ายสูงทาวเวอร์หน้าสำนักงาน (Office Pylon Sign)",
       "category": "ป้ายแลนด์มาร์ค",
-      "x": 50,
-      "z": 165,
+      "x": -65,
+      "z": 195,
       "width": 4,
       "depth": 4,
       "rotation_y": 0,
@@ -1005,8 +1033,8 @@
     "SIGN_SUNFLOWER_CHECKIN": {
       "name": "ป้ายเช็คอินทุ่งทานตะวัน (Check-in Sunflower)",
       "category": "มาสคอตและจุดเช็คอิน",
-      "x": -28,
-      "z": 240,
+      "x": -30,
+      "z": 145,
       "width": 8,
       "depth": 3,
       "rotation_y": 0.3,
@@ -1017,7 +1045,7 @@
       "name": "ป้ายรั้วทางเข้า EGAT สแตนเลส (Fence Sign)",
       "category": "ป้ายแลนด์มาร์ค",
       "x": 105,
-      "z": 215,
+      "z": 195,
       "width": 22,
       "depth": 4,
       "rotation_y": -0.15,
@@ -1036,5 +1064,5 @@
       "hidden": false
     }
   },
-  "updated_at": "2026-11-30T15:35:00.000Z"
+  "updated_at": "2026-12-01T02:12:33.436Z"
 }
