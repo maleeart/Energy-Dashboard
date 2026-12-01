@@ -734,10 +734,10 @@
     "WEST_CANAL": {
       "name": "คลองสงวน (West Perimeter Canal)",
       "category": "คลองระบายน้ำแนวเขต",
-      "x": 0,
-      "z": -275,
+      "x": -20,
+      "z": -285,
       "width": 19,
-      "depth": 560,
+      "depth": 584,
       "rotation_y": 1.5707963267948966,
       "rotation_deg": 90,
       "hidden": false
@@ -1064,5 +1064,5 @@
       "hidden": false
     }
   },
-  "updated_at": "2026-12-01T02:15:38.294Z"
+  "updated_at": "2026-12-01T02:17:20.667Z"
 }
