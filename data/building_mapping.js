@@ -1,10 +1,6 @@
-/**
- * Sai Noi Campus Building Mapping Data (Pre-bundled)
- * Auto-generated: 2026-11-18T01:58:55.442Z
- */
 window.SAINOI_BUILDING_MAPPING = {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-18T01:58:55.441Z",
+  "generated_at": "2026-11-23T08:50:59.340Z",
   "site": "การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย สำนักงานไทรน้อย (EGAT Sai Noi)",
   "disclaimer": "โมเดลและตำแหน่งอาคารในระยะนำร่อง (Pilot) เป็นภาพจำลองเชิงสัญลักษณ์ (Symbolic Representation) จัดวางเพื่อความสะดวกในการสำรวจข้อมูล ไม่ใช่แบบสำรวจรังวัดจริง และไม่มีการใช้ขนาดจำลองคำนวณพื้นที่หรือ kWh/m²",
   "double_counting_policy": "ยอดการใช้ไฟฟ้ารวมของแต่ละอาคารคำนวณจากมิเตอร์ประธาน (Main Meter/MDB) เท่านั้น โดยมิเตอร์ย่อย (Sub-meters) ใช้สำหรับแจกแจงรายละเอียดและจะไม่ถูกนำไปบวกรวมกับมิเตอร์ประธานเพื่อป้องกันการนับซ้ำ",
@@ -18,7 +14,7 @@ window.SAINOI_BUILDING_MAPPING = {
       "category": "residential",
       "category_th": "อาคารพักอาศัย",
       "floors": 4,
-      "description": "อาคารที่พักอาศัยสวัสดิการพนักงาน 4 ชั้น ริมสระน้ำ 2",
+      "description": "????????????????? (??????? 3D ????? ????????????????????????????)",
       "dimensions": {
         "width": 16,
         "depth": 32,
@@ -32,21 +28,15 @@ window.SAINOI_BUILDING_MAPPING = {
       "color_base": "#A855F7",
       "roof_type": "residential_balcony",
       "metering": {
-        "main_meter_id": "B.0001__FL01__MDB",
-        "all_main_meters": [
-          "B.0001__FL01__MDB"
-        ],
+        "main_meter_id": null,
+        "all_main_meters": [],
         "sub_meters_count": 0,
         "sub_meters": [],
-        "total_meters": 1,
-        "aggregation_rule": "USE_PRIMARY_MAIN_METER_AVOID_DOUBLE_COUNTING"
+        "total_meters": 0,
+        "aggregation_rule": "NO_METER_STRUCTURAL_ONLY"
       },
-      "departments": [
-        "อบค."
-      ],
-      "department_shares": {
-        "อบค.": 1
-      },
+      "departments": [],
+      "department_shares": {},
       "area_m2": null,
       "mapping_status": "verified",
       "is_surveyed_coord": true,
@@ -1483,15 +1473,15 @@ window.SAINOI_BUILDING_MAPPING = {
       "rotation_y": 4.71238898038469,
       "hidden": false
     },
-    "T.0022": {
-      "building_id": "T.0022",
-      "b_code": "T.0022",
-      "name": "ท.0022 อาคาร Warehouse ห้องกัมมันตภาพรังสี (ท.0002 เดิม)",
-      "short_name": "Warehouse กัมมันตภาพรังสี (ท.0022)",
-      "category": "warehouse",
-      "category_th": "คลังพัสดุและห้องปฏิบัติการ",
+    "T.0023": {
+      "building_id": "T.0023",
+      "b_code": "T.0023",
+      "name": "?.0023 ????? Construction Shop ???.",
+      "short_name": "Construction Shop (?.0023)",
+      "category": "workshop",
+      "category_th": "โรงปฏิบัติการก่อสร้าง",
       "floors": 1,
-      "description": "อาคารควบคุมพิเศษสำหรับการทดสอบแบบไม่ทำลายด้วยรังสี (NDT)",
+      "description": "โรงงานประกอบและสร้างชิ้นส่วนโครงสร้างวิศวกรรม",
       "dimensions": {
         "width": 24,
         "depth": 16,
@@ -1502,12 +1492,12 @@ window.SAINOI_BUILDING_MAPPING = {
         "y": 0,
         "z": 10
       },
-      "color_base": "#64748B",
+      "color_base": "#94A3B8",
       "roof_type": "industrial_gable",
       "metering": {
-        "main_meter_id": "T.0022__FL01__MDB",
+        "main_meter_id": "T.0023__FL01__MDB",
         "all_main_meters": [
-          "T.0022__FL01__MDB"
+          "T.0023__FL01__MDB"
         ],
         "sub_meters_count": 0,
         "sub_meters": [],
@@ -1527,15 +1517,15 @@ window.SAINOI_BUILDING_MAPPING = {
       "rotation_y": 1.5707963267948966,
       "hidden": false
     },
-    "T.0023": {
-      "building_id": "T.0023",
-      "b_code": "T.0023",
-      "name": "ท.0023 อาคาร Construction Shop (ท.0001 เดิม)",
-      "short_name": "Construction Shop (ท.0023)",
+    "T.0024": {
+      "building_id": "T.0024",
+      "b_code": "T.0024",
+      "name": "?.0024 ????? Work Shop ????????????????????",
+      "short_name": "Work Shop ????????????? (?.0024)",
       "category": "workshop",
-      "category_th": "โรงปฏิบัติการก่อสร้าง",
+      "category_th": "???????????????/??????? (Workshop)",
       "floors": 1,
-      "description": "โรงงานประกอบและสร้างชิ้นส่วนโครงสร้างวิศวกรรม",
+      "description": "????? Work Shop ???????????????????? (?????? ???.)",
       "dimensions": {
         "width": 26,
         "depth": 18,
@@ -1549,9 +1539,9 @@ window.SAINOI_BUILDING_MAPPING = {
       "color_base": "#94A3B8",
       "roof_type": "industrial_gable",
       "metering": {
-        "main_meter_id": "T.0023__FL01__MDB",
+        "main_meter_id": "T.0024__FL01__MDB",
         "all_main_meters": [
-          "T.0023__FL01__MDB"
+          "T.0024__FL01__MDB"
         ],
         "sub_meters_count": 0,
         "sub_meters": [],
@@ -1559,10 +1549,10 @@ window.SAINOI_BUILDING_MAPPING = {
         "aggregation_rule": "USE_PRIMARY_MAIN_METER_AVOID_DOUBLE_COUNTING"
       },
       "departments": [
-        "อบค."
+        "???."
       ],
       "department_shares": {
-        "อบค.": 1
+        "???.": 1
       },
       "area_m2": null,
       "mapping_status": "verified",

@@ -771,6 +771,100 @@ function triggerCsvUpload(e) {
   document.getElementById('csvFileInput').click();
 }
 
+function remapLegacyCsvIfNeeded(csvText) {
+  const cleanText = String(csvText || '').replace(/^\uFEFF+/, '');
+  const lines = cleanText.split(/\r?\n/).filter(l => l.trim().length > 0);
+  if (lines.length < 2) return { csv: csvText, remapped: false };
+
+  const parseLine = (line) => {
+    const cols = [];
+    let inQuote = false;
+    let col = '';
+    for (let j = 0; j < line.length; j++) {
+      const c = line[j];
+      if (c === '"') {
+        if (inQuote && line[j + 1] === '"') { col += '"'; j++; }
+        else { inQuote = !inQuote; }
+      } else if (c === ',' && !inQuote) {
+        cols.push(col);
+        col = '';
+      } else {
+        col += c;
+      }
+    }
+    cols.push(col);
+    return cols;
+  };
+
+  const escapeCsvCell = (v) => {
+    const s = String(v ?? '');
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  };
+
+  const headers = parseLine(lines[0]).map(h => h.replace(/^\uFEFF+/, '').trim());
+  const idxSort = headers.indexOf('sort_order');
+  const idxMid = headers.indexOf('meter_id');
+  const idxBcode = headers.indexOf('b_code');
+  const idxBname = headers.indexOf('building_name');
+  if (idxMid === -1) return { csv: csvText, remapped: false };
+
+  const parsedRows = lines.slice(1).map(parseLine);
+  const meterIds = new Set(parsedRows.map(cols => (cols[idxMid] || '').trim()));
+  const bCodes = new Set(idxBcode >= 0 ? parsedRows.map(cols => (cols[idxBcode] || '').trim()) : []);
+
+  const hasT0024 = meterIds.has('T.0024__FL01__MDB') || bCodes.has('T.0024');
+  const isLegacy = !hasT0024 && (
+    meterIds.has('B.0001__FL01__MDB') || meterIds.has('T.0022__FL01__MDB') ||
+    bCodes.has('B.0001') || bCodes.has('T.0022')
+  );
+  if (!isLegacy) return { csv: csvText, remapped: false };
+
+  const newRows = [];
+  let rowT0023 = null;
+  let rowT0024 = null;
+
+  for (const cols of parsedRows) {
+    while (cols.length < headers.length) cols.push('');
+    const mid = (cols[idxMid] || '').trim();
+    const bc = idxBcode >= 0 ? (cols[idxBcode] || '').trim() : '';
+
+    if (mid === 'T.0022__FL01__MDB' || bc === 'T.0022') {
+      continue;
+    } else if (mid === 'T.0023__FL01__MDB' || bc === 'T.0023') {
+      cols[idxMid] = 'T.0024__FL01__MDB';
+      if (idxBcode >= 0) cols[idxBcode] = 'T.0024';
+      if (idxBname >= 0) cols[idxBname] = 'ท.0024 อาคาร Work Shop ศูนย์ฝึกอบรมและทดสอบ';
+      rowT0024 = cols;
+      newRows.push(cols);
+    } else if (mid === 'B.0001__FL01__MDB' || bc === 'B.0001') {
+      cols[idxMid] = 'T.0023__FL01__MDB';
+      if (idxBcode >= 0) cols[idxBcode] = 'T.0023';
+      if (idxBname >= 0) cols[idxBname] = 'ท.0023 อาคาร Construction Shop อบค.';
+      rowT0023 = cols;
+    } else {
+      newRows.push(cols);
+    }
+  }
+
+  if (rowT0023) {
+    if (rowT0024) {
+      const idx = newRows.indexOf(rowT0024);
+      newRows.splice(idx, 0, rowT0023);
+    } else {
+      newRows.push(rowT0023);
+    }
+  }
+
+  if (idxSort >= 0) {
+    newRows.forEach((cols, i) => { cols[idxSort] = String(i + 1); });
+  }
+
+  const outLines = [headers.map(escapeCsvCell).join(',')];
+  newRows.forEach(cols => outLines.push(cols.map(escapeCsvCell).join(',')));
+  return { csv: '\uFEFF' + outLines.join('\n'), remapped: true };
+}
+
 async function handleCsvUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
@@ -791,8 +885,9 @@ async function handleCsvUpload(e) {
 
   const reader = new FileReader();
   reader.onload = async function(evt) {
-    const csvContent = evt.target.result;
-    showToast('⏳ กำลังอัปโหลด...', 'info');
+    const rawCsvContent = evt.target.result;
+    const { csv: csvContent, remapped } = remapLegacyCsvIfNeeded(rawCsvContent);
+    showToast(remapped ? '🔄 แปลงผังมิเตอร์เป็นชุดใหม่และกำลังอัปโหลด...' : '⏳ กำลังอัปโหลด...', 'info');
     try {
       const res = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
@@ -813,7 +908,7 @@ async function handleCsvUpload(e) {
       }
       if (data && !data.ok) throw new Error(data.error || 'อัปโหลดไม่สำเร็จ');
       
-      showToast('✅ อัปโหลดสำเร็จแล้ว', 'success');
+      showToast(remapped ? '✅ แปลงเป็นชุดใหม่ (ท.0023/ท.0024) และอัปโหลดสำเร็จ' : '✅ อัปโหลดสำเร็จแล้ว', 'success');
       document.getElementById('weekInput').value = fileWeekId;
       weekId = fileWeekId;
       showLoading();

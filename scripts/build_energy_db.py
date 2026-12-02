@@ -325,12 +325,31 @@ def collect_form_readings(meter_by_id, validation):
             continue
 
         rows = read_csv(form_path)
+        form_mids = {str(r.get("meter_id", "")).strip() for r in rows}
+        is_legacy_form = (
+            "T.0024__FL01__MDB" not in form_mids
+            and ("B.0001__FL01__MDB" in form_mids or "T.0022__FL01__MDB" in form_mids)
+        )
 
         for row_no, row in enumerate(rows, start=2):
             meter_id = str(row.get("meter_id", "")).strip()
 
             if meter_id == "":
                 continue
+
+            if is_legacy_form:
+                if meter_id == "T.0022__FL01__MDB":
+                    continue
+                elif meter_id == "T.0023__FL01__MDB":
+                    meter_id = "T.0024__FL01__MDB"
+                    row["meter_id"] = meter_id
+                    row["b_code"] = "T.0024"
+                    row["building_name"] = "ท.0024 อาคาร Work Shop ศูนย์ฝึกอบรมและทดสอบ"
+                elif meter_id == "B.0001__FL01__MDB":
+                    meter_id = "T.0023__FL01__MDB"
+                    row["meter_id"] = meter_id
+                    row["b_code"] = "T.0023"
+                    row["building_name"] = "ท.0023 อาคาร Construction Shop อบค."
 
             if meter_id not in meter_by_id:
                 validation["warnings"].append({

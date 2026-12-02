@@ -403,10 +403,10 @@
       "rotation_deg": 270,
       "hidden": false
     },
-    "T.0022": {
-      "name": "ท.0022 อาคาร Warehouse ห้องกัมมันตภาพรังสี (ท.0002 เดิม)",
-      "short_name": "Warehouse กัมมันตภาพรังสี (ท.0022)",
-      "category_th": "คลังพัสดุและห้องปฏิบัติการ",
+    "T.0023": {
+      "name": "?.0023 ????? Construction Shop ???.",
+      "short_name": "Construction Shop (?.0023)",
+      "category_th": "โรงปฏิบัติการก่อสร้าง",
       "layout_position": {
         "x": -195,
         "y": 0,
@@ -421,10 +421,10 @@
       "rotation_deg": 90,
       "hidden": false
     },
-    "T.0023": {
-      "name": "ท.0023 อาคาร Construction Shop (ท.0001 เดิม)",
-      "short_name": "Construction Shop (ท.0023)",
-      "category_th": "โรงปฏิบัติการก่อสร้าง",
+    "T.0024": {
+      "name": "?.0024 ????? Work Shop ????????????????????",
+      "short_name": "Work Shop ????????????? (?.0024)",
+      "category_th": "???????????????/??????? (Workshop)",
       "layout_position": {
         "x": -195,
         "y": 0,
@@ -1064,5 +1064,5 @@
       "hidden": false
     }
   },
-  "updated_at": "2026-12-01T02:17:20.667Z"
+  "updated_at": "2026-12-02T06:43:00.000Z"
 }
