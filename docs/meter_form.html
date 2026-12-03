@@ -127,6 +127,9 @@
   .value-input { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius); padding: 10px 12px; font-size: 18px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; outline: none; min-width: 0; }
   .value-input:focus { border-color: var(--accent); }
   .value-input::placeholder { font-size: 14px; font-weight: 400; color: var(--text3); }
+  .btn-cam { width: 44px; flex-shrink: 0; background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius); font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .15s, background .15s; padding: 0; }
+  .btn-cam:active { transform: scale(.96); border-color: var(--accent); }
+  .btn-cam.scanning { opacity: .65; pointer-events: none; }
   .unit-toggle { display: flex; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); flex-shrink: 0; }
   .unit-btn { padding: 10px 14px; font-size: 13px; font-weight: 700; background: var(--bg); color: var(--text2); border: none; cursor: pointer; font-family: var(--font); transition: background .15s, color .15s; }
   .unit-btn.active { background: var(--accent); color: #000; }
@@ -173,6 +176,7 @@
       <span class="toggle-arrow" id="toggleArrow">▶</span>
       <span>ระบุสัปดาห์อื่น</span>
       <input type="file" id="csvFileInput" accept=".csv" style="display:none" onchange="handleCsvUpload(event)">
+      <input type="file" id="ocrFileInput" accept="image/*" style="display:none" onchange="handleMeterOcrFile(event)">
       <button class="help-btn" onclick="triggerCsvUpload(event)" title="อัปโหลดไฟล์ CSV (สัปดาห์ใหม่)" style="margin-left:auto">📤</button>
       <button class="help-btn" onclick="openHelp(event)" title="วิธีใช้งาน" style="margin-left:0">?</button>
     </div>
@@ -525,6 +529,7 @@ function cardHtml(r) {
           placeholder="กรอกค่า meter"
           value="${escHtml(String(r.raw_reading||''))}"
           onkeydown="if(event.key==='Enter') saveRow('${escHtml(r.meter_id)}')">
+        <button type="button" class="btn-cam" id="cam_${CSS.escape(r.meter_id)}" onclick="triggerMeterOcr('${escHtml(r.meter_id)}')" title="อ่านค่ามิเตอร์จากรูป (OCR)">📷</button>
         <div class="unit-toggle">
           <button class="unit-btn ${(r.raw_unit||'kWh')==='kWh'?'active':''}" id="ukwh_${CSS.escape(r.meter_id)}" onclick="setUnit('${escHtml(r.meter_id)}','kWh')">kWh</button>
           <button class="unit-btn ${r.raw_unit==='MWh'?'active':''}"           id="umwh_${CSS.escape(r.meter_id)}" onclick="setUnit('${escHtml(r.meter_id)}','MWh')">MWh</button>
@@ -920,6 +925,121 @@ async function handleCsvUpload(e) {
     }
   };
   reader.readAsText(file, 'UTF-8');
+}
+
+// ── Camera OCR per meter row ───────────────────────────────
+let ocrTargetMeterId = null;
+let tesseractLoadedPromise = null;
+
+function triggerMeterOcr(meterId) {
+  ocrTargetMeterId = meterId;
+  const inp = document.getElementById('ocrFileInput');
+  if (inp) inp.click();
+}
+
+function loadScriptOnce(src) {
+  if (tesseractLoadedPromise) return tesseractLoadedPromise;
+  tesseractLoadedPromise = new Promise((resolve, reject) => {
+    if (window.Tesseract) { resolve(window.Tesseract); return; }
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => resolve(window.Tesseract);
+    s.onerror = () => { tesseractLoadedPromise = null; reject(new Error('โหลดตัวอ่าน OCR ไม่สำเร็จ')); };
+    document.head.appendChild(s);
+  });
+  return tesseractLoadedPromise;
+}
+
+function fileToCompressedCanvas(file, maxDim = 1024) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const sw = img.naturalWidth || img.width;
+      const sh = img.naturalHeight || img.height;
+      const sc = Math.min(1, maxDim / Math.max(sw, sh));
+      const w = Math.max(1, Math.round(sw * sc));
+      const h = Math.max(1, Math.round(sh * sc));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve(c);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดไฟล์รูปไม่ได้')); };
+    img.src = url;
+  });
+}
+
+async function runClientTesseractSingle(canvas) {
+  const Tesseract = await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  const res = await Tesseract.recognize(canvas, 'eng', {
+    tessedit_char_whitelist: '0123456789., ',
+  });
+  const tokens = String(res?.data?.text || '')
+    .replace(/,/g, '.')
+    .split(/\s+/)
+    .map(t => t.replace(/[^0-9.]/g, '').replace(/^\.+|\.+$/g, ''))
+    .filter(t => /\d/.test(t));
+  if (!tokens.length) return '';
+  tokens.sort((a, b) => (b.replace('.', '').length + (b.includes('.') ? 2 : 0)) - (a.replace('.', '').length + (a.includes('.') ? 2 : 0)));
+  return tokens[0];
+}
+
+async function handleMeterOcrFile(e) {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  const meterId = ocrTargetMeterId;
+  if (!file || !meterId) return;
+
+  const camBtn = document.getElementById(`cam_${CSS.escape(meterId)}`);
+  if (camBtn) { camBtn.classList.add('scanning'); camBtn.textContent = '⏳'; }
+
+  try {
+    const canvas = await fileToCompressedCanvas(file, 1024);
+    const imageBase64 = canvas.toDataURL('image/jpeg', 0.88).split(',')[1];
+    const row = allRows.find(r => r.meter_id === meterId);
+    let detectedVal = '';
+
+    try {
+      const res = await fetch('/api/meter-ocr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          imageBase64,
+          mimeType: 'image/jpeg',
+          mode: 'single',
+          meterName: row?.building_name || meterId,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.ok && json.value) {
+          detectedVal = String(json.value).replace(/[^0-9.]/g, '');
+        }
+      }
+    } catch {}
+
+    if (!detectedVal) {
+      detectedVal = await runClientTesseractSingle(canvas);
+    }
+
+    if (detectedVal) {
+      const valInput = document.getElementById(`val_${CSS.escape(meterId)}`);
+      if (valInput) {
+        valInput.value = detectedVal;
+        valInput.focus();
+      }
+      showToast(`📷 อ่านค่าได้: ${detectedVal} (กรุณาตรวจสอบก่อนบันทึก)`, 'success');
+    } else {
+      showToast('ไม่พบตัวเลขในรูป กรุณากรอกด้วยตนเอง', 'error');
+    }
+  } catch (err) {
+    showToast('❌ อ่านค่า OCR ไม่สำเร็จ: ' + (err?.message || err), 'error');
+  } finally {
+    if (camBtn) { camBtn.classList.remove('scanning'); camBtn.textContent = '📷'; }
+  }
 }
 
 // ── Help modal ─────────────────────────────────────────────
