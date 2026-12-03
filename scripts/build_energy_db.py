@@ -160,14 +160,16 @@ def normalize_current(raw_value, raw_unit, default_unit, previous_kwh, new_meter
         flags.append("NEW_METER_NOTE_DECLARED_VALUE_KEPT")
         return round(declared, 3), flags
 
+    unit = clean_unit(raw_unit) or clean_unit(default_unit) or "kWh"
+
     # Narrow reset guard before continuity scoring.
     if declared < previous_kwh:
         ratio = previous_kwh / max(declared, 1)
         if ratio >= AUTO_RESET_RATIO_THRESHOLD:
             flags.append("METER_RESET_AUTO_DECLARED_VALUE_KEPT")
             return round(declared, 3), flags
-
-    unit = clean_unit(raw_unit) or clean_unit(default_unit) or "kWh"
+        if unit == "kWh" and ratio < 50:
+            return round(declared, 3), flags
     candidates = [
         ("declared", declared),
         ("as_kwh", raw_value),
