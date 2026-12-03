@@ -974,17 +974,17 @@ function fileToCompressedCanvas(file, maxDim = 1024) {
 
 async function runClientTesseractSingle(canvas) {
   const Tesseract = await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
-  const res = await Tesseract.recognize(canvas, 'eng', {
-    tessedit_char_whitelist: '0123456789., ',
-  });
-  const tokens = String(res?.data?.text || '')
+  const res = await Tesseract.recognize(canvas, 'eng');
+  const rawText = String(res?.data?.text || '');
+  const unit = /\bmwh\b/i.test(rawText) ? 'MWh' : /\bkwh\b/i.test(rawText) ? 'kWh' : null;
+  const tokens = rawText
     .replace(/,/g, '.')
     .split(/\s+/)
     .map(t => t.replace(/[^0-9.]/g, '').replace(/^\.+|\.+$/g, ''))
     .filter(t => /\d/.test(t));
-  if (!tokens.length) return '';
+  if (!tokens.length) return { value: '', unit };
   tokens.sort((a, b) => (b.replace('.', '').length + (b.includes('.') ? 2 : 0)) - (a.replace('.', '').length + (a.includes('.') ? 2 : 0)));
-  return tokens[0];
+  return { value: tokens[0], unit };
 }
 
 async function handleMeterOcrFile(e) {
@@ -1001,6 +1001,7 @@ async function handleMeterOcrFile(e) {
     const imageBase64 = canvas.toDataURL('image/jpeg', 0.88).split(',')[1];
     const row = allRows.find(r => r.meter_id === meterId);
     let detectedVal = '';
+    let detectedUnit = null;
 
     try {
       const res = await fetch('/api/meter-ocr', {
@@ -1015,14 +1016,21 @@ async function handleMeterOcrFile(e) {
       });
       if (res.ok) {
         const json = await res.json();
-        if (json?.ok && json.value) {
-          detectedVal = String(json.value).replace(/[^0-9.]/g, '');
+        if (json?.ok) {
+          if (json.value) detectedVal = String(json.value).replace(/[^0-9.]/g, '');
+          if (json.unit === 'kWh' || json.unit === 'MWh') detectedUnit = json.unit;
         }
       }
     } catch {}
 
     if (!detectedVal) {
-      detectedVal = await runClientTesseractSingle(canvas);
+      const fb = await runClientTesseractSingle(canvas);
+      detectedVal = fb.value;
+      if (!detectedUnit && fb.unit) detectedUnit = fb.unit;
+    }
+
+    if (detectedUnit) {
+      setUnit(meterId, detectedUnit);
     }
 
     if (detectedVal) {
@@ -1031,7 +1039,7 @@ async function handleMeterOcrFile(e) {
         valInput.value = detectedVal;
         valInput.focus();
       }
-      showToast(`📷 อ่านค่าได้: ${detectedVal} (กรุณาตรวจสอบก่อนบันทึก)`, 'success');
+      showToast(`📷 อ่านค่าได้: ${detectedVal}${detectedUnit ? ' ' + detectedUnit : ''} (กรุณาตรวจสอบก่อนบันทึก)`, 'success');
     } else {
       showToast('ไม่พบตัวเลขในรูป กรุณากรอกด้วยตนเอง', 'error');
     }
