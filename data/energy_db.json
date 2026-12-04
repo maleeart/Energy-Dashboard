@@ -14,7 +14,7 @@
       "SCB 8",
       "SCB21"
     ],
-    "generated_at": "2026-12-03T04:26:44",
+    "generated_at": "2026-12-04T01:54:11",
     "missing_reading_logic": "Blank or 0 raw_reading uses previous valid reading.",
     "unchanged_reading_logic": "If current equals previous, usage is 0.",
     "allocation_logic": "Fill-down department, then use row allocation_ratio directly."
@@ -4820,10 +4820,10 @@
       "b_code": "D.0017",
       "subb_code": "MDB",
       "building_name": "ต.0017 อาคาร โรงอาหาร",
-      "raw_reading": "",
+      "raw_reading": 14653.57,
       "raw_unit": "kWh",
-      "normalized_kwh": 14428.38,
-      "usage_kwh": 0,
+      "normalized_kwh": 14653.57,
+      "usage_kwh": 225.19,
       "reader": "",
       "note": ""
     },
@@ -26030,10 +26030,10 @@
       "b_code": "D.0025",
       "subb_code": "MDB",
       "building_name": "ต.0025 อาคารอเนกประสงค์",
-      "raw_reading": "",
-      "raw_unit": "MWh",
-      "normalized_kwh": 34861.62,
-      "usage_kwh": 0,
+      "raw_reading": 35163.18,
+      "raw_unit": "kWh",
+      "normalized_kwh": 35163.18,
+      "usage_kwh": 301.56,
       "reader": "",
       "note": ""
     },
@@ -29061,7 +29061,7 @@
       "subb_code": "MDB",
       "building_name": "ต.0031 อาคารโรงอาหาร",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 50030.0,
       "usage_kwh": 0,
       "reader": "",
@@ -33606,7 +33606,7 @@
       "subb_code": "Main",
       "building_name": "มิเตอร์รวมทั้งหมด",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 10378281.0,
       "usage_kwh": 0,
       "reader": "",
@@ -36636,7 +36636,7 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 46864.432,
       "usage_kwh": 0,
       "reader": "",
@@ -38150,10 +38150,10 @@
       "b_code": "T.0007",
       "subb_code": "MDB",
       "building_name": "ท.0007 อาคาร กองบริหาร ชธธ.",
-      "raw_reading": "",
-      "raw_unit": "MWh",
-      "normalized_kwh": 42440.0,
-      "usage_kwh": 0,
+      "raw_reading": 43210.88,
+      "raw_unit": "kWh",
+      "normalized_kwh": 43210.88,
+      "usage_kwh": 770.88,
       "reader": "",
       "note": ""
     },
@@ -41181,7 +41181,7 @@
       "subb_code": "MDB",
       "building_name": "ท.0009 อาคาร ปฏิบัติการพิเศษ",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 41536.0,
       "usage_kwh": 0,
       "reader": "",
@@ -45725,10 +45725,10 @@
       "b_code": "T.0012",
       "subb_code": "MDB",
       "building_name": "ท.0012 อาคาร บำรุงรักษาเครื่องกล อบค.",
-      "raw_reading": "",
+      "raw_reading": 429187.42,
       "raw_unit": "kWh",
-      "normalized_kwh": 425479.1,
-      "usage_kwh": 0,
+      "normalized_kwh": 429187.42,
+      "usage_kwh": 3708.32,
       "reader": "",
       "note": ""
     },
@@ -47240,10 +47240,10 @@
       "b_code": "T.0014",
       "subb_code": "MDB",
       "building_name": "ท.0014 อาคาร ปฏิบัติการฝ่ายบำรุงรักษาไฟฟ้าและโยธา",
-      "raw_reading": "",
+      "raw_reading": 456245.1,
       "raw_unit": "kWh",
-      "normalized_kwh": 455403.86,
-      "usage_kwh": 0,
+      "normalized_kwh": 456245.1,
+      "usage_kwh": 841.24,
       "reader": "",
       "note": ""
     },
@@ -48755,10 +48755,10 @@
       "b_code": "T.0015",
       "subb_code": "MDB",
       "building_name": "ท.0015 อาคาศูนย์ปฏิบัติการทดสอบเคมี 2",
-      "raw_reading": "",
+      "raw_reading": 894282.59,
       "raw_unit": "kWh",
-      "normalized_kwh": 880174.79,
-      "usage_kwh": 0,
+      "normalized_kwh": 894282.59,
+      "usage_kwh": 14107.8,
       "reader": "",
       "note": ""
     },
@@ -50270,10 +50270,10 @@
       "b_code": "T.0016",
       "subb_code": "MDB",
       "building_name": "ท.0016 อาคารปฏิบัติการเคมี 1 อคม.",
-      "raw_reading": "",
+      "raw_reading": 449343.07,
       "raw_unit": "kWh",
-      "normalized_kwh": 448152.93,
-      "usage_kwh": 0,
+      "normalized_kwh": 449343.07,
+      "usage_kwh": 1190.14,
       "reader": "",
       "note": ""
     },
@@ -51785,10 +51785,10 @@
       "b_code": "T.0017",
       "subb_code": "MDB",
       "building_name": "ท.0017 อาคาร ศูนย์พัฒนางานเชื่อมและทดสอบฝีมือช่างเชื่อมสากล",
-      "raw_reading": "",
+      "raw_reading": 372754.11,
       "raw_unit": "kWh",
-      "normalized_kwh": 371492.0,
-      "usage_kwh": 0,
+      "normalized_kwh": 372754.11,
+      "usage_kwh": 1262.11,
       "reader": "",
       "note": ""
     },
@@ -53300,10 +53300,10 @@
       "b_code": "T.0018",
       "subb_code": "MDB",
       "building_name": "ท.0018 อาคารศูนย์มาตรวิทยาและสอบเทียบเครื่องมือวัด",
-      "raw_reading": "",
+      "raw_reading": 536377.03,
       "raw_unit": "kWh",
-      "normalized_kwh": 532275.58,
-      "usage_kwh": 0,
+      "normalized_kwh": 536377.03,
+      "usage_kwh": 4101.45,
       "reader": "",
       "note": ""
     },
@@ -54815,10 +54815,10 @@
       "b_code": "T.0019",
       "subb_code": "AP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 1",
-      "raw_reading": "",
+      "raw_reading": 199171.6,
       "raw_unit": "kWh",
-      "normalized_kwh": 198690.75,
-      "usage_kwh": 0,
+      "normalized_kwh": 199171.6,
+      "usage_kwh": 480.85,
       "reader": "",
       "note": ""
     },
@@ -56330,10 +56330,10 @@
       "b_code": "T.0019",
       "subb_code": "EMDB 1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. (EMDB)",
-      "raw_reading": "",
+      "raw_reading": 311615.21,
       "raw_unit": "kWh",
-      "normalized_kwh": 307694.66,
-      "usage_kwh": 0,
+      "normalized_kwh": 311615.21,
+      "usage_kwh": 3920.55,
       "reader": "",
       "note": ""
     },
@@ -57845,10 +57845,10 @@
       "b_code": "T.0019",
       "subb_code": "LP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบแสงสว่าง 1",
-      "raw_reading": "",
+      "raw_reading": 99629.56,
       "raw_unit": "kWh",
-      "normalized_kwh": 99544.63,
-      "usage_kwh": 0,
+      "normalized_kwh": 99629.56,
+      "usage_kwh": 84.93,
       "reader": "",
       "note": ""
     },
@@ -59360,10 +59360,10 @@
       "b_code": "T.0019",
       "subb_code": "Main",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
-      "raw_reading": "",
+      "raw_reading": 1292314.26,
       "raw_unit": "kWh",
-      "normalized_kwh": 1275797.15,
-      "usage_kwh": 0,
+      "normalized_kwh": 1292314.26,
+      "usage_kwh": 16517.11,
       "reader": "",
       "note": ""
     },
@@ -60875,10 +60875,10 @@
       "b_code": "T.0019",
       "subb_code": "PP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 1",
-      "raw_reading": "",
+      "raw_reading": 260545.14,
       "raw_unit": "kWh",
-      "normalized_kwh": 259838.05,
-      "usage_kwh": 0,
+      "normalized_kwh": 260545.14,
+      "usage_kwh": 707.09,
       "reader": "",
       "note": ""
     },
@@ -62390,10 +62390,10 @@
       "b_code": "T.0019",
       "subb_code": "AP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 3",
-      "raw_reading": "",
+      "raw_reading": 38491.04,
       "raw_unit": "kWh",
-      "normalized_kwh": 38413.64,
-      "usage_kwh": 0,
+      "normalized_kwh": 38491.04,
+      "usage_kwh": 77.4,
       "reader": "",
       "note": ""
     },
@@ -63905,10 +63905,10 @@
       "b_code": "T.0019",
       "subb_code": "LP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบแสงสว่าง 3",
-      "raw_reading": "",
+      "raw_reading": 19935.3,
       "raw_unit": "kWh",
-      "normalized_kwh": 19903.21,
-      "usage_kwh": 0,
+      "normalized_kwh": 19935.3,
+      "usage_kwh": 32.09,
       "reader": "",
       "note": ""
     },
@@ -65420,10 +65420,10 @@
       "b_code": "T.0019",
       "subb_code": "PP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 3",
-      "raw_reading": "",
+      "raw_reading": 28906.22,
       "raw_unit": "kWh",
-      "normalized_kwh": 28855.29,
-      "usage_kwh": 0,
+      "normalized_kwh": 28906.22,
+      "usage_kwh": 50.93,
       "reader": "",
       "note": ""
     },
@@ -66935,10 +66935,10 @@
       "b_code": "T.0019",
       "subb_code": "SCB 3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ.",
-      "raw_reading": "",
+      "raw_reading": 123258.71,
       "raw_unit": "kWh",
-      "normalized_kwh": 123038.3,
-      "usage_kwh": 0,
+      "normalized_kwh": 123258.71,
+      "usage_kwh": 220.41,
       "reader": "",
       "note": ""
     },
@@ -69965,10 +69965,10 @@
       "b_code": "T.0019",
       "subb_code": "AP4",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 4",
-      "raw_reading": "",
+      "raw_reading": 78900.43,
       "raw_unit": "kWh",
-      "normalized_kwh": 78711.13,
-      "usage_kwh": 0,
+      "normalized_kwh": 78900.43,
+      "usage_kwh": 189.3,
       "reader": "",
       "note": ""
     },
@@ -71480,10 +71480,10 @@
       "b_code": "T.0019",
       "subb_code": "LP4",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบแสงสว่าง 4",
-      "raw_reading": "",
+      "raw_reading": 125349.07,
       "raw_unit": "kWh",
-      "normalized_kwh": 125082.49,
-      "usage_kwh": 0,
+      "normalized_kwh": 125349.07,
+      "usage_kwh": 266.58,
       "reader": "",
       "note": ""
     },
@@ -72995,10 +72995,10 @@
       "b_code": "T.0019",
       "subb_code": "PP41",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 4/1",
-      "raw_reading": "",
+      "raw_reading": 70946.77,
       "raw_unit": "kWh",
-      "normalized_kwh": 70808.21,
-      "usage_kwh": 0,
+      "normalized_kwh": 70946.77,
+      "usage_kwh": 138.56,
       "reader": "",
       "note": ""
     },
@@ -74510,10 +74510,10 @@
       "b_code": "T.0019",
       "subb_code": "PP42",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 4/2",
-      "raw_reading": "",
+      "raw_reading": 34972.74,
       "raw_unit": "kWh",
-      "normalized_kwh": 34893.71,
-      "usage_kwh": 0,
+      "normalized_kwh": 34972.74,
+      "usage_kwh": 79.03,
       "reader": "",
       "note": ""
     },
@@ -76025,10 +76025,10 @@
       "b_code": "T.0019",
       "subb_code": "SCB 4",
       "building_name": "ท.0019 ชั้นที่ 4 อบย.",
-      "raw_reading": "",
+      "raw_reading": 368674.56,
       "raw_unit": "kWh",
-      "normalized_kwh": 367874.51,
-      "usage_kwh": 0,
+      "normalized_kwh": 368674.56,
+      "usage_kwh": 800.05,
       "reader": "",
       "note": ""
     },
@@ -77540,10 +77540,10 @@
       "b_code": "T.0019",
       "subb_code": "AP5",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 5",
-      "raw_reading": "",
+      "raw_reading": 71733.1,
       "raw_unit": "kWh",
-      "normalized_kwh": 71571.25,
-      "usage_kwh": 0,
+      "normalized_kwh": 71733.1,
+      "usage_kwh": 161.85,
       "reader": "",
       "note": ""
     },
@@ -79055,10 +79055,10 @@
       "b_code": "T.0019",
       "subb_code": "LP5",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบแสงสว่าง 5",
-      "raw_reading": "",
+      "raw_reading": 81485.63,
       "raw_unit": "kWh",
-      "normalized_kwh": 81326.67,
-      "usage_kwh": 0,
+      "normalized_kwh": 81485.63,
+      "usage_kwh": 158.96,
       "reader": "",
       "note": ""
     },
@@ -80570,10 +80570,10 @@
       "b_code": "T.0019",
       "subb_code": "PP51",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 5/1",
-      "raw_reading": "",
+      "raw_reading": 18379.65,
       "raw_unit": "kWh",
-      "normalized_kwh": 18377.9,
-      "usage_kwh": 0,
+      "normalized_kwh": 18379.65,
+      "usage_kwh": 1.75,
       "reader": "",
       "note": ""
     },
@@ -82085,10 +82085,10 @@
       "b_code": "T.0019",
       "subb_code": "PP52",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 5/2",
-      "raw_reading": "",
+      "raw_reading": 22511.85,
       "raw_unit": "kWh",
-      "normalized_kwh": 22463.5,
-      "usage_kwh": 0,
+      "normalized_kwh": 22511.85,
+      "usage_kwh": 48.35,
       "reader": "",
       "note": ""
     },
@@ -83600,10 +83600,10 @@
       "b_code": "T.0019",
       "subb_code": "SCB 5",
       "building_name": "ท.0019 ชั้นที่ 5 อคม.,อบฟ.",
-      "raw_reading": "",
+      "raw_reading": 231830.45,
       "raw_unit": "kWh",
-      "normalized_kwh": 231328.15,
-      "usage_kwh": 0,
+      "normalized_kwh": 231830.45,
+      "usage_kwh": 502.3,
       "reader": "",
       "note": ""
     },
@@ -85115,10 +85115,10 @@
       "b_code": "T.0019",
       "subb_code": "AP6",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 6",
-      "raw_reading": "",
+      "raw_reading": 68463.76,
       "raw_unit": "kWh",
-      "normalized_kwh": 68311.5,
-      "usage_kwh": 0,
+      "normalized_kwh": 68463.76,
+      "usage_kwh": 152.26,
       "reader": "",
       "note": ""
     },
@@ -86630,10 +86630,10 @@
       "b_code": "T.0019",
       "subb_code": "LP6",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบแสงสว่าง 6",
-      "raw_reading": "",
+      "raw_reading": 74886.68,
       "raw_unit": "kWh",
-      "normalized_kwh": 74762.89,
-      "usage_kwh": 0,
+      "normalized_kwh": 74886.68,
+      "usage_kwh": 123.79,
       "reader": "",
       "note": ""
     },
@@ -88145,10 +88145,10 @@
       "b_code": "T.0019",
       "subb_code": "PP61",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 6/1",
-      "raw_reading": "",
+      "raw_reading": 19608.76,
       "raw_unit": "kWh",
-      "normalized_kwh": 19588.08,
-      "usage_kwh": 0,
+      "normalized_kwh": 19608.76,
+      "usage_kwh": 20.68,
       "reader": "",
       "note": ""
     },
@@ -89660,10 +89660,10 @@
       "b_code": "T.0019",
       "subb_code": "PP62",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 6/2",
-      "raw_reading": "",
+      "raw_reading": 9551.05,
       "raw_unit": "kWh",
-      "normalized_kwh": 9537.55,
-      "usage_kwh": 0,
+      "normalized_kwh": 9551.05,
+      "usage_kwh": 13.5,
       "reader": "",
       "note": ""
     },
@@ -91175,10 +91175,10 @@
       "b_code": "T.0019",
       "subb_code": "SCB 6",
       "building_name": "ท.0019 ชั้นที่ 6 อบฟ.",
-      "raw_reading": "",
+      "raw_reading": 224273.39,
       "raw_unit": "kWh",
-      "normalized_kwh": 223866.45,
-      "usage_kwh": 0,
+      "normalized_kwh": 224273.39,
+      "usage_kwh": 406.94,
       "reader": "",
       "note": ""
     },
@@ -92690,10 +92690,10 @@
       "b_code": "T.0019",
       "subb_code": "AP7",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 7",
-      "raw_reading": "",
+      "raw_reading": 36340.17,
       "raw_unit": "kWh",
-      "normalized_kwh": 36238.81,
-      "usage_kwh": 0,
+      "normalized_kwh": 36340.17,
+      "usage_kwh": 101.36,
       "reader": "",
       "note": ""
     },
@@ -94205,10 +94205,10 @@
       "b_code": "T.0019",
       "subb_code": "LP7",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบแสงสว่าง 7",
-      "raw_reading": "",
+      "raw_reading": 107905.28,
       "raw_unit": "kWh",
-      "normalized_kwh": 107689.76,
-      "usage_kwh": 0,
+      "normalized_kwh": 107905.28,
+      "usage_kwh": 215.52,
       "reader": "",
       "note": ""
     },
@@ -95720,10 +95720,10 @@
       "b_code": "T.0019",
       "subb_code": "PP71",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 7/1",
-      "raw_reading": "",
+      "raw_reading": 32423.57,
       "raw_unit": "kWh",
-      "normalized_kwh": 32372.26,
-      "usage_kwh": 0,
+      "normalized_kwh": 32423.57,
+      "usage_kwh": 51.31,
       "reader": "",
       "note": ""
     },
@@ -97235,10 +97235,10 @@
       "b_code": "T.0019",
       "subb_code": "PP72",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 7/2",
-      "raw_reading": "",
+      "raw_reading": 32024.04,
       "raw_unit": "kWh",
-      "normalized_kwh": 31967.13,
-      "usage_kwh": 0,
+      "normalized_kwh": 32024.04,
+      "usage_kwh": 56.91,
       "reader": "",
       "note": ""
     },
@@ -98750,10 +98750,10 @@
       "b_code": "T.0019",
       "subb_code": "SCB 7",
       "building_name": "ท.0019 ชั้นที่ 7 อบฟ.",
-      "raw_reading": "",
+      "raw_reading": 288560.37,
       "raw_unit": "kWh",
-      "normalized_kwh": 287975.18,
-      "usage_kwh": 0,
+      "normalized_kwh": 288560.37,
+      "usage_kwh": 585.19,
       "reader": "",
       "note": ""
     },
@@ -100265,10 +100265,10 @@
       "b_code": "T.0019",
       "subb_code": "AP8",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 8",
-      "raw_reading": "",
+      "raw_reading": 66309.95,
       "raw_unit": "kWh",
-      "normalized_kwh": 66161.27,
-      "usage_kwh": 0,
+      "normalized_kwh": 66309.95,
+      "usage_kwh": 148.68,
       "reader": "",
       "note": ""
     },
@@ -101780,10 +101780,10 @@
       "b_code": "T.0019",
       "subb_code": "LP8",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบแสงสว่าง 8",
-      "raw_reading": "",
+      "raw_reading": 78895.95,
       "raw_unit": "kWh",
-      "normalized_kwh": 78778.57,
-      "usage_kwh": 0,
+      "normalized_kwh": 78895.95,
+      "usage_kwh": 117.38,
       "reader": "",
       "note": ""
     },
@@ -103295,10 +103295,10 @@
       "b_code": "T.0019",
       "subb_code": "PP81",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 8/1",
-      "raw_reading": "",
+      "raw_reading": 51084.94,
       "raw_unit": "kWh",
-      "normalized_kwh": 51035.41,
-      "usage_kwh": 0,
+      "normalized_kwh": 51084.94,
+      "usage_kwh": 49.53,
       "reader": "",
       "note": ""
     },
@@ -104810,10 +104810,10 @@
       "b_code": "T.0019",
       "subb_code": "PP82",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 8/2",
-      "raw_reading": "",
+      "raw_reading": 6273.4,
       "raw_unit": "kWh",
-      "normalized_kwh": 6262.68,
-      "usage_kwh": 0,
+      "normalized_kwh": 6273.4,
+      "usage_kwh": 10.72,
       "reader": "",
       "note": ""
     },
@@ -106325,10 +106325,10 @@
       "b_code": "T.0019",
       "subb_code": "SCB 8",
       "building_name": "ท.0019 ชั้นที่ 8 อบค.",
-      "raw_reading": "",
+      "raw_reading": 270179.76,
       "raw_unit": "kWh",
-      "normalized_kwh": 269723.21,
-      "usage_kwh": 0,
+      "normalized_kwh": 270179.76,
+      "usage_kwh": 456.55,
       "reader": "",
       "note": ""
     },
@@ -107840,10 +107840,10 @@
       "b_code": "T.0019",
       "subb_code": "AP9",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 9",
-      "raw_reading": "",
+      "raw_reading": 69411.33,
       "raw_unit": "kWh",
-      "normalized_kwh": 69234.44,
-      "usage_kwh": 0,
+      "normalized_kwh": 69411.33,
+      "usage_kwh": 176.89,
       "reader": "",
       "note": ""
     },
@@ -109355,10 +109355,10 @@
       "b_code": "T.0019",
       "subb_code": "BP",
       "building_name": "ท.0019 Booster Pump",
-      "raw_reading": "",
+      "raw_reading": 12533.22,
       "raw_unit": "kWh",
-      "normalized_kwh": 12507.56,
-      "usage_kwh": 0,
+      "normalized_kwh": 12533.22,
+      "usage_kwh": 25.66,
       "reader": "",
       "note": ""
     },
@@ -110870,10 +110870,10 @@
       "b_code": "T.0019",
       "subb_code": "LP9",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบแสงสว่าง 9",
-      "raw_reading": "",
+      "raw_reading": 41791.57,
       "raw_unit": "kWh",
-      "normalized_kwh": 41745.35,
-      "usage_kwh": 0,
+      "normalized_kwh": 41791.57,
+      "usage_kwh": 46.22,
       "reader": "",
       "note": ""
     },
@@ -112385,10 +112385,10 @@
       "b_code": "T.0019",
       "subb_code": "PP91",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 9/1",
-      "raw_reading": "",
+      "raw_reading": 27844.5,
       "raw_unit": "kWh",
-      "normalized_kwh": 27805.74,
-      "usage_kwh": 0,
+      "normalized_kwh": 27844.5,
+      "usage_kwh": 38.76,
       "reader": "",
       "note": ""
     },
@@ -113900,10 +113900,10 @@
       "b_code": "T.0019",
       "subb_code": "PP92",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 9/2",
-      "raw_reading": "",
+      "raw_reading": 35299.64,
       "raw_unit": "kWh",
-      "normalized_kwh": 35097.64,
-      "usage_kwh": 0,
+      "normalized_kwh": 35299.64,
+      "usage_kwh": 202.0,
       "reader": "",
       "note": ""
     },
@@ -115415,10 +115415,10 @@
       "b_code": "T.0019",
       "subb_code": "PPAC 1",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 1",
-      "raw_reading": "",
+      "raw_reading": 196699.3,
       "raw_unit": "kWh",
-      "normalized_kwh": 194105.93,
-      "usage_kwh": 0,
+      "normalized_kwh": 196699.3,
+      "usage_kwh": 2593.37,
       "reader": "",
       "note": ""
     },
@@ -116930,10 +116930,10 @@
       "b_code": "T.0019",
       "subb_code": "PPAC 2",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 2",
-      "raw_reading": "",
+      "raw_reading": 183056.25,
       "raw_unit": "kWh",
-      "normalized_kwh": 180987.44,
-      "usage_kwh": 0,
+      "normalized_kwh": 183056.25,
+      "usage_kwh": 2068.81,
       "reader": "",
       "note": ""
     },
@@ -118445,10 +118445,10 @@
       "b_code": "T.0019",
       "subb_code": "PPAC 3",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 3",
-      "raw_reading": "",
+      "raw_reading": 74222.17,
       "raw_unit": "kWh",
-      "normalized_kwh": 73363.68,
-      "usage_kwh": 0,
+      "normalized_kwh": 74222.17,
+      "usage_kwh": 858.49,
       "reader": "",
       "note": ""
     },
@@ -119960,10 +119960,10 @@
       "b_code": "T.0019",
       "subb_code": "PPD",
       "building_name": "ท.0019 ชั้นที่ 9 PPD",
-      "raw_reading": "",
+      "raw_reading": 280136.31,
       "raw_unit": "kWh",
-      "normalized_kwh": 279276.12,
-      "usage_kwh": 0,
+      "normalized_kwh": 280136.31,
+      "usage_kwh": 860.19,
       "reader": "",
       "note": ""
     },
@@ -121475,10 +121475,10 @@
       "b_code": "T.0019",
       "subb_code": "PPL",
       "building_name": "ท.0019 PPL (Lift)",
-      "raw_reading": "",
+      "raw_reading": 118363.6,
       "raw_unit": "kWh",
-      "normalized_kwh": 118106.75,
-      "usage_kwh": 0,
+      "normalized_kwh": 118363.6,
+      "usage_kwh": 256.85,
       "reader": "",
       "note": ""
     },
@@ -122990,10 +122990,10 @@
       "b_code": "T.0019",
       "subb_code": "SCB 9",
       "building_name": "ท.0019 ชั้นที่ 9 (รวม)",
-      "raw_reading": "",
+      "raw_reading": 691964.44,
       "raw_unit": "kWh",
-      "normalized_kwh": 683326.25,
-      "usage_kwh": 0,
+      "normalized_kwh": 691964.44,
+      "usage_kwh": 8638.19,
       "reader": "",
       "note": ""
     },
@@ -138140,10 +138140,10 @@
       "b_code": "T.0020",
       "subb_code": "MDB",
       "building_name": "ท.0020 อาคาร ศูนย์รับรองสมรรถนะงานเดิมเครื่องและบำรุงรักษา",
-      "raw_reading": "",
+      "raw_reading": 114696.4,
       "raw_unit": "kWh",
-      "normalized_kwh": 113562.93,
-      "usage_kwh": 0,
+      "normalized_kwh": 114696.4,
+      "usage_kwh": 1133.47,
       "reader": "",
       "note": ""
     },
@@ -148746,7 +148746,7 @@
       "subb_code": "MDB",
       "building_name": "ท.0026 อาคารบริหารการขนส่ง",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 745780.0,
       "usage_kwh": 0,
       "reader": "",
@@ -150261,7 +150261,7 @@
       "subb_code": "MDB",
       "building_name": "ท.0027 อาคารปฏิบัติการกองขนส่ง",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 301170.0,
       "usage_kwh": 0,
       "reader": "",
@@ -151776,7 +151776,7 @@
       "subb_code": "MDB",
       "building_name": "ท.0028 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 1",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 319880.0,
       "usage_kwh": 0,
       "reader": "",
@@ -153291,7 +153291,7 @@
       "subb_code": "MDB",
       "building_name": "ท.0029 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 2",
       "raw_reading": "",
-      "raw_unit": "MWh",
+      "raw_unit": "kWh",
       "normalized_kwh": 409620.0,
       "usage_kwh": 0,
       "reader": "",
@@ -155755,11 +155755,9 @@
       "b_code": "D.0017",
       "subb_code": "MDB",
       "building_name": "ต.0017 อาคาร โรงอาหาร",
-      "normalized_kwh": 14428.38,
+      "normalized_kwh": 14653.57,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W03.csv",
@@ -173016,11 +173014,9 @@
       "b_code": "D.0025",
       "subb_code": "MDB",
       "building_name": "ต.0025 อาคารอเนกประสงค์",
-      "normalized_kwh": 34861.62,
+      "normalized_kwh": 35163.18,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -181494,11 +181490,9 @@
       "b_code": "T.0007",
       "subb_code": "MDB",
       "building_name": "ท.0007 อาคาร กองบริหาร ชธธ.",
-      "normalized_kwh": 42440.0,
+      "normalized_kwh": 43210.88,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -187688,11 +187682,9 @@
       "b_code": "T.0012",
       "subb_code": "MDB",
       "building_name": "ท.0012 อาคาร บำรุงรักษาเครื่องกล อบค.",
-      "normalized_kwh": 425479.1,
+      "normalized_kwh": 429187.42,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -188902,11 +188894,9 @@
       "b_code": "T.0014",
       "subb_code": "MDB",
       "building_name": "ท.0014 อาคาร ปฏิบัติการฝ่ายบำรุงรักษาไฟฟ้าและโยธา",
-      "normalized_kwh": 455403.86,
+      "normalized_kwh": 456245.1,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -190118,11 +190108,9 @@
       "b_code": "T.0015",
       "subb_code": "MDB",
       "building_name": "ท.0015 อาคาศูนย์ปฏิบัติการทดสอบเคมี 2",
-      "normalized_kwh": 880174.79,
+      "normalized_kwh": 894282.59,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -191344,11 +191332,9 @@
       "b_code": "T.0016",
       "subb_code": "MDB",
       "building_name": "ท.0016 อาคารปฏิบัติการเคมี 1 อคม.",
-      "normalized_kwh": 448152.93,
+      "normalized_kwh": 449343.07,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -192562,11 +192548,9 @@
       "b_code": "T.0017",
       "subb_code": "MDB",
       "building_name": "ท.0017 อาคาร ศูนย์พัฒนางานเชื่อมและทดสอบฝีมือช่างเชื่อมสากล",
-      "normalized_kwh": 371492.0,
+      "normalized_kwh": 372754.11,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -193778,11 +193762,9 @@
       "b_code": "T.0018",
       "subb_code": "MDB",
       "building_name": "ท.0018 อาคารศูนย์มาตรวิทยาและสอบเทียบเครื่องมือวัด",
-      "normalized_kwh": 532275.58,
+      "normalized_kwh": 536377.03,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -194870,11 +194852,9 @@
       "b_code": "T.0019",
       "subb_code": "AP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 1",
-      "normalized_kwh": 198690.75,
+      "normalized_kwh": 199171.6,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -196086,11 +196066,9 @@
       "b_code": "T.0019",
       "subb_code": "EMDB 1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. (EMDB)",
-      "normalized_kwh": 307694.66,
+      "normalized_kwh": 311615.21,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -197178,11 +197156,9 @@
       "b_code": "T.0019",
       "subb_code": "LP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบแสงสว่าง 1",
-      "normalized_kwh": 99544.63,
+      "normalized_kwh": 99629.56,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -198394,11 +198370,9 @@
       "b_code": "T.0019",
       "subb_code": "Main",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
-      "normalized_kwh": 1275797.15,
+      "normalized_kwh": 1292314.26,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -199486,11 +199460,9 @@
       "b_code": "T.0019",
       "subb_code": "PP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 1",
-      "normalized_kwh": 259838.05,
+      "normalized_kwh": 260545.14,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -200578,11 +200550,9 @@
       "b_code": "T.0019",
       "subb_code": "AP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 3",
-      "normalized_kwh": 38413.64,
+      "normalized_kwh": 38491.04,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -201670,11 +201640,9 @@
       "b_code": "T.0019",
       "subb_code": "LP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบแสงสว่าง 3",
-      "normalized_kwh": 19903.21,
+      "normalized_kwh": 19935.3,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -202762,11 +202730,9 @@
       "b_code": "T.0019",
       "subb_code": "PP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 3",
-      "normalized_kwh": 28855.29,
+      "normalized_kwh": 28906.22,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -203976,11 +203942,9 @@
       "b_code": "T.0019",
       "subb_code": "SCB 3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ.",
-      "normalized_kwh": 123038.3,
+      "normalized_kwh": 123258.71,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2026-W27.csv",
@@ -205386,11 +205350,9 @@
       "b_code": "T.0019",
       "subb_code": "AP4",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 4",
-      "normalized_kwh": 78711.13,
+      "normalized_kwh": 78900.43,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -206478,11 +206440,9 @@
       "b_code": "T.0019",
       "subb_code": "LP4",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบแสงสว่าง 4",
-      "normalized_kwh": 125082.49,
+      "normalized_kwh": 125349.07,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -207570,11 +207530,9 @@
       "b_code": "T.0019",
       "subb_code": "PP41",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 4/1",
-      "normalized_kwh": 70808.21,
+      "normalized_kwh": 70946.77,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -208662,11 +208620,9 @@
       "b_code": "T.0019",
       "subb_code": "PP42",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 4/2",
-      "normalized_kwh": 34893.71,
+      "normalized_kwh": 34972.74,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -209876,11 +209832,9 @@
       "b_code": "T.0019",
       "subb_code": "SCB 4",
       "building_name": "ท.0019 ชั้นที่ 4 อบย.",
-      "normalized_kwh": 367874.51,
+      "normalized_kwh": 368674.56,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -210968,11 +210922,9 @@
       "b_code": "T.0019",
       "subb_code": "AP5",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 5",
-      "normalized_kwh": 71571.25,
+      "normalized_kwh": 71733.1,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -212060,11 +212012,9 @@
       "b_code": "T.0019",
       "subb_code": "LP5",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบแสงสว่าง 5",
-      "normalized_kwh": 81326.67,
+      "normalized_kwh": 81485.63,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -213152,11 +213102,9 @@
       "b_code": "T.0019",
       "subb_code": "PP51",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 5/1",
-      "normalized_kwh": 18377.9,
+      "normalized_kwh": 18379.65,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -214244,11 +214192,9 @@
       "b_code": "T.0019",
       "subb_code": "PP52",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 5/2",
-      "normalized_kwh": 22463.5,
+      "normalized_kwh": 22511.85,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -215458,11 +215404,9 @@
       "b_code": "T.0019",
       "subb_code": "SCB 5",
       "building_name": "ท.0019 ชั้นที่ 5 อคม.,อบฟ.",
-      "normalized_kwh": 231328.15,
+      "normalized_kwh": 231830.45,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -216550,11 +216494,9 @@
       "b_code": "T.0019",
       "subb_code": "AP6",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 6",
-      "normalized_kwh": 68311.5,
+      "normalized_kwh": 68463.76,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -217642,11 +217584,9 @@
       "b_code": "T.0019",
       "subb_code": "LP6",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบแสงสว่าง 6",
-      "normalized_kwh": 74762.89,
+      "normalized_kwh": 74886.68,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -218734,11 +218674,9 @@
       "b_code": "T.0019",
       "subb_code": "PP61",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 6/1",
-      "normalized_kwh": 19588.08,
+      "normalized_kwh": 19608.76,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -219826,11 +219764,9 @@
       "b_code": "T.0019",
       "subb_code": "PP62",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 6/2",
-      "normalized_kwh": 9537.55,
+      "normalized_kwh": 9551.05,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -221040,11 +220976,9 @@
       "b_code": "T.0019",
       "subb_code": "SCB 6",
       "building_name": "ท.0019 ชั้นที่ 6 อบฟ.",
-      "normalized_kwh": 223866.45,
+      "normalized_kwh": 224273.39,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -222132,11 +222066,9 @@
       "b_code": "T.0019",
       "subb_code": "AP7",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 7",
-      "normalized_kwh": 36238.81,
+      "normalized_kwh": 36340.17,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -223224,11 +223156,9 @@
       "b_code": "T.0019",
       "subb_code": "LP7",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบแสงสว่าง 7",
-      "normalized_kwh": 107689.76,
+      "normalized_kwh": 107905.28,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -224321,11 +224251,9 @@
       "b_code": "T.0019",
       "subb_code": "PP71",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 7/1",
-      "normalized_kwh": 32372.26,
+      "normalized_kwh": 32423.57,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -225413,11 +225341,9 @@
       "b_code": "T.0019",
       "subb_code": "PP72",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 7/2",
-      "normalized_kwh": 31967.13,
+      "normalized_kwh": 32024.04,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -226627,11 +226553,9 @@
       "b_code": "T.0019",
       "subb_code": "SCB 7",
       "building_name": "ท.0019 ชั้นที่ 7 อบฟ.",
-      "normalized_kwh": 287975.18,
+      "normalized_kwh": 288560.37,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -227719,11 +227643,9 @@
       "b_code": "T.0019",
       "subb_code": "AP8",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 8",
-      "normalized_kwh": 66161.27,
+      "normalized_kwh": 66309.95,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -228811,11 +228733,9 @@
       "b_code": "T.0019",
       "subb_code": "LP8",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบแสงสว่าง 8",
-      "normalized_kwh": 78778.57,
+      "normalized_kwh": 78895.95,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -229903,11 +229823,9 @@
       "b_code": "T.0019",
       "subb_code": "PP81",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 8/1",
-      "normalized_kwh": 51035.41,
+      "normalized_kwh": 51084.94,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -230995,11 +230913,9 @@
       "b_code": "T.0019",
       "subb_code": "PP82",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 8/2",
-      "normalized_kwh": 6262.68,
+      "normalized_kwh": 6273.4,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -232209,11 +232125,9 @@
       "b_code": "T.0019",
       "subb_code": "SCB 8",
       "building_name": "ท.0019 ชั้นที่ 8 อบค.",
-      "normalized_kwh": 269723.21,
+      "normalized_kwh": 270179.76,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -233301,11 +233215,9 @@
       "b_code": "T.0019",
       "subb_code": "AP9",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 9",
-      "normalized_kwh": 69234.44,
+      "normalized_kwh": 69411.33,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -234515,11 +234427,9 @@
       "b_code": "T.0019",
       "subb_code": "BP",
       "building_name": "ท.0019 Booster Pump",
-      "normalized_kwh": 12507.56,
+      "normalized_kwh": 12533.22,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -235607,11 +235517,9 @@
       "b_code": "T.0019",
       "subb_code": "LP9",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบแสงสว่าง 9",
-      "normalized_kwh": 41745.35,
+      "normalized_kwh": 41791.57,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -236699,11 +236607,9 @@
       "b_code": "T.0019",
       "subb_code": "PP91",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 9/1",
-      "normalized_kwh": 27805.74,
+      "normalized_kwh": 27844.5,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -237791,11 +237697,9 @@
       "b_code": "T.0019",
       "subb_code": "PP92",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 9/2",
-      "normalized_kwh": 35097.64,
+      "normalized_kwh": 35299.64,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -239007,11 +238911,9 @@
       "b_code": "T.0019",
       "subb_code": "PPAC 1",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 1",
-      "normalized_kwh": 194105.93,
+      "normalized_kwh": 196699.3,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -240223,11 +240125,9 @@
       "b_code": "T.0019",
       "subb_code": "PPAC 2",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 2",
-      "normalized_kwh": 180987.44,
+      "normalized_kwh": 183056.25,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -241439,11 +241339,9 @@
       "b_code": "T.0019",
       "subb_code": "PPAC 3",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 3",
-      "normalized_kwh": 73363.68,
+      "normalized_kwh": 74222.17,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W12.csv",
@@ -242531,11 +242429,9 @@
       "b_code": "T.0019",
       "subb_code": "PPD",
       "building_name": "ท.0019 ชั้นที่ 9 PPD",
-      "normalized_kwh": 279276.12,
+      "normalized_kwh": 280136.31,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -243745,11 +243641,9 @@
       "b_code": "T.0019",
       "subb_code": "PPL",
       "building_name": "ท.0019 PPL (Lift)",
-      "normalized_kwh": 118106.75,
+      "normalized_kwh": 118363.6,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -244961,11 +244855,9 @@
       "b_code": "T.0019",
       "subb_code": "SCB 9",
       "building_name": "ท.0019 ชั้นที่ 9 (รวม)",
-      "normalized_kwh": 683326.25,
+      "normalized_kwh": 691964.44,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W18.csv",
@@ -255503,11 +255395,9 @@
       "b_code": "T.0020",
       "subb_code": "MDB",
       "building_name": "ท.0020 อาคาร ศูนย์รับรองสมรรถนะงานเดิมเครื่องและบำรุงรักษา",
-      "normalized_kwh": 113562.93,
+      "normalized_kwh": 114696.4,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -271168,14 +271058,11 @@
       "subb_code": "MDB",
       "building_name": "ต.0017 อาคาร โรงอาหาร",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 225.19,
+      "raw_delta_kwh": 225.19,
       "previous_normalized_kwh": 14428.38,
-      "current_normalized_kwh": 14428.38,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 14653.57,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-17",
@@ -294169,14 +294056,11 @@
       "subb_code": "MDB",
       "building_name": "ต.0025 อาคารอเนกประสงค์",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 301.56,
+      "raw_delta_kwh": 301.56,
       "previous_normalized_kwh": 34861.62,
-      "current_normalized_kwh": 34861.62,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 35163.18,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -305489,14 +305373,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0007 อาคาร กองบริหาร ชธธ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 770.88,
+      "raw_delta_kwh": 770.88,
       "previous_normalized_kwh": 42440.0,
-      "current_normalized_kwh": 42440.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 43210.88,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -313699,14 +313580,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0012 อาคาร บำรุงรักษาเครื่องกล อบค.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 3708.32,
+      "raw_delta_kwh": 3708.32,
       "previous_normalized_kwh": 425479.1,
-      "current_normalized_kwh": 425479.1,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 429187.42,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -315304,14 +315182,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0014 อาคาร ปฏิบัติการฝ่ายบำรุงรักษาไฟฟ้าและโยธา",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 841.24,
+      "raw_delta_kwh": 841.24,
       "previous_normalized_kwh": 455403.86,
-      "current_normalized_kwh": 455403.86,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 456245.1,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -316914,14 +316789,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0015 อาคาศูนย์ปฏิบัติการทดสอบเคมี 2",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 14107.8,
+      "raw_delta_kwh": 14107.8,
       "previous_normalized_kwh": 880174.79,
-      "current_normalized_kwh": 880174.79,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 894282.59,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -318539,14 +318411,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0016 อาคารปฏิบัติการเคมี 1 อคม.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1190.14,
+      "raw_delta_kwh": 1190.14,
       "previous_normalized_kwh": 448152.93,
-      "current_normalized_kwh": 448152.93,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 449343.07,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -320152,14 +320021,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0017 อาคาร ศูนย์พัฒนางานเชื่อมและทดสอบฝีมือช่างเชื่อมสากล",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1262.11,
+      "raw_delta_kwh": 1262.11,
       "previous_normalized_kwh": 371492.0,
-      "current_normalized_kwh": 371492.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 372754.11,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -321762,14 +321628,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0018 อาคารศูนย์มาตรวิทยาและสอบเทียบเครื่องมือวัด",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 4101.45,
+      "raw_delta_kwh": 4101.45,
       "previous_normalized_kwh": 532275.58,
-      "current_normalized_kwh": 532275.58,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 536377.03,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -323206,14 +323069,11 @@
       "subb_code": "AP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 480.85,
+      "raw_delta_kwh": 480.85,
       "previous_normalized_kwh": 198690.75,
-      "current_normalized_kwh": 198690.75,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 199171.6,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -324814,14 +324674,11 @@
       "subb_code": "EMDB 1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. (EMDB)",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 3920.55,
+      "raw_delta_kwh": 3920.55,
       "previous_normalized_kwh": 307694.66,
-      "current_normalized_kwh": 307694.66,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 311615.21,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -326258,14 +326115,11 @@
       "subb_code": "LP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบแสงสว่าง 1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 84.93,
+      "raw_delta_kwh": 84.93,
       "previous_normalized_kwh": 99544.63,
-      "current_normalized_kwh": 99544.63,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 99629.56,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -327867,14 +327721,11 @@
       "subb_code": "Main",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 16517.11,
+      "raw_delta_kwh": 16517.11,
       "previous_normalized_kwh": 1275797.15,
-      "current_normalized_kwh": 1275797.15,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 1292314.26,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -329311,14 +329162,11 @@
       "subb_code": "PP1",
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 707.09,
+      "raw_delta_kwh": 707.09,
       "previous_normalized_kwh": 259838.05,
-      "current_normalized_kwh": 259838.05,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 260545.14,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -330757,14 +330605,11 @@
       "subb_code": "AP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 3",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 77.4,
+      "raw_delta_kwh": 77.4,
       "previous_normalized_kwh": 38413.64,
-      "current_normalized_kwh": 38413.64,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 38491.04,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -332203,14 +332048,11 @@
       "subb_code": "LP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบแสงสว่าง 3",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 32.09,
+      "raw_delta_kwh": 32.09,
       "previous_normalized_kwh": 19903.21,
-      "current_normalized_kwh": 19903.21,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 19935.3,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -333647,14 +333489,11 @@
       "subb_code": "PP3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 3",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 50.93,
+      "raw_delta_kwh": 50.93,
       "previous_normalized_kwh": 28855.29,
-      "current_normalized_kwh": 28855.29,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 28906.22,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -335252,14 +335091,11 @@
       "subb_code": "SCB 3",
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 220.41,
+      "raw_delta_kwh": 220.41,
       "previous_normalized_kwh": 123038.3,
-      "current_normalized_kwh": 123038.3,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 123258.71,
+      "flags": []
     },
     {
       "week_start_date": "2026-07-03",
@@ -337113,14 +336949,11 @@
       "subb_code": "AP4",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 4",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 189.3,
+      "raw_delta_kwh": 189.3,
       "previous_normalized_kwh": 78711.13,
-      "current_normalized_kwh": 78711.13,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 78900.43,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -338557,14 +338390,11 @@
       "subb_code": "LP4",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบแสงสว่าง 4",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 266.58,
+      "raw_delta_kwh": 266.58,
       "previous_normalized_kwh": 125082.49,
-      "current_normalized_kwh": 125082.49,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 125349.07,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -340001,14 +339831,11 @@
       "subb_code": "PP41",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 4/1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 138.56,
+      "raw_delta_kwh": 138.56,
       "previous_normalized_kwh": 70808.21,
-      "current_normalized_kwh": 70808.21,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 70946.77,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -341445,14 +341272,11 @@
       "subb_code": "PP42",
       "building_name": "ท.0019 ชั้นที่ 4 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 4/2",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 79.03,
+      "raw_delta_kwh": 79.03,
       "previous_normalized_kwh": 34893.71,
-      "current_normalized_kwh": 34893.71,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 34972.74,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -343050,14 +342874,11 @@
       "subb_code": "SCB 4",
       "building_name": "ท.0019 ชั้นที่ 4 อบย.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 800.05,
+      "raw_delta_kwh": 800.05,
       "previous_normalized_kwh": 367874.51,
-      "current_normalized_kwh": 367874.51,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 368674.56,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -344494,14 +344315,11 @@
       "subb_code": "AP5",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 5",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 161.85,
+      "raw_delta_kwh": 161.85,
       "previous_normalized_kwh": 71571.25,
-      "current_normalized_kwh": 71571.25,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 71733.1,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -345938,14 +345756,11 @@
       "subb_code": "LP5",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบแสงสว่าง 5",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 158.96,
+      "raw_delta_kwh": 158.96,
       "previous_normalized_kwh": 81326.67,
-      "current_normalized_kwh": 81326.67,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 81485.63,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -347384,14 +347199,11 @@
       "subb_code": "PP51",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 5/1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1.75,
+      "raw_delta_kwh": 1.75,
       "previous_normalized_kwh": 18377.9,
-      "current_normalized_kwh": 18377.9,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 18379.65,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -348828,14 +348640,11 @@
       "subb_code": "PP52",
       "building_name": "ท.0019 ชั้นที่ 5 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 5/2",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 48.35,
+      "raw_delta_kwh": 48.35,
       "previous_normalized_kwh": 22463.5,
-      "current_normalized_kwh": 22463.5,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 22511.85,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -350433,14 +350242,11 @@
       "subb_code": "SCB 5",
       "building_name": "ท.0019 ชั้นที่ 5 อคม.,อบฟ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 502.3,
+      "raw_delta_kwh": 502.3,
       "previous_normalized_kwh": 231328.15,
-      "current_normalized_kwh": 231328.15,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 231830.45,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -351877,14 +351683,11 @@
       "subb_code": "AP6",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 6",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 152.26,
+      "raw_delta_kwh": 152.26,
       "previous_normalized_kwh": 68311.5,
-      "current_normalized_kwh": 68311.5,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 68463.76,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -353321,14 +353124,11 @@
       "subb_code": "LP6",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบแสงสว่าง 6",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 123.79,
+      "raw_delta_kwh": 123.79,
       "previous_normalized_kwh": 74762.89,
-      "current_normalized_kwh": 74762.89,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 74886.68,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -354765,14 +354565,11 @@
       "subb_code": "PP61",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 6/1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 20.68,
+      "raw_delta_kwh": 20.68,
       "previous_normalized_kwh": 19588.08,
-      "current_normalized_kwh": 19588.08,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 19608.76,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -356209,14 +356006,11 @@
       "subb_code": "PP62",
       "building_name": "ท.0019 ชั้นที่ 6 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 6/2",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 13.5,
+      "raw_delta_kwh": 13.5,
       "previous_normalized_kwh": 9537.55,
-      "current_normalized_kwh": 9537.55,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 9551.05,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -357814,14 +357608,11 @@
       "subb_code": "SCB 6",
       "building_name": "ท.0019 ชั้นที่ 6 อบฟ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 406.94,
+      "raw_delta_kwh": 406.94,
       "previous_normalized_kwh": 223866.45,
-      "current_normalized_kwh": 223866.45,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 224273.39,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -359258,14 +359049,11 @@
       "subb_code": "AP7",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 7",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 101.36,
+      "raw_delta_kwh": 101.36,
       "previous_normalized_kwh": 36238.81,
-      "current_normalized_kwh": 36238.81,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 36340.17,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -360702,14 +360490,11 @@
       "subb_code": "LP7",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบแสงสว่าง 7",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 215.52,
+      "raw_delta_kwh": 215.52,
       "previous_normalized_kwh": 107689.76,
-      "current_normalized_kwh": 107689.76,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 107905.28,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -362154,14 +361939,11 @@
       "subb_code": "PP71",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 7/1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 51.31,
+      "raw_delta_kwh": 51.31,
       "previous_normalized_kwh": 32372.26,
-      "current_normalized_kwh": 32372.26,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 32423.57,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -363598,14 +363380,11 @@
       "subb_code": "PP72",
       "building_name": "ท.0019 ชั้นที่ 7 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 7/2",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 56.91,
+      "raw_delta_kwh": 56.91,
       "previous_normalized_kwh": 31967.13,
-      "current_normalized_kwh": 31967.13,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 32024.04,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -365203,14 +364982,11 @@
       "subb_code": "SCB 7",
       "building_name": "ท.0019 ชั้นที่ 7 อบฟ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 585.19,
+      "raw_delta_kwh": 585.19,
       "previous_normalized_kwh": 287975.18,
-      "current_normalized_kwh": 287975.18,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 288560.37,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -366649,14 +366425,11 @@
       "subb_code": "AP8",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 8",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 148.68,
+      "raw_delta_kwh": 148.68,
       "previous_normalized_kwh": 66161.27,
-      "current_normalized_kwh": 66161.27,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 66309.95,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -368095,14 +367868,11 @@
       "subb_code": "LP8",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบแสงสว่าง 8",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 117.38,
+      "raw_delta_kwh": 117.38,
       "previous_normalized_kwh": 78778.57,
-      "current_normalized_kwh": 78778.57,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 78895.95,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -369541,14 +369311,11 @@
       "subb_code": "PP81",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 8/1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 49.53,
+      "raw_delta_kwh": 49.53,
       "previous_normalized_kwh": 51035.41,
-      "current_normalized_kwh": 51035.41,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 51084.94,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -370987,14 +370754,11 @@
       "subb_code": "PP82",
       "building_name": "ท.0019 ชั้นที่ 8 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 8/2",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 10.72,
+      "raw_delta_kwh": 10.72,
       "previous_normalized_kwh": 6262.68,
-      "current_normalized_kwh": 6262.68,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 6273.4,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -372594,14 +372358,11 @@
       "subb_code": "SCB 8",
       "building_name": "ท.0019 ชั้นที่ 8 อบค.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 456.55,
+      "raw_delta_kwh": 456.55,
       "previous_normalized_kwh": 269723.21,
-      "current_normalized_kwh": 269723.21,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 270179.76,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -374040,14 +373801,11 @@
       "subb_code": "AP9",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องปรับอากาศ 9",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 176.89,
+      "raw_delta_kwh": 176.89,
       "previous_normalized_kwh": 69234.44,
-      "current_normalized_kwh": 69234.44,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 69411.33,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -375647,14 +375405,11 @@
       "subb_code": "BP",
       "building_name": "ท.0019 Booster Pump",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 25.66,
+      "raw_delta_kwh": 25.66,
       "previous_normalized_kwh": 12507.56,
-      "current_normalized_kwh": 12507.56,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 12533.22,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -377093,14 +376848,11 @@
       "subb_code": "LP9",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบแสงสว่าง 9",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 46.22,
+      "raw_delta_kwh": 46.22,
       "previous_normalized_kwh": 41745.35,
-      "current_normalized_kwh": 41745.35,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 41791.57,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -378543,14 +378295,11 @@
       "subb_code": "PP91",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 9/1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 38.76,
+      "raw_delta_kwh": 38.76,
       "previous_normalized_kwh": 27805.74,
-      "current_normalized_kwh": 27805.74,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 27844.5,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -379991,14 +379740,11 @@
       "subb_code": "PP92",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. ระบบเครื่องใช้ไฟฟ้า 9/2",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 202.0,
+      "raw_delta_kwh": 202.0,
       "previous_normalized_kwh": 35097.64,
-      "current_normalized_kwh": 35097.64,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 35299.64,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -381601,14 +381347,11 @@
       "subb_code": "PPAC 1",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 1",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 2593.37,
+      "raw_delta_kwh": 2593.37,
       "previous_normalized_kwh": 194105.93,
-      "current_normalized_kwh": 194105.93,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 196699.3,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -383211,14 +382954,11 @@
       "subb_code": "PPAC 2",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 2",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 2068.81,
+      "raw_delta_kwh": 2068.81,
       "previous_normalized_kwh": 180987.44,
-      "current_normalized_kwh": 180987.44,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 183056.25,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -384821,14 +384561,11 @@
       "subb_code": "PPAC 3",
       "building_name": "ท.0019 ชั้นที่ 9 อาคารทำการ ชธธ. แอร์รวม 3",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 858.49,
+      "raw_delta_kwh": 858.49,
       "previous_normalized_kwh": 73363.68,
-      "current_normalized_kwh": 73363.68,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 74222.17,
+      "flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -386267,14 +386004,11 @@
       "subb_code": "PPD",
       "building_name": "ท.0019 ชั้นที่ 9 PPD",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 860.19,
+      "raw_delta_kwh": 860.19,
       "previous_normalized_kwh": 279276.12,
-      "current_normalized_kwh": 279276.12,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 280136.31,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -387874,14 +387608,11 @@
       "subb_code": "PPL",
       "building_name": "ท.0019 PPL (Lift)",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 256.85,
+      "raw_delta_kwh": 256.85,
       "previous_normalized_kwh": 118106.75,
-      "current_normalized_kwh": 118106.75,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 118363.6,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -389484,14 +389215,11 @@
       "subb_code": "SCB 9",
       "building_name": "ท.0019 ชั้นที่ 9 (รวม)",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 8638.19,
+      "raw_delta_kwh": 8638.19,
       "previous_normalized_kwh": 683326.25,
-      "current_normalized_kwh": 683326.25,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 691964.44,
+      "flags": []
     },
     {
       "week_start_date": "2025-05-02",
@@ -403943,14 +403671,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0020 อาคาร ศูนย์รับรองสมรรถนะงานเดิมเครื่องและบำรุงรักษา",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1133.47,
+      "raw_delta_kwh": 1133.47,
       "previous_normalized_kwh": 113562.93,
-      "current_normalized_kwh": 113562.93,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 114696.4,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -423350,11 +423075,8 @@
       "building_name": "ต.0017 อาคาร โรงอาหาร",
       "allocation_ratio": 1.0,
       "allocation_row_no": 4,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 225.19,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -426173,11 +425895,8 @@
       "building_name": "ต.0025 อาคารอเนกประสงค์",
       "allocation_ratio": 1.0,
       "allocation_row_no": 6,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 301.56,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -433448,11 +433167,8 @@
       "building_name": "ท.0007 อาคาร กองบริหาร ชธธ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 2,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 770.88,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -440658,11 +440374,8 @@
       "building_name": "ท.0012 อาคาร บำรุงรักษาเครื่องกล อบค.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 16,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 3708.32,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -443451,11 +443164,8 @@
       "building_name": "ท.0014 อาคาร ปฏิบัติการฝ่ายบำรุงรักษาไฟฟ้าและโยธา",
       "allocation_ratio": 0.95,
       "allocation_row_no": 21,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 799.178,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -443468,11 +443178,8 @@
       "building_name": "ท.0014 อาคาร ปฏิบัติการฝ่ายบำรุงรักษาไฟฟ้าและโยธา",
       "allocation_ratio": 0.05,
       "allocation_row_no": 31,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 42.062,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -444878,11 +444585,8 @@
       "building_name": "ท.0015 อาคาศูนย์ปฏิบัติการทดสอบเคมี 2",
       "allocation_ratio": 1.0,
       "allocation_row_no": 28,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 14107.8,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -446303,11 +446007,8 @@
       "building_name": "ท.0016 อาคารปฏิบัติการเคมี 1 อคม.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 22,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 1190.14,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -447716,11 +447417,8 @@
       "building_name": "ท.0017 อาคาร ศูนย์พัฒนางานเชื่อมและทดสอบฝีมือช่างเชื่อมสากล",
       "allocation_ratio": 1.0,
       "allocation_row_no": 17,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 1262.11,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -449126,11 +448824,8 @@
       "building_name": "ท.0018 อาคารศูนย์มาตรวิทยาและสอบเทียบเครื่องมือวัด",
       "allocation_ratio": 1.0,
       "allocation_row_no": 23,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 4101.45,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -456103,11 +455798,8 @@
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
       "allocation_ratio": 0.2,
       "allocation_row_no": 7,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 3303.422,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -456120,11 +455812,8 @@
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
       "allocation_ratio": 0.2,
       "allocation_row_no": 11,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 3303.422,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -456137,11 +455826,8 @@
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
       "allocation_ratio": 0.2,
       "allocation_row_no": 20,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 3303.422,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -456154,11 +455840,8 @@
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
       "allocation_ratio": 0.2,
       "allocation_row_no": 27,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 3303.422,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -456171,11 +455854,8 @@
       "building_name": "ท.0019 ชั้นที่ 1 อาคารทำการ ชธธ.",
       "allocation_ratio": 0.2,
       "allocation_row_no": 30,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 3303.422,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -457576,11 +457256,8 @@
       "building_name": "ท.0019 ชั้นที่ 3 อาคารทำการ ชธธ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 8,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 220.41,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -458981,11 +458658,8 @@
       "building_name": "ท.0019 ชั้นที่ 4 อบย.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 32,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 800.05,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -461774,11 +461448,8 @@
       "building_name": "ท.0019 ชั้นที่ 5 อคม.,อบฟ.",
       "allocation_ratio": 0.5,
       "allocation_row_no": 26,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 251.15,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -461791,11 +461462,8 @@
       "building_name": "ท.0019 ชั้นที่ 5 อคม.,อบฟ.",
       "allocation_ratio": 0.5,
       "allocation_row_no": 29,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 251.15,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -463196,11 +462864,8 @@
       "building_name": "ท.0019 ชั้นที่ 6 อบฟ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 24,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 406.94,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -464601,11 +464266,8 @@
       "building_name": "ท.0019 ชั้นที่ 7 อบฟ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 25,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 585.19,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -466008,11 +465670,8 @@
       "building_name": "ท.0019 ชั้นที่ 8 อบค.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 13,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 456.55,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -467418,11 +467077,8 @@
       "building_name": "ท.0020 อาคาร ศูนย์รับรองสมรรถนะงานเดิมเครื่องและบำรุงรักษา",
       "allocation_ratio": 1.0,
       "allocation_row_no": 9,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 1133.47,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -479792,6 +479448,34 @@
       "source_flags": []
     },
     {
+      "week_start_date": "2026-11-27",
+      "week_end_date": "2026-12-04",
+      "reading_date": "2026-12-04",
+      "week_id": "2026-W49",
+      "department": "สก.ชธธ.",
+      "meter_id": "T.0019__FL09__SCB_9",
+      "b_code": "T.0019",
+      "building_name": "ท.0019 ชั้นที่ 9 (net)",
+      "allocation_ratio": 0.5,
+      "allocation_row_no": 10,
+      "kwh": 755.475,
+      "source_flags": []
+    },
+    {
+      "week_start_date": "2026-11-27",
+      "week_end_date": "2026-12-04",
+      "reading_date": "2026-12-04",
+      "week_id": "2026-W49",
+      "department": "อบค.",
+      "meter_id": "T.0019__FL09__SCB_9",
+      "b_code": "T.0019",
+      "building_name": "ท.0019 ชั้นที่ 9 (net)",
+      "allocation_ratio": 0.5,
+      "allocation_row_no": 12,
+      "kwh": 755.475,
+      "source_flags": []
+    },
+    {
       "week_start_date": "2025-01-03",
       "week_end_date": "2025-01-10",
       "reading_date": "2025-01-10",
@@ -480305,13 +479989,13 @@
     },
     "2026-12": {
       "อสร.": 0.0,
-      "สก.ชธธ.": 0.0,
+      "สก.ชธธ.": 6710.407,
       "อหข.": 0.0,
       "อรอ.": 0.0,
-      "อบค.": 0.0,
-      "อบฟ.": 0.0,
-      "อบย.": 0.0,
-      "อคม.": 0.0
+      "อบค.": 9485.877,
+      "อบฟ.": 10637.47,
+      "อบย.": 4145.534,
+      "อคม.": 17662.372
     }
   },
   "validation": {
@@ -481739,7 +481423,7 @@
       "weekly_forms_rows_used": 10100,
       "normalized_readings": 9400,
       "weekly_consumption_rows": 9301,
-      "department_weekly_rows": 4186,
+      "department_weekly_rows": 4188,
       "allocation_rows_used": 42,
       "building_allocation_rows_used": 42,
       "fallback_allocation_rows_available": 40,
