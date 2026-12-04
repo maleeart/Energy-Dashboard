@@ -14,7 +14,7 @@
       "SCB 8",
       "SCB21"
     ],
-    "generated_at": "2026-12-04T01:54:11",
+    "generated_at": "2026-12-04T03:50:27",
     "missing_reading_logic": "Blank or 0 raw_reading uses previous valid reading.",
     "unchanged_reading_logic": "If current equals previous, usage is 0.",
     "allocation_logic": "Fill-down department, then use row allocation_ratio directly."
@@ -6335,11 +6335,11 @@
       "b_code": "D.0017",
       "subb_code": "ร้านค้า 1",
       "building_name": "ต.0017 ร้านอาหาร 1 (จ๊ายตี๋)",
-      "raw_reading": "",
+      "raw_reading": 1898.0,
       "raw_unit": "kWh",
-      "normalized_kwh": 1792.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "normalized_kwh": 1898.0,
+      "usage_kwh": 106.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -10880,11 +10880,11 @@
       "b_code": "D.0017",
       "subb_code": "ร้านค้า 4",
       "building_name": "ต.0017 ตู้ ATM ธนาคารกรุงไทย",
-      "raw_reading": "",
+      "raw_reading": 2824.0,
       "raw_unit": "kWh",
-      "normalized_kwh": 2803.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "normalized_kwh": 2824.0,
+      "usage_kwh": 21.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -12395,11 +12395,11 @@
       "b_code": "D.0017",
       "subb_code": "ร้านค้า 5",
       "building_name": "ต.0017 ร้านกาแฟ ใหม่",
-      "raw_reading": "",
+      "raw_reading": 2065.0,
       "raw_unit": "kWh",
-      "normalized_kwh": 2054.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "normalized_kwh": 2065.0,
+      "usage_kwh": 11.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -27545,11 +27545,11 @@
       "b_code": "D.0026",
       "subb_code": "MDB",
       "building_name": "ต.0026 อาคารระบบประปา",
-      "raw_reading": "",
+      "raw_reading": 10232.57,
       "raw_unit": "kWh",
-      "normalized_kwh": 10071.52,
-      "usage_kwh": 0,
-      "reader": "",
+      "normalized_kwh": 10232.57,
+      "usage_kwh": 161.05,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -29060,11 +29060,11 @@
       "b_code": "D.0031",
       "subb_code": "MDB",
       "building_name": "ต.0031 อาคารโรงอาหาร",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 50030.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 50.27,
+      "raw_unit": "MWh",
+      "normalized_kwh": 50270.0,
+      "usage_kwh": 240.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -30575,11 +30575,11 @@
       "b_code": "D.0031",
       "subb_code": "ร้านค้า 1",
       "building_name": "ต.0031 ร้านข้าวแกงคุณเพ็ญศรี",
-      "raw_reading": "",
+      "raw_reading": 4543.0,
       "raw_unit": "kWh",
-      "normalized_kwh": 4498.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "normalized_kwh": 4543.0,
+      "usage_kwh": 45.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -32090,11 +32090,11 @@
       "b_code": "D.0033",
       "subb_code": "MDB",
       "building_name": "ต.0033 อาคารปฏิบัติการงานเชื่อม",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 1.89,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 1.9531,
+      "raw_unit": "MWh",
+      "normalized_kwh": 1.953,
+      "usage_kwh": 0.063,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -36635,11 +36635,11 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 46864.432,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 48.627764,
+      "raw_unit": "MWh",
+      "normalized_kwh": 48627.764,
+      "usage_kwh": 1763.332,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -39665,11 +39665,11 @@
       "b_code": "T.0008",
       "subb_code": "MDB",
       "building_name": "ท.0008 อาคาร บริหารอะไหล่กังหันก๊าซ2 อรอ.",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 7588.58,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 7.743,
+      "raw_unit": "MWh",
+      "normalized_kwh": 7743.0,
+      "usage_kwh": 154.42,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -42695,11 +42695,11 @@
       "b_code": "T.0010",
       "subb_code": "MDB",
       "building_name": "ท.0010 อาคาร ทดสอบเครื่องกล อรอ.",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 116950.4,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 118.41,
+      "raw_unit": "MWh",
+      "normalized_kwh": 118410.0,
+      "usage_kwh": 1459.6,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -44210,11 +44210,11 @@
       "b_code": "T.0011",
       "subb_code": "MDB",
       "building_name": "ท.0011 อาคาร เครื่องมือ อบค.",
-      "raw_reading": "",
+      "raw_reading": 13084.35,
       "raw_unit": "kWh",
-      "normalized_kwh": 12890.28,
-      "usage_kwh": 0,
-      "reader": "",
+      "normalized_kwh": 13084.35,
+      "usage_kwh": 194.07,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -144200,11 +144200,11 @@
       "b_code": "T.0023",
       "subb_code": "MDB",
       "building_name": "ท.0023 อาคาร Construction Shop อบค.",
-      "raw_reading": "",
+      "raw_reading": 8129.0,
       "raw_unit": "kWh",
-      "normalized_kwh": 8125.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "normalized_kwh": 8129.0,
+      "usage_kwh": 4.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -145715,11 +145715,11 @@
       "b_code": "T.0024",
       "subb_code": "MDB",
       "building_name": "ท.0024 อาคาร Work Shop ศูนย์ฝึกอบรมและทดสอบ",
-      "raw_reading": "",
+      "raw_reading": 5793.0,
       "raw_unit": "kWh",
-      "normalized_kwh": 5798.0,
+      "normalized_kwh": 5793.0,
       "usage_kwh": 0,
-      "reader": "",
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -148745,11 +148745,11 @@
       "b_code": "T.0026",
       "subb_code": "MDB",
       "building_name": "ท.0026 อาคารบริหารการขนส่ง",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 745780.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 748.46,
+      "raw_unit": "MWh",
+      "normalized_kwh": 748460.0,
+      "usage_kwh": 2680.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -150260,11 +150260,11 @@
       "b_code": "T.0027",
       "subb_code": "MDB",
       "building_name": "ท.0027 อาคารปฏิบัติการกองขนส่ง",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 301170.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 302.09,
+      "raw_unit": "MWh",
+      "normalized_kwh": 302090.0,
+      "usage_kwh": 920.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -151775,11 +151775,11 @@
       "b_code": "T.0028",
       "subb_code": "MDB",
       "building_name": "ท.0028 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 1",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 319880.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 321.05,
+      "raw_unit": "MWh",
+      "normalized_kwh": 321050.0,
+      "usage_kwh": 1170.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     },
     {
@@ -153290,11 +153290,11 @@
       "b_code": "T.0029",
       "subb_code": "MDB",
       "building_name": "ท.0029 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 2",
-      "raw_reading": "",
-      "raw_unit": "kWh",
-      "normalized_kwh": 409620.0,
-      "usage_kwh": 0,
-      "reader": "",
+      "raw_reading": 411.08,
+      "raw_unit": "MWh",
+      "normalized_kwh": 411080.0,
+      "usage_kwh": 1460.0,
+      "reader": "ธนวิชญ์",
       "note": ""
     }
   ],
@@ -156963,11 +156963,9 @@
       "b_code": "D.0017",
       "subb_code": "ร้านค้า 1",
       "building_name": "ต.0017 ร้านอาหาร 1 (จ๊ายตี๋)",
-      "normalized_kwh": 1792.0,
+      "normalized_kwh": 1898.0,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W03.csv",
@@ -160697,11 +160695,9 @@
       "b_code": "D.0017",
       "subb_code": "ร้านค้า 4",
       "building_name": "ต.0017 ตู้ ATM ธนาคารกรุงไทย",
-      "normalized_kwh": 2803.0,
+      "normalized_kwh": 2824.0,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -161915,11 +161911,9 @@
       "b_code": "D.0017",
       "subb_code": "ร้านค้า 5",
       "building_name": "ต.0017 ร้านกาแฟ ใหม่",
-      "normalized_kwh": 2054.0,
+      "normalized_kwh": 2065.0,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -174236,11 +174230,9 @@
       "b_code": "D.0026",
       "subb_code": "MDB",
       "building_name": "ต.0026 อาคารระบบประปา",
-      "normalized_kwh": 10071.52,
+      "normalized_kwh": 10232.57,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -175452,11 +175444,9 @@
       "b_code": "D.0031",
       "subb_code": "MDB",
       "building_name": "ต.0031 อาคารโรงอาหาร",
-      "normalized_kwh": 50030.0,
+      "normalized_kwh": 50270.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W03.csv",
@@ -176644,11 +176634,9 @@
       "b_code": "D.0031",
       "subb_code": "ร้านค้า 1",
       "building_name": "ต.0031 ร้านข้าวแกงคุณเพ็ญศรี",
-      "normalized_kwh": 4498.0,
+      "normalized_kwh": 4543.0,
       "is_main_meter": false,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -177943,10 +177931,11 @@
       "b_code": "D.0033",
       "subb_code": "MDB",
       "building_name": "ต.0033 อาคารปฏิบัติการงานเชื่อม",
-      "normalized_kwh": 1.89,
+      "normalized_kwh": 1.953,
       "is_main_meter": true,
       "flags": [
-        "MISSING_READING_USED_PREVIOUS"
+        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
+        "UNIT_SUSPECT_AUTO_CORRECTED"
       ]
     },
     {
@@ -180274,11 +180263,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 46864.432,
+      "normalized_kwh": 48627.764,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -182716,11 +182703,9 @@
       "b_code": "T.0008",
       "subb_code": "MDB",
       "building_name": "ท.0008 อาคาร บริหารอะไหล่กังหันก๊าซ2 อรอ.",
-      "normalized_kwh": 7588.58,
+      "normalized_kwh": 7743.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -185212,11 +185197,9 @@
       "b_code": "T.0010",
       "subb_code": "MDB",
       "building_name": "ท.0010 อาคาร ทดสอบเครื่องกล อรอ.",
-      "normalized_kwh": 116950.4,
+      "normalized_kwh": 118410.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -186466,11 +186449,9 @@
       "b_code": "T.0011",
       "subb_code": "MDB",
       "building_name": "ท.0011 อาคาร เครื่องมือ อบค.",
-      "normalized_kwh": 12890.28,
+      "normalized_kwh": 13084.35,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -260313,11 +260294,9 @@
       "b_code": "T.0023",
       "subb_code": "MDB",
       "building_name": "ท.0023 อาคาร Construction Shop อบค.",
-      "normalized_kwh": 8125.0,
+      "normalized_kwh": 8129.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -261529,11 +261508,9 @@
       "b_code": "T.0024",
       "subb_code": "MDB",
       "building_name": "ท.0024 อาคาร Work Shop ศูนย์ฝึกอบรมและทดสอบ",
-      "normalized_kwh": 5798.0,
+      "normalized_kwh": 5793.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -263965,11 +263942,9 @@
       "b_code": "T.0026",
       "subb_code": "MDB",
       "building_name": "ท.0026 อาคารบริหารการขนส่ง",
-      "normalized_kwh": 745780.0,
+      "normalized_kwh": 748460.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -265181,11 +265156,9 @@
       "b_code": "T.0027",
       "subb_code": "MDB",
       "building_name": "ท.0027 อาคารปฏิบัติการกองขนส่ง",
-      "normalized_kwh": 301170.0,
+      "normalized_kwh": 302090.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -266397,11 +266370,9 @@
       "b_code": "T.0028",
       "subb_code": "MDB",
       "building_name": "ท.0028 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 1",
-      "normalized_kwh": 319880.0,
+      "normalized_kwh": 321050.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -267613,11 +267584,9 @@
       "b_code": "T.0029",
       "subb_code": "MDB",
       "building_name": "ท.0029 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 2",
-      "normalized_kwh": 409620.0,
+      "normalized_kwh": 411080.0,
       "is_main_meter": true,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS"
-      ]
+      "flags": []
     }
   ],
   "weekly_consumption": [
@@ -272656,14 +272625,11 @@
       "subb_code": "ร้านค้า 1",
       "building_name": "ต.0017 ร้านอาหาร 1 (จ๊ายตี๋)",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 106.0,
+      "raw_delta_kwh": 106.0,
       "previous_normalized_kwh": 1792.0,
-      "current_normalized_kwh": 1792.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 1898.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-17",
@@ -277663,14 +277629,11 @@
       "subb_code": "ร้านค้า 4",
       "building_name": "ต.0017 ตู้ ATM ธนาคารกรุงไทย",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 21.0,
+      "raw_delta_kwh": 21.0,
       "previous_normalized_kwh": 2803.0,
-      "current_normalized_kwh": 2803.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 2824.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -279276,14 +279239,11 @@
       "subb_code": "ร้านค้า 5",
       "building_name": "ต.0017 ร้านกาแฟ ใหม่",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 11.0,
+      "raw_delta_kwh": 11.0,
       "previous_normalized_kwh": 2054.0,
-      "current_normalized_kwh": 2054.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 2065.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -295673,14 +295633,11 @@
       "subb_code": "MDB",
       "building_name": "ต.0026 อาคารระบบประปา",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 161.05,
+      "raw_delta_kwh": 161.05,
       "previous_normalized_kwh": 10071.52,
-      "current_normalized_kwh": 10071.52,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 10232.57,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -297281,14 +297238,11 @@
       "subb_code": "MDB",
       "building_name": "ต.0031 อาคารโรงอาหาร",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 240.0,
+      "raw_delta_kwh": 240.0,
       "previous_normalized_kwh": 50030.0,
-      "current_normalized_kwh": 50030.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 50270.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-17",
@@ -298857,14 +298811,11 @@
       "subb_code": "ร้านค้า 1",
       "building_name": "ต.0031 ร้านข้าวแกงคุณเพ็ญศรี",
       "is_main_meter": false,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 45.0,
+      "raw_delta_kwh": 45.0,
       "previous_normalized_kwh": 4498.0,
-      "current_normalized_kwh": 4498.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 4543.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -300667,13 +300618,13 @@
       "subb_code": "MDB",
       "building_name": "ต.0033 อาคารปฏิบัติการงานเชื่อม",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 0.063,
+      "raw_delta_kwh": 0.063,
       "previous_normalized_kwh": 1.89,
-      "current_normalized_kwh": 1.89,
+      "current_normalized_kwh": 1.953,
       "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
+        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
+        "UNIT_SUSPECT_AUTO_CORRECTED"
       ]
     },
     {
@@ -303764,14 +303715,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1763.332,
+      "raw_delta_kwh": 1763.332,
       "previous_normalized_kwh": 46864.432,
-      "current_normalized_kwh": 46864.432,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 48627.764,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -306993,14 +306941,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0008 อาคาร บริหารอะไหล่กังหันก๊าซ2 อรอ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 154.42,
+      "raw_delta_kwh": 154.42,
       "previous_normalized_kwh": 7588.58,
-      "current_normalized_kwh": 7588.58,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 7743.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -310307,14 +310252,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0010 อาคาร ทดสอบเครื่องกล อรอ.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1459.6,
+      "raw_delta_kwh": 1459.6,
       "previous_normalized_kwh": 116950.4,
-      "current_normalized_kwh": 116950.4,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 118410.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -311971,14 +311913,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0011 อาคาร เครื่องมือ อบค.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 194.07,
+      "raw_delta_kwh": 194.07,
       "previous_normalized_kwh": 12890.28,
-      "current_normalized_kwh": 12890.28,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 13084.35,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -410198,14 +410137,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0023 อาคาร Construction Shop อบค.",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 4.0,
+      "raw_delta_kwh": 4.0,
       "previous_normalized_kwh": 8125.0,
-      "current_normalized_kwh": 8125.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 8129.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -411905,12 +411841,11 @@
       "building_name": "ท.0024 อาคาร Work Shop ศูนย์ฝึกอบรมและทดสอบ",
       "is_main_meter": true,
       "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "raw_delta_kwh": -5.0,
       "previous_normalized_kwh": 5798.0,
-      "current_normalized_kwh": 5798.0,
+      "current_normalized_kwh": 5793.0,
       "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
+        "NEGATIVE_DELTA_INVALID_USAGE_ZERO"
       ]
     },
     {
@@ -415198,14 +415133,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0026 อาคารบริหารการขนส่ง",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 2680.0,
+      "raw_delta_kwh": 2680.0,
       "previous_normalized_kwh": 745780.0,
-      "current_normalized_kwh": 745780.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 748460.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -416806,14 +416738,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0027 อาคารปฏิบัติการกองขนส่ง",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 920.0,
+      "raw_delta_kwh": 920.0,
       "previous_normalized_kwh": 301170.0,
-      "current_normalized_kwh": 301170.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 302090.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -418416,14 +418345,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0028 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 1",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1170.0,
+      "raw_delta_kwh": 1170.0,
       "previous_normalized_kwh": 319880.0,
-      "current_normalized_kwh": 319880.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 321050.0,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -420024,14 +419950,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0029 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 2",
       "is_main_meter": true,
-      "kwh": 0,
-      "raw_delta_kwh": 0.0,
+      "kwh": 1460.0,
+      "raw_delta_kwh": 1460.0,
       "previous_normalized_kwh": 409620.0,
-      "current_normalized_kwh": 409620.0,
-      "flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "current_normalized_kwh": 411080.0,
+      "flags": []
     }
   ],
   "department_weekly": [
@@ -427312,11 +427235,8 @@
       "building_name": "ต.0026 อาคารระบบประปา",
       "allocation_ratio": 1.0,
       "allocation_row_no": 3,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 161.05,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -428720,11 +428640,8 @@
       "building_name": "ต.0031 อาคารโรงอาหาร",
       "allocation_ratio": 1.0,
       "allocation_row_no": 42,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 240.0,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -430330,10 +430247,10 @@
       "building_name": "ต.0033 อาคารปฏิบัติการงานเชื่อม",
       "allocation_ratio": 1.0,
       "allocation_row_no": 43,
-      "kwh": 0.0,
+      "kwh": 0.063,
       "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
+        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
+        "UNIT_SUSPECT_AUTO_CORRECTED"
       ]
     },
     {
@@ -431758,11 +431675,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 1763.332,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -434587,11 +434501,8 @@
       "building_name": "ท.0008 อาคาร บริหารอะไหล่กังหันก๊าซ2 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 34,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 154.42,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -437501,11 +437412,8 @@
       "building_name": "ท.0010 อาคาร ทดสอบเครื่องกล อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 35,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 1459.6,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -438965,11 +438873,8 @@
       "building_name": "ท.0011 อาคาร เครื่องมือ อบค.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 15,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 194.07,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -468491,11 +468396,8 @@
       "building_name": "ท.0023 อาคาร Construction Shop อบค.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 18,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 4.0,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -469999,8 +469901,7 @@
       "allocation_row_no": 19,
       "kwh": 0.0,
       "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
+        "NEGATIVE_DELTA_INVALID_USAGE_ZERO"
       ]
     },
     {
@@ -472891,11 +472792,8 @@
       "building_name": "ท.0026 อาคารบริหารการขนส่ง",
       "allocation_ratio": 1.0,
       "allocation_row_no": 38,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 2680.0,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -474299,11 +474197,8 @@
       "building_name": "ท.0027 อาคารปฏิบัติการกองขนส่ง",
       "allocation_ratio": 1.0,
       "allocation_row_no": 39,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 920.0,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -475709,11 +475604,8 @@
       "building_name": "ท.0028 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 1",
       "allocation_ratio": 1.0,
       "allocation_row_no": 40,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 1170.0,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -477117,11 +477009,8 @@
       "building_name": "ท.0029 อาคารกองซ่อมเครื่องจักรกลและยานพาหนะ 2",
       "allocation_ratio": 1.0,
       "allocation_row_no": 41,
-      "kwh": 0.0,
-      "source_flags": [
-        "MISSING_READING_USED_PREVIOUS",
-        "UNCHANGED_READING_USAGE_ZERO"
-      ]
+      "kwh": 1460.0,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-03-21",
@@ -479989,10 +479878,10 @@
     },
     "2026-12": {
       "อสร.": 0.0,
-      "สก.ชธธ.": 6710.407,
-      "อหข.": 0.0,
-      "อรอ.": 0.0,
-      "อบค.": 9485.877,
+      "สก.ชธธ.": 6871.457,
+      "อหข.": 6470.063,
+      "อรอ.": 3377.352,
+      "อบค.": 9683.947,
       "อบฟ.": 10637.47,
       "อบย.": 4145.534,
       "อคม.": 17662.372
