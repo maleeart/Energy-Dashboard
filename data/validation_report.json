@@ -502,6 +502,16 @@
       "meter_id": "D.0015__FL01__MDB"
     },
     {
+      "warning": "UNKNOWN_DEPARTMENT",
+      "department": "อสร.",
+      "meter_id": "D.0015__FL01__MDB"
+    },
+    {
+      "warning": "NO_ALLOCATION_FOR_METER",
+      "meter_id": "EGAT__FL01__Main",
+      "building_name": "มิเตอร์รวมทั้งหมด"
+    },
+    {
       "warning": "NO_ALLOCATION_FOR_METER",
       "meter_id": "EGAT__FL01__Main",
       "building_name": "มิเตอร์รวมทั้งหมด"
@@ -915,6 +925,11 @@
       "warning": "NO_ALLOCATION_FOR_METER",
       "meter_id": "EGAT__FL01__Main",
       "building_name": "มิเตอร์รวมทั้งหมด"
+    },
+    {
+      "warning": "UNKNOWN_DEPARTMENT",
+      "department": "อสร.",
+      "meter_id": "T.0025__FL01__MDB"
     },
     {
       "warning": "UNKNOWN_DEPARTMENT",
@@ -1419,11 +1434,11 @@
   ],
   "stats": {
     "meters": 100,
-    "form_files_read": 101,
-    "weekly_forms_rows_used": 10100,
-    "normalized_readings": 9400,
-    "weekly_consumption_rows": 9301,
-    "department_weekly_rows": 4188,
+    "form_files_read": 102,
+    "weekly_forms_rows_used": 10200,
+    "normalized_readings": 9499,
+    "weekly_consumption_rows": 9400,
+    "department_weekly_rows": 4228,
     "allocation_rows_used": 42,
     "building_allocation_rows_used": 42,
     "fallback_allocation_rows_available": 40,
