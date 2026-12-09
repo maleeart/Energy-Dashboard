@@ -654,6 +654,7 @@
           Object.entries(defaultSource.buildings).forEach(([bid, orig]) => {
             if (this.mappingData.buildings[bid]) {
               if (orig.layout_position) this.mappingData.buildings[bid].layout_position = { ...orig.layout_position };
+              if (orig.dimensions) this.mappingData.buildings[bid].dimensions = { ...orig.dimensions };
               this.mappingData.buildings[bid].rotation_y = orig.rotation_y || 0;
               this.mappingData.buildings[bid].hidden = false;
             }
@@ -664,6 +665,96 @@
         return true;
       } catch (e) {
         console.error('Failed to reset custom layout:', e);
+        return false;
+      }
+    },
+
+    isUserAddedAsset(type, id) {
+      if (!id) return false;
+      if (type === 'bld') return false;
+      if (type === 'water') {
+        return Boolean(id.startsWith('POND_CUSTOM_') || !this.defaultWater || !this.defaultWater[id]);
+      }
+      if (type === 'landmark') {
+        return Boolean(id.startsWith('PARKING_CUSTOM_') || id.startsWith('LM_CUSTOM_') || !this.defaultLandmarks || !this.defaultLandmarks[id]);
+      }
+      if (type === 'road') {
+        return Boolean(!this.defaultRoads || !this.defaultRoads[id]);
+      }
+      return false;
+    },
+
+    getLayoutSnapshot() {
+      const snap = {
+        bounds: { ...(this.getCampusBounds() || this.defaultBounds) },
+        buildings: {},
+        roads: JSON.parse(JSON.stringify(this.roads || this.defaultRoads || {})),
+        water: JSON.parse(JSON.stringify(this.water || this.defaultWater || {})),
+        landmarks: JSON.parse(JSON.stringify(this.landmarks || this.defaultLandmarks || {}))
+      };
+      if (this.mappingData && this.mappingData.buildings) {
+        Object.entries(this.mappingData.buildings).forEach(([bid, b]) => {
+          snap.buildings[bid] = {
+            layout_position: b.layout_position ? { ...b.layout_position } : { x: 0, y: 0, z: 0 },
+            dimensions: b.dimensions ? { ...b.dimensions } : { width: 20, depth: 20, height: 10 },
+            rotation_y: Number(b.rotation_y) || 0,
+            hidden: Boolean(b.hidden)
+          };
+        });
+      }
+      return snap;
+    },
+
+    restoreLayoutSnapshot(snap) {
+      if (!snap) return false;
+      try {
+        if (snap.bounds) {
+          this.bounds = { ...snap.bounds };
+          localStorage.setItem('sainoi_campus_bounds', JSON.stringify(this.bounds));
+        }
+
+        if (snap.buildings && this.mappingData && this.mappingData.buildings) {
+          const bMap = {};
+          Object.entries(snap.buildings).forEach(([bid, b]) => {
+            const target = this.mappingData.buildings[bid];
+            if (target) {
+              target.layout_position = { ...(b.layout_position || { x: 0, y: 0, z: 0 }) };
+              if (b.dimensions) target.dimensions = { ...b.dimensions };
+              target.rotation_y = Number(b.rotation_y) || 0;
+              target.hidden = Boolean(b.hidden);
+              bMap[bid] = {
+                x: target.layout_position.x,
+                z: target.layout_position.z,
+                y: target.layout_position.y || 0,
+                rotation_y: target.rotation_y,
+                hidden: target.hidden,
+                dimensions: target.dimensions ? { ...target.dimensions } : undefined
+              };
+            }
+          });
+          localStorage.setItem('sainoi_custom_layout', JSON.stringify(bMap));
+        }
+
+        if (snap.roads) {
+          this.roads = JSON.parse(JSON.stringify(snap.roads));
+          localStorage.setItem('sainoi_custom_roads', JSON.stringify(this.roads));
+        }
+
+        if (snap.water) {
+          this.water = JSON.parse(JSON.stringify(snap.water));
+          localStorage.setItem('sainoi_custom_water', JSON.stringify(this.water));
+        }
+
+        if (snap.landmarks) {
+          this.landmarks = JSON.parse(JSON.stringify(snap.landmarks));
+          localStorage.setItem('sainoi_custom_landmarks', JSON.stringify(this.landmarks));
+        }
+
+        if (this.invalidateCache) this.invalidateCache();
+        if (this.notify) this.notify('layout_change');
+        return true;
+      } catch (e) {
+        console.error('Failed to restore layout snapshot:', e);
         return false;
       }
     },
@@ -703,6 +794,18 @@
       if (norm >= 202.5 && norm < 247.5) return 'ต.ต.เฉียงเหนือ (NW 225°)';
       if (norm >= 247.5 && norm < 292.5) return 'ตะวันตก (W 270°)';
       return 'ต.ต.เฉียงใต้ (SW 315°)';
+    },
+
+    getCompassInfo(rotDeg) {
+      const norm = Math.round(((rotDeg % 360) + 360) % 360);
+      if (norm >= 337.5 || norm < 22.5) return { dir: 'ใต้ (S)', icon: '⬇️', deg: norm };
+      if (norm >= 22.5 && norm < 67.5) return { dir: 'ต.อ.ใต้ (SE)', icon: '↘️', deg: norm };
+      if (norm >= 67.5 && norm < 112.5) return { dir: 'ตะวันออก (E)', icon: '➡️', deg: norm };
+      if (norm >= 112.5 && norm < 157.5) return { dir: 'ต.อ.เหนือ (NE)', icon: '↗️', deg: norm };
+      if (norm >= 157.5 && norm < 202.5) return { dir: 'เหนือ (N)', icon: '⬆️', deg: norm };
+      if (norm >= 202.5 && norm < 247.5) return { dir: 'ต.ต.เหนือ (NW)', icon: '↖️', deg: norm };
+      if (norm >= 247.5 && norm < 292.5) return { dir: 'ตะวันตก (W)', icon: '⬅️', deg: norm };
+      return { dir: 'ต.ต.ใต้ (SW)', icon: '↙️', deg: norm };
     },
 
     getLayoutExportData() {
@@ -776,6 +879,8 @@
           z: l.z,
           ...(l.width !== undefined ? { width: l.width } : {}),
           ...(l.depth !== undefined ? { depth: l.depth } : {}),
+          ...(l.isCovered !== undefined ? { isCovered: Boolean(l.isCovered) } : {}),
+          ...(l.customType ? { customType: l.customType } : {}),
           rotation_y: rotRad,
           rotation_deg: rotDeg,
           hidden: Boolean(l.hidden)
@@ -1407,6 +1512,8 @@
               if (pos.depth !== undefined && !isNaN(Number(pos.depth))) this.water[wid].depth = Number(pos.depth);
               if (pos.rotation_y !== undefined && !isNaN(Number(pos.rotation_y))) this.water[wid].rotation_y = Number(pos.rotation_y);
               if (pos.hidden !== undefined) this.water[wid].hidden = Boolean(pos.hidden);
+              if (pos.name) this.water[wid].name = pos.name;
+              if (pos.category) this.water[wid].category = pos.category;
             }
           });
         }
@@ -1434,8 +1541,10 @@
             if (pos.depth !== undefined && !isNaN(Number(pos.depth))) this.water[wid].depth = Number(pos.depth);
             if (pos.rotation_y !== undefined && !isNaN(Number(pos.rotation_y))) this.water[wid].rotation_y = Number(pos.rotation_y);
             if (pos.hidden !== undefined) this.water[wid].hidden = Boolean(pos.hidden);
+            if (pos.name) this.water[wid].name = pos.name;
+            if (pos.category) this.water[wid].category = pos.category;
           }
-          fullWater[wid] = { ...(fullWater[wid] || {}), ...pos };
+          fullWater[wid] = { ...(fullWater[wid] || {}), ...this.water[wid] };
         });
         localStorage.setItem('sainoi_custom_water', JSON.stringify(fullWater));
         this.notify('layout_change');
@@ -1453,8 +1562,8 @@
         nextIdx++;
       }
       const newId = `POND_CUSTOM_${nextIdx}`;
-      const defW = width || (presetKey === 'large' ? 45 : (presetKey === 'small' ? 20 : 30));
-      const defD = depth || (presetKey === 'large' ? 35 : (presetKey === 'small' ? 15 : 30));
+      const defW = width || (presetKey === 'large' ? 50 : (presetKey === 'small' ? 20 : 35));
+      const defD = depth || (presetKey === 'large' ? 30 : (presetKey === 'small' ? 15 : 20));
       const newWater = {
         name: `บ่อน้ำ ${nextIdx} (${defW}×${defD} ม.)`,
         category: "สระกักเก็บน้ำ",
@@ -1470,8 +1579,35 @@
       return newId;
     },
 
+    duplicateWater(waterId) {
+      if (!this.water || !this.water[waterId]) return null;
+      if (!this.isUserAddedAsset('water', waterId)) return null;
+      const src = this.water[waterId];
+      let nextIdx = 1;
+      while (this.water[`POND_CUSTOM_${nextIdx}`]) {
+        nextIdx++;
+      }
+      const newId = `POND_CUSTOM_${nextIdx}`;
+      const w = Number(src.width) || 35;
+      const d = Number(src.depth) || 20;
+      const newWater = {
+        name: `บ่อน้ำ ${nextIdx} (${w}×${d} ม.)`,
+        category: src.category || "สระกักเก็บน้ำ",
+        x: (Number(src.x) || 0) + 15,
+        z: (Number(src.z) || 0) + 15,
+        width: w,
+        depth: d,
+        rotation_y: Number(src.rotation_y) || 0,
+        hidden: false
+      };
+      this.water[newId] = newWater;
+      this.saveCustomWater({ [newId]: newWater });
+      return newId;
+    },
+
     deleteWater(waterId) {
       if (!this.water || !this.water[waterId]) return false;
+      if (!this.isUserAddedAsset('water', waterId)) return false;
       delete this.water[waterId];
       try {
         let fullWater = {};
@@ -1741,6 +1877,10 @@
               if (pos.depth !== undefined && !isNaN(Number(pos.depth))) this.landmarks[lid].depth = Number(pos.depth);
               if (pos.rotation_y !== undefined && !isNaN(Number(pos.rotation_y))) this.landmarks[lid].rotation_y = Number(pos.rotation_y);
               if (pos.hidden !== undefined) this.landmarks[lid].hidden = Boolean(pos.hidden);
+              if (pos.name) this.landmarks[lid].name = pos.name;
+              if (pos.category) this.landmarks[lid].category = pos.category;
+              if (pos.isCovered !== undefined) this.landmarks[lid].isCovered = Boolean(pos.isCovered);
+              if (pos.customType) this.landmarks[lid].customType = pos.customType;
             }
           });
         }
@@ -1774,8 +1914,12 @@
             if (pos.depth !== undefined && !isNaN(Number(pos.depth))) this.landmarks[lid].depth = Number(pos.depth);
             if (pos.rotation_y !== undefined && !isNaN(Number(pos.rotation_y))) this.landmarks[lid].rotation_y = Number(pos.rotation_y);
             if (pos.hidden !== undefined) this.landmarks[lid].hidden = Boolean(pos.hidden);
+            if (pos.name) this.landmarks[lid].name = pos.name;
+            if (pos.category) this.landmarks[lid].category = pos.category;
+            if (pos.isCovered !== undefined) this.landmarks[lid].isCovered = Boolean(pos.isCovered);
+            if (pos.customType) this.landmarks[lid].customType = pos.customType;
           }
-          fullLandmarks[lid] = { ...(fullLandmarks[lid] || {}), ...pos };
+          fullLandmarks[lid] = { ...(fullLandmarks[lid] || {}), ...this.landmarks[lid] };
         });
         localStorage.setItem('sainoi_custom_landmarks', JSON.stringify(fullLandmarks));
         this.notify('layout_change');
@@ -1794,8 +1938,8 @@
       }
       const newId = `PARKING_CUSTOM_${nextIdx}`;
       const isCovered = presetKey === 'covered';
-      const defW = width || (presetKey === 'large' ? 40 : (isCovered ? 30 : 25));
-      const defD = depth || (presetKey === 'large' ? 25 : (isCovered ? 12 : 15));
+      const defW = width || (presetKey === 'large' ? 45 : (isCovered ? 25 : 30));
+      const defD = depth || (presetKey === 'large' ? 22 : (isCovered ? 15 : 16));
       const newParking = {
         name: isCovered ? `โรงจอดรถหลังคาโซลาร์ ${nextIdx}` : `ลานจอดรถยนต์ ${nextIdx}`,
         category: isCovered ? "อาคารจอดรถ" : "ลานจอดรถ",
@@ -1812,8 +1956,62 @@
       return newId;
     },
 
+    addCustomLandmark(presetKey = 'sign', x = 0, z = 0) {
+      if (!this.landmarks) this.landmarks = JSON.parse(JSON.stringify(this.defaultLandmarks));
+      let nextIdx = 1;
+      while (this.landmarks[`LM_CUSTOM_${nextIdx}`]) {
+        nextIdx++;
+      }
+      const newId = `LM_CUSTOM_${nextIdx}`;
+      const presets = {
+        sign: { label: 'ป้ายสัญลักษณ์ / จุดเช็คอิน', category: 'ป้ายแลนด์มาร์ค', width: 10, depth: 4 },
+        pavilion: { label: 'ศาลาพักผ่อน / จุดนัดพบ', category: 'สิ่งอำนวยความสะดวก', width: 12, depth: 12 },
+        garden: { label: 'สวนหย่อม / พื้นที่สีเขียว', category: 'ภูมิทัศน์ธรรมชาติ', width: 24, depth: 18 }
+      };
+      const p = presets[presetKey] || presets.sign;
+      const newLm = {
+        name: `${p.label} ${nextIdx}`,
+        category: p.category,
+        x: Number(x) || 0,
+        z: Number(z) || 0,
+        width: p.width,
+        depth: p.depth,
+        rotation_y: 0,
+        hidden: false,
+        customType: presetKey
+      };
+      this.landmarks[newId] = newLm;
+      this.saveCustomLandmarks({ [newId]: newLm });
+      return newId;
+    },
+
+    duplicateLandmark(landmarkId) {
+      if (!this.landmarks || !this.landmarks[landmarkId]) return null;
+      if (!this.isUserAddedAsset('landmark', landmarkId)) return null;
+      const src = this.landmarks[landmarkId];
+      const isParking = landmarkId.startsWith('PARKING_');
+      const prefix = isParking ? 'PARKING_CUSTOM_' : 'LM_CUSTOM_';
+      let nextIdx = 1;
+      while (this.landmarks[`${prefix}${nextIdx}`]) {
+        nextIdx++;
+      }
+      const newId = `${prefix}${nextIdx}`;
+      const baseName = (src.name || newId).replace(/\s+\d+(\s*\(.*\))?$/, '').trim();
+      const newLm = {
+        ...JSON.parse(JSON.stringify(src)),
+        name: `${baseName} ${nextIdx}`,
+        x: (Number(src.x) || 0) + 15,
+        z: (Number(src.z) || 0) + 15,
+        hidden: false
+      };
+      this.landmarks[newId] = newLm;
+      this.saveCustomLandmarks({ [newId]: newLm });
+      return newId;
+    },
+
     deleteLandmark(landmarkId) {
       if (!this.landmarks || !this.landmarks[landmarkId]) return false;
+      if (!this.isUserAddedAsset('landmark', landmarkId)) return false;
       delete this.landmarks[landmarkId];
       try {
         let fullLandmarks = {};
@@ -1848,7 +2046,9 @@
         width: lm.width || (this.defaultLandmarks[id] && this.defaultLandmarks[id].width) || (id === 'SW_YARD' ? 65 : (id === 'SUNFLOWER_FIELD' ? 34 : (id === 'FOOTBALL' ? 28 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15))))),
         depth: lm.depth || (this.defaultLandmarks[id] && this.defaultLandmarks[id].depth) || (id === 'SW_YARD' ? 60 : (id === 'SUNFLOWER_FIELD' ? 44 : (id === 'FOOTBALL' ? 56 : (id === 'OHK_ROUNDABOUT' ? 28 : (id === 'EAST_ROUNDABOUT' ? 24 : 15))))),
         rotation_y: lm.rotation_y || 0,
-        hidden: Boolean(lm.hidden)
+        hidden: Boolean(lm.hidden),
+        ...(lm.isCovered !== undefined ? { isCovered: Boolean(lm.isCovered) } : {}),
+        ...(lm.customType ? { customType: lm.customType } : {})
       }));
     },
 
@@ -1898,9 +2098,10 @@
             layoutMap[bid] = {
               x: Number(val.layout_position.x),
               z: Number(val.layout_position.z),
-              y: Number(val.layout_position.y),
+              y: Number(val.layout_position.y || 0),
               ...(rot !== undefined ? { rotation_y: rot } : {}),
-              ...(hid !== undefined ? { hidden: hid } : {})
+              ...(hid !== undefined ? { hidden: hid } : {}),
+              ...(val.dimensions ? { dimensions: { ...val.dimensions } } : {})
             };
           } else if (val.x !== undefined || val.z !== undefined) {
             layoutMap[bid] = {
@@ -1908,7 +2109,8 @@
               z: Number(val.z),
               y: val.y !== undefined ? Number(val.y) : undefined,
               ...(rot !== undefined ? { rotation_y: rot } : {}),
-              ...(hid !== undefined ? { hidden: hid } : {})
+              ...(hid !== undefined ? { hidden: hid } : {}),
+              ...(val.dimensions ? { dimensions: { ...val.dimensions } } : {})
             };
           }
         });
@@ -1921,6 +2123,8 @@
               roadMap[rid] = {
                 x: Number(val.x),
                 z: Number(val.z),
+                ...(val.name ? { name: val.name } : {}),
+                ...(val.category ? { category: val.category } : {}),
                 ...(rot !== undefined ? { rotation_y: rot } : {}),
                 ...(hid !== undefined ? { hidden: hid } : {}),
                 ...(val.width !== undefined ? { width: Number(val.width) } : {}),
@@ -1938,6 +2142,8 @@
               waterMap[wid] = {
                 x: Number(val.x),
                 z: Number(val.z),
+                ...(val.name ? { name: val.name } : {}),
+                ...(val.category ? { category: val.category } : {}),
                 ...(rot !== undefined ? { rotation_y: rot } : {}),
                 ...(hid !== undefined ? { hidden: hid } : {}),
                 ...(val.width !== undefined ? { width: Number(val.width) } : {}),
@@ -1955,6 +2161,10 @@
               landmarkMap[lid] = {
                 x: Number(val.x),
                 z: Number(val.z),
+                ...(val.name ? { name: val.name } : {}),
+                ...(val.category ? { category: val.category } : {}),
+                ...(val.isCovered !== undefined ? { isCovered: Boolean(val.isCovered) } : {}),
+                ...(val.customType ? { customType: val.customType } : {}),
                 ...(rot !== undefined ? { rotation_y: rot } : {}),
                 ...(hid !== undefined ? { hidden: hid } : {}),
                 ...(val.width !== undefined ? { width: Number(val.width) } : {}),

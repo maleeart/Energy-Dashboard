@@ -868,80 +868,149 @@
     }
 
     /* ═════════════════════════════════════════════════════════════════
-       Layout 2D Live Studio - Lightweight & High Performance
+       Layout 2D Live Studio - Production-Grade CAD/GIS Flexible Editor
        ═════════════════════════════════════════════════════════════════ */
+    #layoutEditorModal {
+      z-index: 1500;
+      padding: 10px;
+    }
+
     .layout-studio-modal-box {
-      max-width: 1440px !important;
-      width: 96vw !important;
-      height: 92vh !important;
-      max-height: 92vh !important;
+      max-width: 1680px !important;
+      width: 98vw !important;
+      height: 94vh !important;
+      max-height: 94vh !important;
       display: flex !important;
       flex-direction: column !important;
       padding: 0 !important;
       border-radius: 12px !important;
       overflow: hidden !important;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45) !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
       background: #FFFFFF !important;
     }
 
     .studio-top-hdr {
-      padding: 10px 18px;
-      background: #0B1D51;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #0B1D51 0%, #132A6B 100%);
       color: #fff;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      z-index: 50;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 80;
       flex-shrink: 0;
     }
 
     .btn-studio-top {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      font-size: 12px;
+      gap: 5px;
+      padding: 5px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #FFFFFF;
-      background: #1E293B;
-      border: 1px solid #475569;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
       border-radius: 6px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.14s ease;
       white-space: nowrap;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      font-family: 'Sarabun', sans-serif;
     }
-    .btn-studio-top:hover {
+    .btn-studio-top:hover:not(:disabled) {
       background: #334155;
       color: #FFFFFF;
-      border-color: #94A3B8;
+      border-color: #CBD5E1;
       transform: translateY(-1px);
+    }
+    .btn-studio-top:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .studio-undo-group {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .btn-studio-hist {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #E2E8F0;
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s;
+      white-space: nowrap;
+      font-family: 'Sarabun', sans-serif;
+    }
+    .btn-studio-hist:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+    .btn-studio-hist:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .studio-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      white-space: nowrap;
+    }
+    .studio-status-pill.dirty {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .studio-dropdown-menu {
       position: absolute;
-      top: 100%;
+      top: calc(100% + 6px);
       left: 0;
-      margin-top: 6px;
       background: #FFFFFF;
       color: #1E293B;
       border: 1px solid #CBD5E1;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 10px;
-      box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 18px 40px -6px rgba(15, 23, 42, 0.35);
       display: none;
       z-index: 99999;
-      min-width: 280px;
+      min-width: 270px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .studio-dropdown-menu.align-right {
+      left: auto;
+      right: 0;
     }
     .studio-dropdown-menu.show {
       display: block;
     }
 
     .studio-view-toggle {
-      padding: 5px 12px;
+      padding: 4px 10px;
       font-size: 11.5px;
       font-weight: 700;
       color: #CBD5E1;
@@ -950,28 +1019,33 @@
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.12s;
+      font-family: 'Sarabun', sans-serif;
+      white-space: nowrap;
     }
     .studio-view-toggle.active {
       background: #2563EB;
       color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.45);
     }
 
     .btn-studio-save {
-      padding: 5px 14px;
-      font-size: 12px;
+      padding: 5px 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #FFFFFF;
-      background: #059669;
+      background: linear-gradient(135deg, #059669, #047857);
       border: 1px solid #10B981;
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s;
+      white-space: nowrap;
+      font-family: 'Sarabun', sans-serif;
     }
     .btn-studio-save:hover {
-      background: #047857;
+      background: linear-gradient(135deg, #047857, #065F46);
       transform: translateY(-1px);
       box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
     }
@@ -986,15 +1060,21 @@
     }
 
     .layout-2d-sidebar {
-      width: 290px;
-      min-width: 270px;
-      max-width: 310px;
+      width: 280px;
+      min-width: 265px;
+      max-width: 295px;
       background: #FFFFFF;
       border-right: 1px solid #CBD5E1;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      z-index: 5;
+      z-index: 15;
+      transition: width 0.18s ease, min-width 0.18s ease;
+    }
+    .layout-2d-sidebar.collapsed {
+      width: 0 !important;
+      min-width: 0 !important;
+      border-right: none;
     }
 
     .layout-2d-canvas-container {
@@ -1002,7 +1082,7 @@
       min-width: 0;
       height: 100%;
       position: relative;
-      background: #F1F5F9;
+      background: #E2E8F0;
       overflow: hidden;
       user-select: none;
     }
@@ -1017,39 +1097,78 @@
       cursor: grabbing;
     }
 
+    /* Right Docked Inspector Panel (Zero overlap with 2D canvas & laptop-screen friendly) */
+    .layout-floating-dock {
+      width: 312px;
+      min-width: 296px;
+      max-width: 325px;
+      height: 100%;
+      background: #FFFFFF;
+      border-left: 1px solid #CBD5E1;
+      padding: 10px 12px;
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      box-shadow: -4px 0 16px rgba(15, 23, 42, 0.06);
+    }
+
     .canvas-hud-toolbar {
       position: absolute;
-      top: 14px;
-      right: 16px;
+      top: 30px;
+      right: 12px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
       z-index: 20;
       pointer-events: auto;
+      max-width: calc(100% - 240px);
+    }
+    .canvas-hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 3px 5px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
     .canvas-hud-btn {
-      padding: 5px 10px;
-      font-size: 11.5px;
+      padding: 4px 8px;
+      font-size: 11px;
       font-weight: 700;
       color: #1E293B;
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid #CBD5E1;
-      border-radius: 6px;
+      border-radius: 5px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       transition: all 0.12s;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      font-family: 'Sarabun', sans-serif;
+      white-space: nowrap;
     }
     .canvas-hud-btn:hover {
-      background: #FFFFFF;
-      border-color: #94A3B8;
-      transform: translateY(-1px);
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1D4ED8;
     }
+    .canvas-hud-btn.active {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #1E40AF;
+    }
+
     .snap-step-btn {
-      padding: 2px 7px;
-      font-size: 11px;
+      padding: 2px 6px;
+      font-size: 10.5px;
       font-weight: 700;
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
@@ -1057,6 +1176,10 @@
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.1s;
+    }
+    .snap-step-btn:hover {
+      background: #EFF6FF;
+      border-color: #93C5FD;
     }
     .snap-step-btn.active {
       background: #2563EB;
@@ -1066,54 +1189,163 @@
 
     .canvas-coord-badge {
       position: absolute;
-      top: 14px;
-      left: 16px;
-      padding: 5px 12px;
+      top: 30px;
+      left: 30px;
+      padding: 4px 10px;
       font-size: 11px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', 'Sarabun', monospace;
       font-weight: 600;
       color: #1E3A8A;
-      background: rgba(239, 246, 255, 0.95);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid #BFDBFE;
       border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
       z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .layout-floating-dock {
+    .sidebar-toggle-pill {
+      pointer-events: auto;
+      cursor: pointer;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: 'Sarabun', sans-serif;
+    }
+    .sidebar-toggle-pill:hover {
+      background: #DBEAFE;
+    }
+
+    /* Multi-select Floating Alignment & Distribution Bar */
+    .canvas-align-toolbar {
       position: absolute;
-      bottom: 16px;
-      right: 16px;
-      width: 380px;
-      max-width: calc(100% - 32px);
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
-      border: 1.5px solid #3B82F6;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      border: 1px solid rgba(148, 163, 184, 0.35);
       border-radius: 10px;
-      padding: 12px 14px;
-      box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.28);
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      animation: slideUpFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 6px 10px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 24;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      max-width: calc(100% - 210px);
+    }
+    .align-tool-btn {
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #F1F5F9;
+      background: rgba(51, 65, 85, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-family: 'Sarabun', sans-serif;
+      white-space: nowrap;
+    }
+    .align-tool-btn:hover {
+      background: #2563EB;
+      border-color: #60A5FA;
+      color: #FFFFFF;
     }
 
-    @keyframes slideUpFade {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Quick Help / Keyboard Shortcut Overlay inside Studio */
+    .studio-shortcut-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .studio-shortcut-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      max-width: 680px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+      padding: 16px 20px;
+    }
+    .kbd-key {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0F172A;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+    }
+
+    .dim-preset-chip {
+      padding: 3px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.1s;
+      font-family: 'Sarabun', sans-serif;
+    }
+    .dim-preset-chip:hover {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1D4ED8;
+    }
+
+    .coord-step-btn {
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+    .coord-step-btn:hover {
+      background: #DBEAFE;
+      border-color: #60A5FA;
+      color: #1D4ED8;
+    }
+    .coord-step-btn.step-large {
+      background: #EFF6FF;
+      color: #1E40AF;
     }
 
     .studio-cat-tabs {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       flex-wrap: wrap;
     }
     .studio-cat-chip {
-      padding: 3px 8px;
-      border-radius: 14px;
-      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 12px;
+      font-size: 10.5px;
       font-weight: 700;
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
@@ -1131,8 +1363,8 @@
       border-color: #1E3A8A;
     }
     .creator-mode-btn {
-      padding: 3px 8px;
-      font-size: 10.5px;
+      padding: 3px 6px;
+      font-size: 10px;
       font-weight: 700;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
@@ -1155,30 +1387,34 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       padding: 6px;
     }
     .palette-card {
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
       border-radius: 6px;
-      padding: 6px 10px;
+      padding: 5px 8px;
       cursor: pointer;
       transition: all 0.12s;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
     .palette-card:hover {
       border-color: #93C5FD;
       background: #F0F9FF;
-      transform: translateX(2px);
     }
     .palette-card.active {
       border-color: #2563EB;
       background: #EFF6FF;
-      box-shadow: 0 0 0 2px rgba(37,99,235,0.25);
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.22);
+    }
+    .palette-card.multi-active {
+      border-color: #7C3AED;
+      background: #F5F3FF;
+      box-shadow: 0 0 0 2px rgba(124,58,237,0.2);
     }
     .palette-card.item-hidden {
       opacity: 0.55;
@@ -1189,7 +1425,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
       padding: 2px 4px;
       border-radius: 4px;
       line-height: 1;
@@ -1197,11 +1433,11 @@
     }
     .card-eye-btn:hover {
       background: #E2E8F0;
-      transform: scale(1.15);
+      transform: scale(1.12);
     }
 
     .nudge-btn {
-      padding: 4px 8px;
+      padding: 4px 6px;
       font-size: 11px;
       font-weight: 700;
       text-align: center;
@@ -1212,13 +1448,14 @@
       transition: all 0.1s;
     }
     .nudge-btn:hover {
-      background: #E2E8F0;
-      color: var(--pri);
+      background: #DBEAFE;
+      border-color: #93C5FD;
+      color: #1D4ED8;
     }
     .rot-btn {
       flex: 1;
-      padding: 4px 6px;
-      font-size: 11px;
+      padding: 4px 5px;
+      font-size: 10.5px;
       font-weight: 700;
       background: #F1F5F9;
       border: 1px solid #CBD5E1;
@@ -1232,6 +1469,11 @@
       background: #DBEAFE;
       color: #1D4ED8;
       border-color: #93C5FD;
+    }
+    .rot-btn.active {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
     }
     .bounds-ctrl-btn {
       padding: 1px 5px;
@@ -1266,11 +1508,24 @@
       border-color: #3B82F6;
     }
 
-    /* Responsive */
+    /* Laptop & Tablet Responsive Layout Studio */
+    @media (max-width: 1366px) {
+      .layout-2d-sidebar { width: 252px; min-width: 240px; }
+      .layout-floating-dock { width: 288px; min-width: 275px; }
+      .btn-studio-top, .btn-studio-save { padding: 4px 8px; font-size: 11px; }
+      .studio-top-hdr { padding: 6px 10px; gap: 6px; }
+    }
     @media (max-width: 1024px) {
       .main-workspace { flex-direction: column; }
       .side-panel { width: 100%; max-height: 420px; border-left: none; border-top: 1px solid var(--bdr); }
       .side-panel.collapsed { transform: translateY(100%); }
+      .layout-floating-dock {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        box-shadow: -8px 0 24px rgba(15, 23, 42, 0.25);
+      }
     }
     @media (max-width: 640px) {
       .hdr { padding: 10px 14px; }
@@ -1904,31 +2159,44 @@
 
   <!-- 10. 2D Live Interactive Campus Layout Studio Modal -->
   <div class="modal-overlay" id="layoutEditorModal">
-    <div class="modal-box layout-studio-modal-box">
-      <!-- Studio Top Action Bar (Compact Single-Row Header) -->
+    <div class="modal-box layout-studio-modal-box" style="position:relative;">
+      <!-- Studio Top Action Bar (Compact, Responsive Header) -->
       <div class="studio-top-hdr">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:22px;">🎨</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:20px;">🎨</span>
           <div>
-            <h3 style="margin:0; font-size:15px; color:#fff; display:flex; align-items:center; gap:8px;">
-              ผังจำลอง 2D Live Studio (Interactive Layout Editor)
-              <span style="font-size:11px; font-weight:700; background:#10B981; color:#fff; padding:1px 8px; border-radius:12px;">⚡ ลื่นไหล เบาแรงเครื่อง</span>
+            <h3 style="margin:0; font-size:14px; color:#fff; display:flex; align-items:center; gap:7px;">
+              ผังจำลอง 2D Live Studio
+              <span id="studioDirtyBadge" class="studio-status-pill">✅ ซิงค์กับ 3D แล้ว</span>
             </h3>
-            <p style="margin:2px 0 0; font-size:11px; color:#94A3B8;">
-              💡 ปรับแต่งผัง 2D ได้อย่างลื่นไหล • เมื่อจัดผังเสร็จแล้วกด "💾 บันทึกและอัปเดต 3D" หรือปิดหน้าต่าง ระบบจะประมวลผลขึ้นโมเดล 3D ทีเดียว
-            </p>
+          </div>
+
+          <!-- Undo / Redo History Controls -->
+          <div class="studio-undo-group" title="ประวัติการแก้ไขผัง (Ctrl+Z / Ctrl+Y)">
+            <button type="button" id="btnStudioUndo" class="btn-studio-hist" onclick="studioHistory.undo()" disabled title="เลิกทำขั้นตอนล่าสุด (Ctrl+Z)">
+              ↩️ เลิกทำ
+            </button>
+            <button type="button" id="btnStudioRedo" class="btn-studio-hist" onclick="studioHistory.redo()" disabled title="ทำซ้ำขั้นตอนที่เลิกทำ (Ctrl+Y)">
+              ↪️ ทำซ้ำ
+            </button>
           </div>
         </div>
 
-        <!-- Controls: Bounds Dropdown, Import/Export Dropdown, Tab Switch, Save, Close -->
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          
+        <!-- Controls: View Switch, Bounds, Import/Export, Sync/Default/GitHub/Save, Help, Close -->
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+
+          <!-- View Switcher -->
+          <div style="display:inline-flex; background:rgba(255,255,255,0.12); border-radius:6px; padding:2px; border:1px solid rgba(255,255,255,0.2);">
+            <button type="button" class="studio-view-toggle active" id="tabBtnGrid" onclick="switchLayoutEditorTab('grid')">🎨 ผัง 2D Live</button>
+            <button type="button" class="studio-view-toggle" id="tabBtnTable" onclick="switchLayoutEditorTab('table')">📋 ตารางพิกัด</button>
+          </div>
+
           <!-- Dropdown: Campus Extents & Bounds -->
           <div style="position:relative;" id="boundsDropdownWrap">
             <button type="button" class="btn-studio-top" onclick="toggleStudioDropdown('boundsDropdownMenu')">
-              📐 ขนาดพื้นที่: <strong id="campusBoundsSummaryText" style="color:#86EFAC;">390 × 360 ม.</strong> ▼
+              📐 พื้นที่: <strong id="campusBoundsSummaryText" style="color:#86EFAC;">390×360ม.</strong> ▼
             </button>
-            <div class="studio-dropdown-menu" id="boundsDropdownMenu" style="width:320px;">
+            <div class="studio-dropdown-menu align-right" id="boundsDropdownMenu" style="width:325px;">
               <div style="font-weight:700; font-size:12px; margin-bottom:6px; color:#0F172A; display:flex; justify-content:space-between; align-items:center;">
                 <span>📐 ปรับขอบเขตพื้นที่วิทยาเขต:</span>
                 <span id="campusBoundsCoordsText" style="font-size:10px; color:#64748B; font-family:'JetBrains Mono';"></span>
@@ -1997,9 +2265,14 @@
                     <input id="inputBoundMaxZ" type="number" step="10" style="width:100%; padding:2px 4px; font-family:'JetBrains Mono'; font-size:11px; border:1px solid #CBD5E1; border-radius:4px;">
                   </div>
                 </div>
-                <button type="button" class="btn-action" style="width:100%; margin-top:5px; justify-content:center; padding:4px; font-size:11px; background:#0284C7; color:#fff;" onclick="applyCustomBoundsInput()">
-                  ✅ กำหนดขนาดขอบเขตตามนี้
-                </button>
+                <div style="display:flex; gap:4px; margin-top:5px;">
+                  <button type="button" class="btn-action" style="flex:1; justify-content:center; padding:4px; font-size:11px; background:#0284C7; color:#fff;" onclick="applyCustomBoundsInput()">
+                    ✅ ใช้ขอบเขตนี้
+                  </button>
+                  <button type="button" class="btn-action" style="justify-content:center; padding:4px 7px; font-size:11px; background:#EFF6FF; color:#1D4ED8; border-color:#BFDBFE;" onclick="autoFitCampusBoundsToContent()" title="คำนวณขอบเขตครอบคลุมวัตถุที่แสดงอยู่ทั้งหมดอัตโนมัติ">
+                    ✨ พอดีวัตถุ
+                  </button>
+                </div>
               </div>
 
               <div style="font-weight:600; font-size:11px; margin-bottom:4px; color:#475569;">พรีเซ็ตขนาดสำเร็จรูป:</div>
@@ -2018,231 +2291,364 @@
             <button type="button" class="btn-studio-top" onclick="toggleStudioDropdown('importExportDropdownMenu')">
               📁 ส่งออก / นำเข้า ▼
             </button>
-            <div class="studio-dropdown-menu" id="importExportDropdownMenu" style="width:260px;">
-              <div style="font-weight:700; font-size:12px; margin-bottom:6px; color:#0F172A;">บันทึกออกและนำเข้าผัง:</div>
-              <button type="button" class="btn-action primary" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px;" onclick="EnergyTwin.exportLayoutToJson(); closeAllStudioDropdowns();">
-                📄 ดาวน์โหลด JSON (แนะนำสูงสุด)
+            <div class="studio-dropdown-menu align-right" id="importExportDropdownMenu" style="width:275px;">
+              <div style="font-weight:700; font-size:12px; margin-bottom:6px; color:#0F172A;">ส่งออกผังปัจจุบัน (Export):</div>
+              <button type="button" class="btn-action primary" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px;" onclick="EnergyTwin.exportLayoutToJson(); closeAllStudioDropdowns(); showLayoutSaveToast('📄 ดาวน์โหลดไฟล์ผัง JSON เรียบร้อยแล้ว');">
+                📄 ดาวน์โหลด JSON (ผังเต็ม แนะนำสูงสุด)
+              </button>
+              <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px;" onclick="EnergyTwin.exportLayoutToXlsx(); closeAllStudioDropdowns(); showLayoutSaveToast('📊 ดาวน์โหลดไฟล์ Excel (.xlsx) เรียบร้อยแล้ว');">
+                📊 ดาวน์โหลด Excel ผังปัจจุบัน (.xlsx)
               </button>
               <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px;" onclick="EnergyTwin.exportLayoutXlsx(); closeAllStudioDropdowns();">
-                📊 ดาวน์โหลด Excel (.xlsx)
+                📗 ดาวน์โหลดแม่แบบ Excel 4 ชีต (.xlsx)
               </button>
-              <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px;" onclick="EnergyTwin.exportLayoutCsv(); closeAllStudioDropdowns();">
-                📝 ดาวน์โหลด CSV (ตารางพิกัด)
+              <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px;" onclick="EnergyTwin.exportLayoutToCsv(); closeAllStudioDropdowns(); showLayoutSaveToast('📝 ดาวน์โหลดไฟล์ CSV ตารางพิกัดเรียบร้อยแล้ว');">
+                📝 ดาวน์โหลด CSV (ตารางพิกัดครบทุกหมวด)
               </button>
               <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px;" onclick="copyLayoutJsonToClipboard(); closeAllStudioDropdowns();">
                 📋 คัดลอก JSON ลงคลิปบอร์ด
               </button>
-              <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px; background:#4F46E5; color:#ffffff; border:1px solid #4338CA; font-weight:700;" onclick="commitLayoutToGitHub(); closeAllStudioDropdowns();">
-                ☁️ บันทึกผังขึ้น GitHub (Cloud Commit)
-              </button>
-              <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; font-weight:700;" onclick="saveCurrentLayoutAsSystemDefault(); closeAllStudioDropdowns();">
-                📌 บันทึกผังนี้เป็นค่าเริ่มต้นถาวรของระบบ
-              </button>
               <div style="border-top:1px solid #E2E8F0; margin:6px 0; padding-top:6px;">
-                <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; font-size:11.5px; background:#0284C7; color:#fff; font-weight:700;" onclick="document.getElementById('layoutFileInput').click(); closeAllStudioDropdowns();">
+                <div style="font-weight:700; font-size:11.5px; margin-bottom:4px; color:#0F172A;">นำเข้าหรือรีเซ็ตผัง:</div>
+                <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11.5px; background:#0284C7; color:#fff; font-weight:700;" onclick="document.getElementById('layoutFileInput').click(); closeAllStudioDropdowns();">
                   📥 อัปโหลดไฟล์ผัง (JSON / Excel / CSV)
+                </button>
+                <button type="button" class="btn-action" style="width:100%; justify-content:flex-start; margin-bottom:4px; font-size:11px; color:#0369A1;" onclick="closeAllStudioDropdowns(); resetRoadsAndWaterToDefault();">
+                  🛣️ คืนค่าเฉพาะถนน / น้ำ / แลนด์มาร์ค
+                </button>
+                <button type="button" class="btn-action danger" style="width:100%; justify-content:flex-start; font-size:11px; color:#DC2626;" onclick="closeAllStudioDropdowns(); resetLayoutEditorToDefault();">
+                  🔄 คืนค่าผังทั้งหมดเป็นค่าเริ่มต้น
                 </button>
               </div>
             </div>
             <input type="file" id="layoutFileInput" accept=".json,.xlsx,.xls,.csv,.txt" style="display:none;" onchange="onLayoutFileSelected(event)">
           </div>
 
-          <!-- View Switcher -->
-          <div style="display:inline-flex; background:rgba(255,255,255,0.12); border-radius:6px; padding:2px; border:1px solid rgba(255,255,255,0.2);">
-            <button type="button" class="studio-view-toggle active" id="tabBtnGrid" onclick="switchLayoutEditorTab('grid')">🎨 ผัง 2D Live</button>
-            <button type="button" class="studio-view-toggle" id="tabBtnTable" onclick="switchLayoutEditorTab('table')">📋 ตารางพิกัด</button>
-          </div>
-
           <!-- Save Button -->
-          <button type="button" class="btn-studio-save" onclick="saveLayoutEditorChanges()" title="บันทึกพิกัดและการหมุนทิศลงหน่วยความจำ และอัปเดตโมเดล 3D ทันที">
+          <button type="button" class="btn-studio-save" onclick="saveLayoutEditorChanges()" title="บันทึกพิกัดและการหมุนทิศลงหน่วยความจำ และอัปเดตโมเดล 3D ทันที (Ctrl+S)">
             💾 บันทึกและอัปเดต 3D
           </button>
 
-          <!-- Set as System Default Button -->
           <!-- Sync from System Default Button -->
-          <button type="button" class="btn-studio-top" style="background:#0284C7; color:#fff; border-color:#0369A1; font-weight:700; padding:6px 12px; gap:4px;" onclick="syncLayoutFromServer(true)" title="ดึงผังล่าสุดจากระบบ/เซิร์ฟเวอร์ส่วนกลาง เพื่อให้ตรงกับเครื่องอื่นทันที">
+          <button type="button" class="btn-studio-top" style="background:#0284C7; color:#fff; border-color:#0369A1;" onclick="syncLayoutFromServer(true)" title="ดึงผังล่าสุดจากระบบ/เซิร์ฟเวอร์ส่วนกลาง เพื่อให้ตรงกับเครื่องอื่นทันที">
             🔄 ซิงค์ผังจากระบบ
           </button>
-          <button type="button" class="btn-studio-top" style="background:#059669; color:#fff; border-color:#047857; font-weight:700; padding:6px 12px; gap:4px;" onclick="saveCurrentLayoutAsSystemDefault()" title="บันทึกพิกัดทั้งหมดเป็นค่าเริ่มต้น (Default) ถาวรของระบบ (เขียนทับ building_mapping.json และผังหลัก)">
+
+          <!-- Set as System Default Button -->
+          <button type="button" class="btn-studio-top" style="background:#059669; color:#fff; border-color:#047857;" onclick="saveCurrentLayoutAsSystemDefault()" title="บันทึกพิกัดทั้งหมดเป็นค่าเริ่มต้น (Default) ถาวรของระบบ">
             📌 ตั้งเป็นค่าเริ่มต้นระบบ
           </button>
+
           <!-- Cloud Commit to GitHub Button -->
-          <button type="button" class="btn-studio-top" style="background:#4F46E5; color:#ffffff; border-color:#4338CA; font-weight:800; padding:6px 14px; gap:6px; box-shadow:0 2px 8px rgba(79,70,229,0.4);" onclick="commitLayoutToGitHub()" title="บันทึกผังนี้ขึ้น GitHub Repository ทันที (ซิงค์ตรงกับคลาวด์ ไม่ต้องเปิด server ใช้ได้จากทุกเครื่องในโลก)">
+          <button type="button" class="btn-studio-top" style="background:#4F46E5; color:#ffffff; border-color:#4338CA; box-shadow:0 2px 8px rgba(79,70,229,0.35);" onclick="commitLayoutToGitHub()" title="บันทึกผังนี้ขึ้น GitHub Repository ทันที">
             ☁️ บันทึกลง GitHub
           </button>
 
+          <!-- Shortcut / Help Overlay Button -->
+          <button type="button" class="btn-studio-top" style="padding:5px 8px;" onclick="toggleStudioShortcutModal()" title="คู่มือการใช้งานและคีย์ลัด (กด ?)">
+            ⌨️ คีย์ลัด
+          </button>
+
           <!-- Close Modal -->
-          <button type="button" class="modal-close" style="color:#fff; font-size:24px; padding:0 4px; line-height:1;" onclick="closeLayoutEditorModal()">&times;</button>
+          <button type="button" class="modal-close" style="color:#fff; font-size:24px; padding:0 4px; line-height:1;" onclick="closeLayoutEditorModal()" title="ปิดหน้าต่างและอัปเดตโมเดล 3D">&times;</button>
         </div>
       </div>
 
       <!-- Main Studio Workspace (Tab 1: 2D Live Canvas Studio) -->
       <div id="layoutTabGrid" class="layout-2d-workspace">
         
-        <!-- LEFT SIDEBAR: Palette & Category Filter -->
-        <div class="layout-2d-sidebar">
+        <!-- LEFT SIDEBAR: Palette, Search, Zone Filter & Asset Creator -->
+        <div class="layout-2d-sidebar" id="layout2DSidebar">
           
-          <div style="padding:10px; display:flex; flex-direction:column; gap:6px; border-bottom:1px solid #E2E8F0; background:#fff; flex-shrink:0;">
-            <input type="text" id="studioPaletteSearch" placeholder="🔍 ค้นหาอาคาร, ถนน, แหล่งน้ำ..." 
-                   oninput="renderLayoutStudioPalette()"
-                   style="width:100%; padding:6px 9px; border:1px solid #CBD5E1; border-radius:6px; font-family:'Sarabun',sans-serif; font-size:12px;">
+          <div style="padding:8px 10px; display:flex; flex-direction:column; gap:6px; border-bottom:1px solid #E2E8F0; background:#fff; flex-shrink:0;">
+            <div style="position:relative; display:flex; align-items:center;">
+              <input type="text" id="studioPaletteSearch" placeholder="🔍 ค้นหารหัส, ชื่ออาคาร, โซน..." 
+                     oninput="renderLayoutStudioPalette()"
+                     style="width:100%; padding:5px 26px 5px 8px; border:1px solid #CBD5E1; border-radius:6px; font-family:'Sarabun',sans-serif; font-size:12px;">
+              <button type="button" onclick="clearStudioPaletteSearch()" title="ล้างคำค้นหา"
+                      style="position:absolute; right:5px; background:none; border:none; color:#94A3B8; cursor:pointer; font-size:14px; line-height:1; padding:2px;">&times;</button>
+            </div>
             
             <div class="studio-cat-tabs">
-              <button type="button" class="studio-cat-chip active" data-cat="ALL" onclick="setStudioCategory('ALL')">🌐 ทั้งหมด</button>
-              <button type="button" class="studio-cat-chip" data-cat="bld" onclick="setStudioCategory('bld')">🏢 อาคาร (29)</button>
+              <button type="button" class="studio-cat-chip active" data-cat="ALL" onclick="setStudioCategory('ALL')">🌐 ทั้งหมด <span id="chipCountAll"></span></button>
+              <button type="button" class="studio-cat-chip" data-cat="bld" onclick="setStudioCategory('bld')">🏢 อาคาร <span id="chipCountBld">(29)</span></button>
               <button type="button" class="studio-cat-chip" data-cat="road" onclick="setStudioCategory('road')">🛣️ ถนน <span id="chipCountRoad">(0)</span></button>
               <button type="button" class="studio-cat-chip" data-cat="water" onclick="setStudioCategory('water')">💧 น้ำ <span id="chipCountWater">(8)</span></button>
-              <button type="button" class="studio-cat-chip" data-cat="landmark" onclick="setStudioCategory('landmark')">🚩 อื่นๆ & จอดรถ</button>
-              <button type="button" class="studio-cat-chip" data-cat="hidden" onclick="setStudioCategory('hidden')" style="color:#DC2626;" title="ดูเฉพาะวัตถุที่ถูกซ่อน">🚫 ซ่อนอยู่</button>
+              <button type="button" class="studio-cat-chip" data-cat="landmark" onclick="setStudioCategory('landmark')">🚩 แลนด์มาร์ค <span id="chipCountLandmark"></span></button>
+              <button type="button" class="studio-cat-chip" data-cat="hidden" onclick="setStudioCategory('hidden')" style="color:#DC2626;" title="ดูเฉพาะวัตถุที่ถูกซ่อน">🚫 ซ่อน <span id="chipCountHidden">(0)</span></button>
+            </div>
+
+            <!-- Sub-filter: Zone & Sort -->
+            <div style="display:flex; gap:4px; align-items:center;">
+              <select id="studioPaletteZoneFilter" onchange="renderLayoutStudioPalette()" style="flex:1; padding:3px 5px; font-size:11px; border:1px solid #CBD5E1; border-radius:5px; font-family:'Sarabun',sans-serif; color:#334155; background:#F8FAFC;">
+                <option value="ALL">📍 ทุกโซนพื้นที่</option>
+                <option value="east">🏢 โซน East (สนง. & แล็บ)</option>
+                <option value="central">🏭 โซน Central (โรงงาน & พัสดุ)</option>
+                <option value="ohk">🚚 โซน NW (ขนส่ง อหข.)</option>
+                <option value="west">🏡 โซน West (บ้านพัก & คลอง)</option>
+                <option value="custom">✨ เฉพาะที่สร้างเพิ่มเอง</option>
+              </select>
+              <select id="studioPaletteSort" onchange="renderLayoutStudioPalette()" title="เรียงลำดับรายการ" style="width:92px; padding:3px 4px; font-size:11px; border:1px solid #CBD5E1; border-radius:5px; font-family:'Sarabun',sans-serif; color:#334155; background:#F8FAFC;">
+                <option value="default">เรียง: หมวดหมู่</option>
+                <option value="code">เรียง: รหัส</option>
+                <option value="name">เรียง: ชื่อ</option>
+                <option value="x">เรียง: แกน X</option>
+                <option value="z">เรียง: แกน Z</option>
+              </select>
             </div>
           </div>
 
-          <!-- Asset Creator Quick Toolbar (Roads, Water Ponds, Parking Lots) -->
-          <div id="studioAssetCreatorBox" style="padding:8px 10px; background:#F8FAFC; border-bottom:1px solid #E2E8F0; display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div style="display:flex; gap:3px;">
+          <!-- Asset Creator Quick Toolbar (Roads, Water Ponds, Parking Lots, Custom Landmarks) -->
+          <div id="studioAssetCreatorBox" style="padding:7px 9px; background:#F8FAFC; border-bottom:1px solid #E2E8F0; display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+              <div style="display:flex; gap:2px; flex-wrap:wrap;">
                 <button type="button" id="creatorTabRoad" class="creator-mode-btn active" onclick="switchCreatorSubTab('road')">🛣️ ถนน</button>
                 <button type="button" id="creatorTabWater" class="creator-mode-btn" onclick="switchCreatorSubTab('water')">💧 บ่อน้ำ</button>
-                <button type="button" id="creatorTabParking" class="creator-mode-btn" onclick="switchCreatorSubTab('parking')">🅿️ ลานจอดรถ</button>
+                <button type="button" id="creatorTabParking" class="creator-mode-btn" onclick="switchCreatorSubTab('parking')">🅿️ จอดรถ</button>
+                <button type="button" id="creatorTabLandmark" class="creator-mode-btn" onclick="switchCreatorSubTab('landmark')">🚩 แลนด์มาร์ค</button>
               </div>
               <div id="creatorSubActionArea">
-                <button type="button" onclick="clearAllStudioRoads()" style="background:none; border:none; color:#DC2626; font-size:10px; cursor:pointer; text-decoration:underline; font-weight:600;" title="ลบเส้นทางถนนทั้งหมดเพื่อเริ่มวาดใหม่">🗑️ ลบถนนทั้งหมด</button>
+                <button type="button" onclick="clearAllStudioRoads()" style="background:none; border:none; color:#DC2626; font-size:9.5px; cursor:pointer; text-decoration:underline; font-weight:700;" title="ลบเส้นทางถนนทั้งหมดเพื่อเริ่มวาดใหม่">🗑️ ล้างถนน</button>
               </div>
             </div>
 
             <!-- Road Panel -->
             <div id="creatorPanelRoad" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:4px;">
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#BFDBFE; color:#1E40AF; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('main')" title="สร้างถนนสายหลัก กว้าง 12 ม. (ยาวเริ่มต้น 100 ม.)">
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#BFDBFE; color:#1E40AF; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('main')" title="สร้างถนนสายหลัก กว้าง 12 ม. (ยาวเริ่มต้น 100 ม.)">
                 <span style="font-weight:700;">+ สายหลัก</span>
-                <span style="font-size:9px; color:#475569;">12 ม.</span>
+                <span style="font-size:9px; color:#475569;">12×100ม.</span>
               </button>
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#F0FDF4; border-color:#BBF7D0; color:#166534; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('secondary')" title="สร้างถนนสายรอง กว้าง 8 ม. (ยาวเริ่มต้น 60 ม.)">
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#F0FDF4; border-color:#BBF7D0; color:#166534; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('secondary')" title="สร้างถนนสายรอง กว้าง 8 ม. (ยาวเริ่มต้น 60 ม.)">
                 <span style="font-weight:700;">+ สายรอง</span>
-                <span style="font-size:9px; color:#475569;">8 ม.</span>
+                <span style="font-size:9px; color:#475569;">8×60ม.</span>
               </button>
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#FEF3C7; border-color:#FDE68A; color:#92400E; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('lane')" title="สร้างทางเชื่อมซอย กว้าง 5 ม. (ยาวเริ่มต้น 30 ม.)">
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#FEF3C7; border-color:#FDE68A; color:#92400E; flex-direction:column; gap:1px;" onclick="addNewStudioRoad('lane')" title="สร้างทางเชื่อมซอย กว้าง 5 ม. (ยาวเริ่มต้น 30 ม.)">
                 <span style="font-weight:700;">+ ทางเชื่อม</span>
-                <span style="font-size:9px; color:#475569;">5 ม.</span>
+                <span style="font-size:9px; color:#475569;">5×30ม.</span>
               </button>
             </div>
 
             <!-- Water Pond Panel -->
             <div id="creatorPanelWater" style="display:none; grid-template-columns: repeat(3, 1fr); gap:4px;">
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#BFDBFE; color:#0369A1; flex-direction:column; gap:1px;" onclick="addNewStudioWater('pond')" title="สร้างบ่อน้ำมาตรฐาน (35×20 ม.)">
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#BFDBFE; color:#0369A1; flex-direction:column; gap:1px;" onclick="addNewStudioWater('pond')" title="สร้างบ่อน้ำมาตรฐาน (35×20 ม.)">
                 <span style="font-weight:700;">+ บ่อมาตรฐาน</span>
                 <span style="font-size:9px; color:#0284C7;">35×20 ม.</span>
               </button>
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#F0F9FF; border-color:#BAE6FD; color:#0284C7; flex-direction:column; gap:1px;" onclick="addNewStudioWater('large')" title="สร้างบ่อกักเก็บน้ำขนาดใหญ่ (50×30 ม.)">
-                <span style="font-weight:700;">+ บ่อขนาดใหญ่</span>
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#F0F9FF; border-color:#BAE6FD; color:#0284C7; flex-direction:column; gap:1px;" onclick="addNewStudioWater('large')" title="สร้างบ่อกักเก็บน้ำขนาดใหญ่ (50×30 ม.)">
+                <span style="font-weight:700;">+ บ่อใหญ่</span>
                 <span style="font-size:9px; color:#0369A1;">50×30 ม.</span>
               </button>
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#E0F2FE; border-color:#7DD3FC; color:#075985; flex-direction:column; gap:1px;" onclick="addNewStudioWater('small')" title="สร้างบ่อขนาดเล็ก / บ่อซึม (20×15 ม.)">
-                <span style="font-weight:700;">+ บ่อขนาดเล็ก</span>
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#E0F2FE; border-color:#7DD3FC; color:#075985; flex-direction:column; gap:1px;" onclick="addNewStudioWater('small')" title="สร้างบ่อขนาดเล็ก / บ่อซึม (20×15 ม.)">
+                <span style="font-weight:700;">+ บ่อเล็ก</span>
                 <span style="font-size:9px; color:#0369A1;">20×15 ม.</span>
               </button>
             </div>
 
             <!-- Parking Lot Panel -->
             <div id="creatorPanelParking" style="display:none; grid-template-columns: repeat(3, 1fr); gap:4px;">
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#F8FAFC; border-color:#CBD5E1; color:#1E293B; flex-direction:column; gap:1px;" onclick="addNewStudioParking('standard')" title="สร้างลานจอดรถมาตรฐาน (30×16 ม. ~ 20 คัน)">
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#F8FAFC; border-color:#CBD5E1; color:#1E293B; flex-direction:column; gap:1px;" onclick="addNewStudioParking('standard')" title="สร้างลานจอดรถมาตรฐาน (30×16 ม.)">
                 <span style="font-weight:700;">+ ลานมาตรฐาน</span>
                 <span style="font-size:9px; color:#475569;">30×16 ม.</span>
               </button>
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#F1F5F9; border-color:#94A3B8; color:#0F172A; flex-direction:column; gap:1px;" onclick="addNewStudioParking('large')" title="สร้างลานจอดรถขนาดใหญ่ (45×22 ม. ~ 40 คัน)">
-                <span style="font-weight:700;">+ ลานขนาดใหญ่</span>
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#F1F5F9; border-color:#94A3B8; color:#0F172A; flex-direction:column; gap:1px;" onclick="addNewStudioParking('large')" title="สร้างลานจอดรถขนาดใหญ่ (45×22 ม.)">
+                <span style="font-weight:700;">+ ลานใหญ่</span>
                 <span style="font-size:9px; color:#475569;">45×22 ม.</span>
               </button>
-              <button type="button" class="btn-action" style="padding:5px 3px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#93C5FD; color:#1D4ED8; flex-direction:column; gap:1px;" onclick="addNewStudioParking('covered')" title="สร้างโรงจอดรถหลังคาโซลาร์ (25×15 ม.)">
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#EFF6FF; border-color:#93C5FD; color:#1D4ED8; flex-direction:column; gap:1px;" onclick="addNewStudioParking('covered')" title="สร้างโรงจอดรถหลังคาโซลาร์ (25×15 ม.)">
                 <span style="font-weight:700;">+ โรงจอดโซลาร์</span>
                 <span style="font-size:9px; color:#2563EB;">25×15 ม.</span>
               </button>
             </div>
+
+            <!-- Custom Landmark Panel -->
+            <div id="creatorPanelLandmark" style="display:none; grid-template-columns: repeat(3, 1fr); gap:4px;">
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#FEF3C7; border-color:#FCD34D; color:#92400E; flex-direction:column; gap:1px;" onclick="addNewStudioCustomLandmark('sign')" title="สร้างป้ายสัญลักษณ์หรือจุดเช็คอิน (10×4 ม.)">
+                <span style="font-weight:700;">+ ป้าย/เช็คอิน</span>
+                <span style="font-size:9px; color:#B45309;">10×4 ม.</span>
+              </button>
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#FFF7ED; border-color:#FDBA74; color:#9A3412; flex-direction:column; gap:1px;" onclick="addNewStudioCustomLandmark('pavilion')" title="สร้างศาลาพักผ่อนหรือจุดนัดพบ (12×12 ม.)">
+                <span style="font-weight:700;">+ ศาลา/ซุ้ม</span>
+                <span style="font-size:9px; color:#C2410C;">12×12 ม.</span>
+              </button>
+              <button type="button" class="btn-action" style="padding:4px 2px; font-size:10px; justify-content:center; background:#DCFCE7; border-color:#86EFAC; color:#166534; flex-direction:column; gap:1px;" onclick="addNewStudioCustomLandmark('garden')" title="สร้างสวนหย่อมหรือพื้นที่สีเขียว (24×18 ม.)">
+                <span style="font-weight:700;">+ สวนหย่อม</span>
+                <span style="font-size:9px; color:#15803D;">24×18 ม.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Palette Count & Select Helper Bar -->
+          <div style="padding:4px 10px; background:#F1F5F9; border-bottom:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#475569; flex-shrink:0;">
+            <span id="studioPaletteCount" style="font-weight:700;">0 รายการ</span>
+            <span style="color:#64748B;">Shift+คลิก เลือกหลายชิ้น</span>
           </div>
 
           <!-- Palette Cards List -->
           <div class="studio-palette-list" id="studioPaletteList">
             <!-- Rendered by JS -->
           </div>
-
-          <div style="padding:6px 10px; font-size:10.5px; color:#64748B; background:#F8FAFC; border-top:1px solid #E2E8F0; text-align:center; flex-shrink:0;">
-            💡 คลิกเลือกวัตถุบนผังหรือรายการ | ลากเพื่อย้ายพิกัด
-          </div>
         </div>
 
-        <!-- CENTER/RIGHT: High-Performance 2D Live Canvas -->
+        <!-- CENTER: High-Performance 2D Live Canvas with Rulers & Minimap -->
         <div class="layout-2d-canvas-container" id="layout2DCanvasContainer">
           
           <canvas id="layout2DCanvas"></canvas>
 
-          <!-- Top-Left Mouse Coordinates Display -->
-          <div class="canvas-coord-badge" id="canvasCoordBadge">
-            📍 พิกัดเมาส์: X: 0 ม., Z: 0 ม.
+          <!-- Top-Left Sidebar Toggle + Mouse Coordinates Display -->
+          <div class="canvas-coord-badge">
+            <button type="button" id="btnToggleStudioSidebar" class="sidebar-toggle-pill" onclick="toggleStudioSidebar()" title="ซ่อน/แสดงแถบรายการด้านซ้าย">◀ รายการ</button>
+            <span id="canvasCoordBadge">📍 X: 0 ม., Z: 0 ม.</span>
           </div>
 
           <!-- Top-Right Canvas HUD Toolbar -->
           <div class="canvas-hud-toolbar">
-            <button type="button" class="canvas-hud-btn" onclick="layout2DStudio.zoomIn()" title="ขยายมุมมอง (Zoom In)">➕</button>
-            <button type="button" class="canvas-hud-btn" onclick="layout2DStudio.zoomOut()" title="ย่อมุมมอง (Zoom Out)">➖</button>
-            <button type="button" class="canvas-hud-btn" onclick="layout2DStudio.resetView()" title="จัดผังให้อยู่กึ่งกลางหน้าจอ">🎯 จัดกึ่งกลาง</button>
-            <div style="display:flex; align-items:center; gap:2px; background:rgba(255,255,255,0.92); border:1px solid #CBD5E1; border-radius:6px; padding:2px 6px; font-size:11px; font-weight:600; color:#334155;">
-              <span>Snap:</span>
+            <!-- Interaction Mode: Pan/Select vs Box Select -->
+            <div class="canvas-hud-group" title="โหมดเครื่องมือเมาส์ (กด Shift+ลาก เพื่อลากคลุมหลายชิ้นได้ตลอดเวลา)">
+              <button type="button" id="hudToolPan" class="canvas-hud-btn active" onclick="layout2DStudio.setToolMode('pan')" title="โหมดเลือกและเลื่อนแผนที่ (V)">🖐️ เลือก/เลื่อน</button>
+              <button type="button" id="hudToolBox" class="canvas-hud-btn" onclick="layout2DStudio.setToolMode('box')" title="โหมดลากกรอบเลือกหลายวัตถุพร้อมกัน (B)">⬚ ลากคลุม</button>
+            </div>
+
+            <!-- Zoom & Fit Controls -->
+            <div class="canvas-hud-group">
+              <button type="button" class="canvas-hud-btn" onclick="layout2DStudio.zoomOut()" title="ย่อมุมมอง (-)">➖</button>
+              <span id="canvasZoomReadout" style="font-family:'JetBrains Mono'; font-size:10.5px; font-weight:700; color:#1E3A8A; min-width:38px; text-align:center;">100%</span>
+              <button type="button" class="canvas-hud-btn" onclick="layout2DStudio.zoomIn()" title="ขยายมุมมอง (+)">➕</button>
+              <button type="button" class="canvas-hud-btn" onclick="layout2DStudio.resetView()" title="จัดมุมมองพอดีขอบเขตพื้นที่ (0)">🎯 พอดีผัง</button>
+              <button type="button" class="canvas-hud-btn" onclick="layout2DStudio.fitToContent()" title="ซูมพอดีวัตถุทั้งหมดที่แสดงอยู่ (F)">🔍 พอดีวัตถุ</button>
+            </div>
+
+            <!-- Snap-to-Grid Toggle & Step Sizes -->
+            <div class="canvas-hud-group" title="ดูดติดเส้นกริดอัตโนมัติ (กด Alt ค้างขณะลากเพื่อย้ายแบบละเอียดชั่วคราว)">
+              <button type="button" id="btnToggleSnap" class="canvas-hud-btn active" style="padding:2px 7px; font-size:10.5px;" onclick="layout2DStudio.toggleSnap()" title="เปิด/ปิด Snap to Grid (G)">🧲 Snap</button>
               <button type="button" class="snap-step-btn" data-snap="1" onclick="layout2DStudio.setSnap(1)">1ม.</button>
+              <button type="button" class="snap-step-btn" data-snap="2" onclick="layout2DStudio.setSnap(2)">2ม.</button>
               <button type="button" class="snap-step-btn active" data-snap="5" onclick="layout2DStudio.setSnap(5)">5ม.</button>
               <button type="button" class="snap-step-btn" data-snap="10" onclick="layout2DStudio.setSnap(10)">10ม.</button>
+              <button type="button" class="snap-step-btn" data-snap="20" onclick="layout2DStudio.setSnap(20)">20ม.</button>
+            </div>
+
+            <!-- Rulers & Minimap Toggles -->
+            <div class="canvas-hud-group">
+              <button type="button" id="btnToggleRulers" class="canvas-hud-btn active" style="padding:3px 7px;" onclick="layout2DStudio.toggleRulers()" title="แสดง/ซ่อนไม้บรรทัดพิกัด">📏</button>
+              <button type="button" id="btnToggleMinimap" class="canvas-hud-btn active" style="padding:3px 7px;" onclick="layout2DStudio.toggleMinimap()" title="แสดง/ซ่อนแผนที่ย่อ (Minimap)">🗺️</button>
             </div>
           </div>
 
-          <!-- Floating Transform Inspector Dock (Appears when item is selected) -->
-          <div class="layout-floating-dock" id="layoutFloatingDock" style="display:none;">
-            <!-- Populated dynamically by layout2DStudio.renderFloatingDock() -->
+          <!-- Bottom-Center Floating Alignment & Group Transform Bar (Shown when 2+ items selected) -->
+          <div class="canvas-align-toolbar" id="canvasAlignToolbar">
+            <span id="multiSelectCountBadge" style="font-size:11px; font-weight:800; color:#93C5FD; padding:0 4px;">เลือก 2 ชิ้น</span>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.alignSelection('left')" title="จัดชิดซ้ายสุด (ทิศตะวันตก W)">⫷ ชิดซ้าย</button>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.alignSelection('centerX')" title="จัดกึ่งกลางแนวตั้ง (แกน X เท่ากัน)">⫿ กึ่งกลาง X</button>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.alignSelection('right')" title="จัดชิดขวาสุด (ทิศตะวันออก E)">⫸ ชิดขวา</button>
+            <span style="opacity:0.35;">|</span>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.alignSelection('top')" title="จัดชิดบนสุด (ทิศเหนือ N)">⊤ ชิดเหนือ</button>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.alignSelection('centerZ')" title="จัดกึ่งกลางแนวนอน (แกน Z เท่ากัน)">⊶ กึ่งกลาง Z</button>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.alignSelection('bottom')" title="จัดชิดล่างสุด (ทิศใต้ S)">⊥ ชิดใต้</button>
+            <span style="opacity:0.35;">|</span>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.distributeSelection('x')" title="กระจายระยะห่างแนวนอนเท่ากัน (3 ชิ้นขึ้นไป)">↔️ กระจาย X</button>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.distributeSelection('z')" title="กระจายระยะห่างแนวตั้งเท่ากัน (3 ชิ้นขึ้นไป)">↕️ กระจาย Z</button>
+            <span style="opacity:0.35;">|</span>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.rotateSelectionGroup(-90)" title="หมุนกลุ่มรอบจุดศูนย์กลาง -90°">↺ -90°</button>
+            <button type="button" class="align-tool-btn" onclick="layout2DStudio.rotateSelectionGroup(90)" title="หมุนกลุ่มรอบจุดศูนย์กลาง +90°">↻ +90°</button>
+            <button type="button" class="align-tool-btn" style="background:#7F1D1D; border-color:#EF4444;" onclick="layout2DStudio.clearSelection()" title="ยกเลิกการเลือกทั้งหมด (Esc)">✕ ยกเลิก</button>
           </div>
 
         </div>
 
+        <!-- RIGHT SIDEBAR: Docked Numeric Transform Inspector (Appears when item(s) selected) -->
+        <div class="layout-floating-dock" id="layoutFloatingDock" style="display:none;">
+          <!-- Populated dynamically by layout2DStudio.renderFloatingDock() -->
+        </div>
+
       </div>
 
-      <!-- Tab 2: Coordinates Table (Tabular Data View) -->
-      <div id="layoutTabTable" style="display:none; flex:1; flex-direction:column; padding:12px 18px; gap:10px; overflow-y:auto; background:#fff;">
+      <!-- Tab 2: Coordinates Table (Tabular Data View - Full Parity for All Object Types) -->
+      <div id="layoutTabTable" style="display:none; flex:1; flex-direction:column; padding:12px 16px; gap:10px; overflow-y:auto; background:#fff;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div style="display:flex; gap:8px; flex:1; min-width:280px; align-items:center;">
-            <input type="text" id="layoutSearchInput" placeholder="🔍 ค้นหารหัส หรือ ชื่ออาคาร/ถนน..." 
+          <div style="display:flex; gap:8px; flex:1; min-width:280px; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="layoutSearchInput" placeholder="🔍 ค้นหารหัส, ชื่ออาคาร, ถนน, แหล่งน้ำ, แลนด์มาร์ค..." 
                    oninput="renderLayoutEditorList()" 
-                   style="padding:6px 12px; border:1px solid var(--bdr); border-radius:6px; font-family:'Sarabun'; font-size:12px; flex:1; max-width:260px;">
+                   style="padding:6px 12px; border:1px solid var(--bdr); border-radius:6px; font-family:'Sarabun'; font-size:12px; flex:1; min-width:200px; max-width:300px;">
             <select id="layoutZoneFilter" onchange="renderLayoutEditorList()" 
                     class="fl-select" style="padding:6px 10px; font-size:12px; color:var(--txt); border-color:var(--bdr); background:#fff;">
-              <option value="ALL">🌐 ทุกรายการ (29 อาคาร + 15 เส้นทางถนน + น้ำ + แลนด์มาร์ค)</option>
-              <option value="bld">🏢 เฉพาะอาคาร</option>
+              <option value="ALL">🌐 ทุกรายการ (อาคาร + ถนน + แหล่งน้ำ + แลนด์มาร์ค)</option>
+              <option value="bld">🏢 เฉพาะอาคารทั้งหมด (29 หลัง)</option>
+              <option value="east">  ↳ 🏢 โซน East (สนง. & แล็บ)</option>
+              <option value="central">  ↳ 🏭 โซน Central (โรงงาน & พัสดุ)</option>
+              <option value="ohk">  ↳ 🚚 โซน NW (ขนส่ง อหข.)</option>
+              <option value="west">  ↳ 🏡 โซน West (บ้านพัก & คลอง)</option>
               <option value="road">🛣️ เส้นทางถนน (Road Network)</option>
               <option value="water">💧 แหล่งน้ำและคลอง</option>
-              <option value="landmark">🚩 แลนด์มาร์คและสิ่งอำนวยความสะดวก</option>
+              <option value="landmark">🚩 แลนด์มาร์คและลานจอดรถ</option>
+              <option value="hidden">🚫 เฉพาะรายการที่ถูกซ่อนอยู่</option>
             </select>
+            <span id="layoutEditorCountText" style="font-size:11.5px; color:#64748B; font-weight:600;"></span>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn-action primary" onclick="saveLayoutEditorChanges()" title="บันทึกพิกัดลงในหน่วยความจำเบราว์เซอร์">💾 บันทึกผังนี้</button>
+            <button type="button" class="btn-action primary" onclick="saveLayoutEditorChanges()" title="บันทึกพิกัดลงในหน่วยความจำเบราว์เซอร์และซิงค์ 3D">💾 บันทึกและอัปเดต 3D</button>
             <button type="button" class="btn-action" style="background:#0284C7; color:#fff;" onclick="resetRoadsAndWaterToDefault()">🛣️ คืนค่าเฉพาะถนน/แหล่งน้ำ</button>
             <button type="button" class="btn-action danger" onclick="resetLayoutEditorToDefault()">🔄 คืนค่าทั้งหมด</button>
           </div>
         </div>
 
-        <div style="flex:1; max-height:calc(85vh - 160px); overflow-y:auto; border:1px solid var(--bdr); border-radius:8px; background:#fff;">
+        <div style="flex:1; min-height:0; overflow-y:auto; border:1px solid var(--bdr); border-radius:8px; background:#fff;">
           <table class="sub-table" style="font-size:12px; width:100%;">
             <thead>
               <tr style="position:sticky; top:0; background:#F8FAFC; z-index:2; box-shadow:0 1px 2px rgba(0,0,0,0.05);">
-                <th style="width:50px; text-align:center;">แสดง</th>
-                <th style="width:110px;">รหัส / ประเภท</th>
-                <th style="min-width:170px;">ชื่อวัตถุ</th>
-                <th style="width:105px;">โซน / หมวดหมู่</th>
-                <th style="width:80px; text-align:center;">ขนาด (กxย)</th>
-                <th style="width:100px; text-align:center;">🧭 หันหน้า</th>
-                <th style="width:160px; text-align:center;">พิกัด X (ซ้าย-ขวา)</th>
-                <th style="width:160px; text-align:center;">พิกัด Z (หน้า-หลัง)</th>
-                <th style="width:90px; text-align:center;">เครื่องมือ</th>
+                <th style="width:46px; text-align:center;">แสดง</th>
+                <th style="width:105px;">รหัส / ประเภท</th>
+                <th style="min-width:165px;">ชื่อวัตถุ</th>
+                <th style="width:110px;">โซน / หมวดหมู่</th>
+                <th style="width:130px; text-align:center;">ขนาด ก×ย (ม.)</th>
+                <th style="width:120px; text-align:center;">🧭 หมุนทิศ (°)</th>
+                <th style="width:155px; text-align:center;">พิกัด X (ตก-ออก)</th>
+                <th style="width:155px; text-align:center;">พิกัด Z (เหนือ-ใต้)</th>
+                <th style="width:115px; text-align:center;">เครื่องมือ</th>
               </tr>
             </thead>
             <tbody id="layoutEditorTableBody">
               <!-- Rendered by JS -->
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Quick Help & Keyboard Shortcuts Overlay -->
+      <div class="studio-shortcut-overlay" id="studioShortcutOverlay" onclick="if(event.target===this) toggleStudioShortcutModal(false)">
+        <div class="studio-shortcut-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E2E8F0; padding-bottom:10px; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:15px; color:#0B1D51; display:flex; align-items:center; gap:8px;">
+              ⌨️ คู่มือการใช้งานด่วนและคีย์ลัด (Layout Studio Shortcuts)
+            </h3>
+            <button type="button" onclick="toggleStudioShortcutModal(false)" style="background:none; border:none; font-size:22px; color:#64748B; cursor:pointer; line-height:1;">&times;</button>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; font-size:12px; color:#334155; line-height:1.65;">
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px;">
+              <div style="font-weight:700; color:#1E3A8A; margin-bottom:6px;">🖱️ การควบคุมเมาส์บนผัง 2D</div>
+              <div>• <strong>คลิกวัตถุแล้วลาก:</strong> ย้ายตำแหน่งตามระยะ Snap</div>
+              <div>• <strong>ลากจุดมุม / จุดหมุนสีส้ม:</strong> ปรับขนาดและหมุนทิศทางบนผังทันที</div>
+              <div>• <strong>Shift + คลิก:</strong> เลือก/ยกเลิกเลือกหลายวัตถุพร้อมกัน</div>
+              <div>• <strong>Shift + ลากพื้นที่ว่าง</strong> (หรือโหมด ⬚ ลากคลุม): ตีกรอบเลือกเป็นกลุ่ม</div>
+              <div>• <strong>ลากพื้นที่ว่าง / คลิกขวาหรือเมาส์กลางลาก:</strong> เลื่อนมุมมองแผนที่</div>
+              <div>• <strong>หมุนลูกกลิ้งเมาส์ / คลิก Minimap:</strong> ซูมเข้า-ออก และวาร์ปมุมมอง</div>
+              <div>• <strong>กด <span class="kbd-key">Alt</span> ค้างขณะลาก:</strong> ปิด Snap ชั่วคราวเพื่อวางแบบละเอียด</div>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px;">
+              <div style="font-weight:700; color:#1E3A8A; margin-bottom:6px;">⌨️ คีย์ลัดแป้นพิมพ์</div>
+              <div>• <span class="kbd-key">Ctrl</span> + <span class="kbd-key">Z</span> / <span class="kbd-key">Ctrl</span> + <span class="kbd-key">Y</span>: เลิกทำ (Undo) / ทำซ้ำ (Redo)</div>
+              <div>• <span class="kbd-key">Ctrl</span> + <span class="kbd-key">S</span>: บันทึกผังและอัปเดตโมเดล 3D ทันที</div>
+              <div>• <span class="kbd-key">↑</span> <span class="kbd-key">↓</span> <span class="kbd-key">←</span> <span class="kbd-key">→</span>: ขยับวัตถุที่เลือกทีละ 1 ช่อง Snap</div>
+              <div>• <span class="kbd-key">Shift</span> + <span class="kbd-key">ลูกศร</span>: ขยับวัตถุแบบก้าวใหญ่ (×5 เท่า)</div>
+              <div>• <span class="kbd-key">R</span> / <span class="kbd-key">Shift</span> + <span class="kbd-key">R</span>: หมุนทิศทาง +45° / -45°</div>
+              <div>• <span class="kbd-key">G</span>: เปิด/ปิด Snap-to-Grid • <span class="kbd-key">V</span> / <span class="kbd-key">B</span>: สลับโหมดเมาส์</div>
+              <div>• <span class="kbd-key">F</span> / <span class="kbd-key">0</span>: ซูมพอดีวัตถุทั้งหมด / พอดีขอบเขตผัง</div>
+              <div>• <span class="kbd-key">Ctrl</span> + <span class="kbd-key">D</span> / <span class="kbd-key">Delete</span>: ทำซ้ำ / ลบ (เฉพาะวัตถุที่สร้างเพิ่มเอง)</div>
+              <div>• <span class="kbd-key">H</span>: ซ่อน/แสดงวัตถุ • <span class="kbd-key">Esc</span>: ยกเลิกการเลือก</div>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-action primary" onclick="toggleStudioShortcutModal(false)">เข้าใจแล้ว</button>
+          </div>
         </div>
       </div>
 
@@ -3112,7 +3518,9 @@
     function closeDetailPanel() {
       document.getElementById('sideDetailPanel').classList.add('collapsed');
       lastRenderedBuildingCode = null;
-      EnergyTwin.setState({ selectedBuildingId: null });
+      if (EnergyTwin.state && EnergyTwin.state.selectedBuildingId !== null) {
+        EnergyTwin.setState({ selectedBuildingId: null });
+      }
     }
 
     /* ═════════════════════════════════════════════════════════════════
@@ -4709,6 +5117,65 @@
       }
     }
 
+    // ── Studio Undo/Redo, Search Clear & Shortcut Overlay Helpers ──
+    const studioHistory = {
+      undoStack: [],
+      redoStack: [],
+      maxSize: 30,
+      push(snapshot) {
+        if (!window.EnergyTwin || typeof EnergyTwin.getLayoutExportData !== 'function') return;
+        const snap = snapshot || EnergyTwin.getLayoutExportData();
+        this.undoStack.push(JSON.parse(JSON.stringify(snap)));
+        if (this.undoStack.length > this.maxSize) this.undoStack.shift();
+        this.redoStack = [];
+        this.updateButtons();
+      },
+      undo() {
+        if (!this.undoStack.length || !window.EnergyTwin) return;
+        const current = EnergyTwin.getLayoutExportData();
+        this.redoStack.push(JSON.parse(JSON.stringify(current)));
+        const prev = this.undoStack.pop();
+        EnergyTwin.applyCompleteLayout(prev);
+        this.refreshUI();
+      },
+      redo() {
+        if (!this.redoStack.length || !window.EnergyTwin) return;
+        const current = EnergyTwin.getLayoutExportData();
+        this.undoStack.push(JSON.parse(JSON.stringify(current)));
+        const next = this.redoStack.pop();
+        EnergyTwin.applyCompleteLayout(next);
+        this.refreshUI();
+      },
+      refreshUI() {
+        if (typeof renderInteractiveExcelGrid === 'function') renderInteractiveExcelGrid();
+        if (typeof renderLayoutStudioPalette === 'function') renderLayoutStudioPalette();
+        if (typeof updateStudioInspector === 'function') updateStudioInspector();
+        this.updateButtons();
+      },
+      updateButtons() {
+        const u = document.getElementById('btnStudioUndo');
+        const r = document.getElementById('btnStudioRedo');
+        if (u) u.disabled = this.undoStack.length === 0;
+        if (r) r.disabled = this.redoStack.length === 0;
+      }
+    };
+
+    function clearStudioPaletteSearch() {
+      const inp = document.getElementById('studioPaletteSearch');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      if (typeof renderLayoutStudioPalette === 'function') renderLayoutStudioPalette();
+    }
+
+    function toggleStudioShortcutModal(forceState) {
+      const el = document.getElementById('studioShortcutOverlay');
+      if (!el) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : (el.style.display !== 'flex');
+      el.style.display = shouldOpen ? 'flex' : 'none';
+    }
+
     // ── Layout 2D Live Studio Engine (Lightweight Canvas Vector Map) ──
     const layout2DStudio = {
       canvas: null,
@@ -4716,6 +5183,18 @@
       container: null,
       camera: { x: 0, z: -40, zoom: 1.15 },
       snap: 5, // 1m, 5m, 10m
+      _lastSnap: 5,
+      toggleSnap() {
+        if (this.snap > 0) {
+          this._lastSnap = this.snap;
+          this.snap = 0;
+        } else {
+          this.snap = this._lastSnap || 5;
+        }
+        const btn = document.getElementById('btnToggleSnap');
+        if (btn) btn.classList.toggle('active', this.snap > 0);
+        this.render();
+      },
       isPanning: false,
       isDragging: false,
       draggedItem: null,
@@ -5004,6 +5483,7 @@
           }
           this.isDragging = true;
           this.draggedItem = hit;
+          this._preDragSnapshot = window.EnergyTwin ? EnergyTwin.getLayoutExportData() : null;
           this.hoveredItem = hit;
           this.dragOffset = { x: wCoord.x - hit.x, z: wCoord.z - hit.z };
           this.canvas.style.cursor = 'grabbing';
@@ -5071,6 +5551,10 @@
       onMouseUp(e) {
         if (this.isDragging) {
           this.isDragging = false;
+          if (this._preDragSnapshot) {
+            studioHistory.push(this._preDragSnapshot);
+            this._preDragSnapshot = null;
+          }
           if (this.draggedItem) {
             this.hoveredItem = this.draggedItem;
             this.updateDockPosBadge(this.draggedItem.x, this.draggedItem.z, true);
