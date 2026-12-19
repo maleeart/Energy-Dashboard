@@ -14,7 +14,7 @@
       "SCB 8",
       "SCB21"
     ],
-    "generated_at": "2026-12-19T09:18:19",
+    "generated_at": "2026-12-19T09:18:41",
     "missing_reading_logic": "Blank or 0 raw_reading uses previous valid reading.",
     "unchanged_reading_logic": "If current equals previous, usage is 0.",
     "allocation_logic": "Fill-down department, then use row allocation_ratio directly."
@@ -37236,9 +37236,9 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": 42.032892,
-      "raw_unit": "kWh",
-      "normalized_kwh": 42.033,
-      "usage_kwh": 42.033,
+      "raw_unit": "MWh",
+      "normalized_kwh": 42032.892,
+      "usage_kwh": 1458.312,
       "reader": "นันทวัฒน์",
       "note": ""
     },
@@ -37252,8 +37252,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": 43.4452,
       "raw_unit": "MWh",
-      "normalized_kwh": 43.445,
-      "usage_kwh": 1.412,
+      "normalized_kwh": 43445.2,
+      "usage_kwh": 1412.308,
       "reader": "ธนวิชญ์",
       "note": ""
     },
@@ -37267,8 +37267,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": 44.999188,
       "raw_unit": "MWh",
-      "normalized_kwh": 44.999,
-      "usage_kwh": 1.554,
+      "normalized_kwh": 44999.188,
+      "usage_kwh": 1553.988,
       "reader": "ธนวิชญ์",
       "note": ""
     },
@@ -37282,8 +37282,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": 46.864432,
       "raw_unit": "MWh",
-      "normalized_kwh": 46.864,
-      "usage_kwh": 1.865,
+      "normalized_kwh": 46864.432,
+      "usage_kwh": 1865.244,
       "reader": "ธนวิชญ์",
       "note": ""
     },
@@ -37297,8 +37297,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": 48.627764,
       "raw_unit": "MWh",
-      "normalized_kwh": 48.628,
-      "usage_kwh": 1.764,
+      "normalized_kwh": 48627.764,
+      "usage_kwh": 1763.332,
       "reader": "ธนวิชญ์",
       "note": ""
     },
@@ -37312,8 +37312,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": 49.910384,
       "raw_unit": "MWh",
-      "normalized_kwh": 49.91,
-      "usage_kwh": 1.282,
+      "normalized_kwh": 49910.384,
+      "usage_kwh": 1282.62,
       "reader": "ธนวิชญ์",
       "note": ""
     },
@@ -37327,8 +37327,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "raw_reading": 51.513396,
       "raw_unit": "MWh",
-      "normalized_kwh": 51.513,
-      "usage_kwh": 1.603,
+      "normalized_kwh": 51513.396,
+      "usage_kwh": 1603.012,
       "reader": "ธนวิชญ์",
       "note": ""
     },
@@ -183724,11 +183724,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 42.033,
+      "normalized_kwh": 42032.892,
       "is_main_meter": true,
-      "flags": [
-        "METER_RESET_AUTO_DECLARED_VALUE_KEPT"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2026-W46.csv",
@@ -183738,12 +183736,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 43.445,
+      "normalized_kwh": 43445.2,
       "is_main_meter": true,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2026-W47.csv",
@@ -183753,12 +183748,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 44.999,
+      "normalized_kwh": 44999.188,
       "is_main_meter": true,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2026-W48.csv",
@@ -183768,12 +183760,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 46.864,
+      "normalized_kwh": 46864.432,
       "is_main_meter": true,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2026-W49.csv",
@@ -183783,12 +183772,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 48.628,
+      "normalized_kwh": 48627.764,
       "is_main_meter": true,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2026-W50.csv",
@@ -183798,12 +183784,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 49.91,
+      "normalized_kwh": 49910.384,
       "is_main_meter": true,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2026-W51.csv",
@@ -183813,12 +183796,9 @@
       "b_code": "T.0006",
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
-      "normalized_kwh": 51.513,
+      "normalized_kwh": 51513.396,
       "is_main_meter": true,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "flags": []
     },
     {
       "source_form": "forms/2025-W01.csv",
@@ -309788,14 +309768,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 42.033,
-      "raw_delta_kwh": -40532.547,
+      "kwh": 1458.312,
+      "raw_delta_kwh": 1458.312,
       "previous_normalized_kwh": 40574.58,
-      "current_normalized_kwh": 42.033,
-      "flags": [
-        "METER_RESET_AUTO_DECLARED_VALUE_KEPT",
-        "METER_RESET_PREVIOUS_TREATED_AS_ZERO"
-      ]
+      "current_normalized_kwh": 42032.892,
+      "flags": []
     },
     {
       "week_start_date": "2026-11-06",
@@ -309807,14 +309784,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 1.412,
-      "raw_delta_kwh": 1.412,
-      "previous_normalized_kwh": 42.033,
-      "current_normalized_kwh": 43.445,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1412.308,
+      "raw_delta_kwh": 1412.308,
+      "previous_normalized_kwh": 42032.892,
+      "current_normalized_kwh": 43445.2,
+      "flags": []
     },
     {
       "week_start_date": "2026-11-13",
@@ -309826,14 +309800,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 1.554,
-      "raw_delta_kwh": 1.554,
-      "previous_normalized_kwh": 43.445,
-      "current_normalized_kwh": 44.999,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1553.988,
+      "raw_delta_kwh": 1553.988,
+      "previous_normalized_kwh": 43445.2,
+      "current_normalized_kwh": 44999.188,
+      "flags": []
     },
     {
       "week_start_date": "2026-11-20",
@@ -309845,14 +309816,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 1.865,
-      "raw_delta_kwh": 1.865,
-      "previous_normalized_kwh": 44.999,
-      "current_normalized_kwh": 46.864,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1865.244,
+      "raw_delta_kwh": 1865.244,
+      "previous_normalized_kwh": 44999.188,
+      "current_normalized_kwh": 46864.432,
+      "flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -309864,14 +309832,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 1.764,
-      "raw_delta_kwh": 1.764,
-      "previous_normalized_kwh": 46.864,
-      "current_normalized_kwh": 48.628,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1763.332,
+      "raw_delta_kwh": 1763.332,
+      "previous_normalized_kwh": 46864.432,
+      "current_normalized_kwh": 48627.764,
+      "flags": []
     },
     {
       "week_start_date": "2026-12-04",
@@ -309883,14 +309848,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 1.282,
-      "raw_delta_kwh": 1.282,
-      "previous_normalized_kwh": 48.628,
-      "current_normalized_kwh": 49.91,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1282.62,
+      "raw_delta_kwh": 1282.62,
+      "previous_normalized_kwh": 48627.764,
+      "current_normalized_kwh": 49910.384,
+      "flags": []
     },
     {
       "week_start_date": "2026-12-11",
@@ -309902,14 +309864,11 @@
       "subb_code": "MDB",
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "is_main_meter": true,
-      "kwh": 1.603,
-      "raw_delta_kwh": 1.603,
-      "previous_normalized_kwh": 49.91,
-      "current_normalized_kwh": 51.513,
-      "flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1603.012,
+      "raw_delta_kwh": 1603.012,
+      "previous_normalized_kwh": 49910.384,
+      "current_normalized_kwh": 51513.396,
+      "flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -440560,11 +440519,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 42.033,
-      "source_flags": [
-        "METER_RESET_AUTO_DECLARED_VALUE_KEPT",
-        "METER_RESET_PREVIOUS_TREATED_AS_ZERO"
-      ]
+      "kwh": 1458.312,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-06",
@@ -440577,11 +440533,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 1.412,
-      "source_flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1412.308,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-13",
@@ -440594,11 +440547,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 1.554,
-      "source_flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1553.988,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-20",
@@ -440611,11 +440561,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 1.865,
-      "source_flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1865.244,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-11-27",
@@ -440628,11 +440575,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 1.764,
-      "source_flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1763.332,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-12-04",
@@ -440645,11 +440589,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 1.282,
-      "source_flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1282.62,
+      "source_flags": []
     },
     {
       "week_start_date": "2026-12-11",
@@ -440662,11 +440603,8 @@
       "building_name": "ท.0006 อาคาร บริหารอะไหล่กังหันก๊าซ1 อรอ.",
       "allocation_ratio": 1.0,
       "allocation_row_no": 33,
-      "kwh": 1.603,
-      "source_flags": [
-        "RAW_LOOKS_KWH_BUT_UNIT_SAYS_MWH",
-        "UNIT_SUSPECT_AUTO_CORRECTED"
-      ]
+      "kwh": 1603.012,
+      "source_flags": []
     },
     {
       "week_start_date": "2025-01-03",
@@ -489825,7 +489763,7 @@
       "อสร.": 23754.0,
       "สก.ชธธ.": 50176.397,
       "อหข.": 26968.305,
-      "อรอ.": 6001.354,
+      "อรอ.": 12244.342,
       "อบค.": 40555.907,
       "อบฟ.": 59671.668,
       "อบย.": 17282.296,
@@ -489835,7 +489773,7 @@
       "อสร.": 0.0,
       "สก.ชธธ.": 33330.262,
       "อหข.": 18592.182,
-      "อรอ.": 4109.369,
+      "อรอ.": 8753.684,
       "อบค.": 29652.022,
       "อบฟ.": 37411.035,
       "อบย.": 12026.854,
