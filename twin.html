@@ -1633,15 +1633,6 @@
         <option value="อคม.">อคม. (ปฏิบัติการเคมี)</option>
         <option value="อหข.">อหข. (การขนส่ง)</option>
       </select>
-
-      <span class="fl-label">🎨 โหมดแสดงสี:</span>
-      <select id="selColorMode" class="fl-select" onchange="onColorModeChange()">
-        <option value="target_status">ผลเทียบเป้าหมายการประหยัด (Target Comparison)</option>
-        <option value="total_kwh">การใช้ไฟฟ้ารวม (Total kWh)</option>
-        <option value="mom_change">การเปลี่ยนแปลงเทียบเดือนก่อน / ปีก่อน (%)</option>
-        <option value="data_quality">สถานะคุณภาพข้อมูล (Data Quality)</option>
-        <option value="energy_intensity">ความเข้มการใช้พลังงาน (kWh/m²)</option>
-      </select>
     </div>
 
     <!-- View Mode Switcher -->
@@ -1716,17 +1707,11 @@
         </div>
       </div>
 
-      <!-- 3D Visual Mode Selector (Heatmap, 3D Bar, Energy Flow) -->
-      <div class="visual-mode-bar">
-        <button id="btnVModeHeatmap" class="btn-vmode active" onclick="setVisualMode('heatmap')">
-          🌡️ Heatmap
-        </button>
-        <button id="btnVModeBars" class="btn-vmode" onclick="setVisualMode('bars')">
-          📊 3D Bars
-        </button>
-        <button id="btnVModeFlow" class="btn-vmode" onclick="setVisualMode('flow')">
-          ⚡ Energy Flow
-        </button>
+      <!-- Active Department Focus Banner (shown when filtering by a specific department) -->
+      <div id="deptFocusBanner" style="display:none; position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:25; background:rgba(11, 29, 81, 0.94); color:#fff; border:1.5px solid #FFB800; border-radius:999px; padding:6px 14px; box-shadow:0 6px 20px rgba(11,29,81,0.35); backdrop-filter:blur(6px); align-items:center; gap:10px; font-size:12px; font-weight:600; white-space:nowrap;">
+        <span id="deptFocusText">🏢 โฟกัสฝ่าย</span>
+        <button type="button" onclick="focusFilteredDepartment()" style="background:#FFB800; color:#0B1D51; border:none; border-radius:999px; padding:3px 10px; font-size:11px; font-weight:700; cursor:pointer;">🎯 ซูมดูอาคาร</button>
+        <button type="button" onclick="resetDepartmentFilter()" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:999px; padding:3px 10px; font-size:11px; font-weight:600; cursor:pointer;">✕ แสดงทุกฝ่าย</button>
       </div>
 
       <!-- Quick Building Selector Dropdown / Search -->
@@ -1996,11 +1981,11 @@
           </div>
           <div class="tut-card">
             <div class="tut-icon">🎨</div>
-            <div class="tut-title">2. โหมดการแสดงผล 3 แบบ</div>
+            <div class="tut-title">2. การดูสีพลังงานและกรองตามฝ่าย</div>
             <div class="tut-desc">
-              • <strong>Heatmap:</strong> สีอาคารเปลี่ยนตามเป้าหมาย (เขียว=ผ่าน, แดง=เกินเป้า)<br>
-              • <strong>3D Bars:</strong> แท่งพลังงาน 3 มิติสูงตามหน่วยไฟฟ้า kWh จริง<br>
-              • <strong>Energy Flow:</strong> เส้นพลังงานเรืองแสงไหลจากสวิตช์ยาร์ด 500kV
+              • <strong>สีพลังงานรวม (kWh):</strong> แสดงระดับการใช้ไฟฟ้ารวมตามช่วงเดือนที่เลือกโดยอัตโนมัติ<br>
+              • <strong>กรองตามฝ่าย/หน่วยงาน:</strong> อาคารที่ไม่เกี่ยวข้องจะจางลง พร้อมวงแหวนไฮไลต์อาคารในสังกัดให้ดูชัดเจน<br>
+              • <strong>คลิกอาคาร:</strong> เปิดแผงกราฟแนวโน้มและรายละเอียดมิเตอร์รายอาคาร
             </div>
           </div>
           <div class="tut-card">
@@ -2881,6 +2866,9 @@
       // Update Legend
       updateLegendUI();
 
+      // Update Department Focus Banner & Dropdown highlight
+      updateDeptFocusBanner(state, buildings);
+
       // Update Campus Total
       updateCampusTotalUI();
 
@@ -3260,16 +3248,48 @@
       }
     }
 
-    // Visual Mode Switching (Heatmap, 3D Bars, Energy Flow)
+    // Visual Mode Switching (kept as heatmap-only for clarity)
     function setVisualMode(mode) {
-      currentVisualMode = mode;
-      document.getElementById('btnVModeHeatmap').className = mode === 'heatmap' ? 'btn-vmode active' : 'btn-vmode';
-      document.getElementById('btnVModeBars').className = mode === 'bars' ? 'btn-vmode active' : 'btn-vmode';
-      document.getElementById('btnVModeFlow').className = mode === 'flow' ? 'btn-vmode active' : 'btn-vmode';
-
+      currentVisualMode = 'heatmap';
       if (campusScene && campusScene.setVisualMode) {
-        campusScene.setVisualMode(mode);
+        campusScene.setVisualMode('heatmap');
       }
+    }
+
+    function updateDeptFocusBanner(state, buildings) {
+      const banner = document.getElementById('deptFocusBanner');
+      const txt = document.getElementById('deptFocusText');
+      const sel = document.getElementById('selDepartment');
+      const dept = (state && state.department) || 'ALL';
+      const isFiltered = dept !== 'ALL';
+      if (sel) {
+        sel.style.borderColor = isFiltered ? '#D97706' : '';
+        sel.style.background = isFiltered ? '#FFFBEB' : '';
+        sel.style.color = isFiltered ? '#0B1D51' : '';
+        sel.style.fontWeight = isFiltered ? '700' : '';
+      }
+      if (!banner || !txt) return;
+      if (!isFiltered) {
+        banner.style.display = 'none';
+        return;
+      }
+      const list = Array.isArray(buildings) ? buildings : [];
+      const totalKwh = list.reduce((sum, b) => sum + (Number(b.monthly_kwh) || 0), 0);
+      txt.textContent = `🏢 โฟกัสฝ่าย: ${dept} • ${list.length} อาคาร • ${Math.round(totalKwh).toLocaleString()} kWh`;
+      banner.style.display = 'flex';
+    }
+
+    function resetDepartmentFilter() {
+      const sel = document.getElementById('selDepartment');
+      if (sel) sel.value = 'ALL';
+      EnergyTwin.setState({ department: 'ALL' });
+      if (campusScene && campusScene.resetView) campusScene.resetView();
+    }
+
+    function focusFilteredDepartment() {
+      if (!campusScene || !campusScene.focusBuildings) return;
+      const list = EnergyTwin.getBuildingsList();
+      campusScene.focusBuildings(list.map(b => b.b_code));
     }
 
     // Day / Night Theme Toggle
@@ -3496,11 +3516,16 @@
     function onDepartmentChange() {
       const d = document.getElementById('selDepartment').value;
       EnergyTwin.setState({ department: d });
+      if (d !== 'ALL' && campusScene && campusScene.focusBuildings) {
+        const list = EnergyTwin.getBuildingsList();
+        campusScene.focusBuildings(list.map(b => b.b_code));
+      } else if (d === 'ALL' && campusScene && campusScene.resetView) {
+        campusScene.resetView();
+      }
     }
 
     function onColorModeChange() {
-      const c = document.getElementById('selColorMode').value;
-      EnergyTwin.setState({ colorMode: c });
+      EnergyTwin.setState({ colorMode: 'total_kwh' });
     }
 
     function onQuickSelectBuilding(bCode) {

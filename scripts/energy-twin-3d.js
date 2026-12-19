@@ -3992,6 +3992,14 @@
       });
       this.buildingMeshes.clear();
 
+      if (this.deptFocusRings) {
+        this.deptFocusRings.forEach(ring => {
+          this.scene.remove(ring);
+          if (ring.geometry) ring.geometry.dispose();
+        });
+        this.deptFocusRings.clear();
+      }
+
       this.labelSprites.forEach(sprite => {
         this.scene.remove(sprite);
         if (sprite.material) {
@@ -5673,22 +5681,172 @@
       return this.renderer.domElement.toDataURL('image/png');
     }
 
+    _getDeptGhostMaterial() {
+      if (!this._deptGhostMat) {
+        this._deptGhostMat = new THREE.MeshStandardMaterial({
+          color: 0xCBD5E1,
+          roughness: 0.92,
+          metalness: 0.0,
+          transparent: true,
+          opacity: 0.16,
+          depthWrite: false
+        });
+        this._deptGhostMat.userData = { shared: true };
+      }
+      return this._deptGhostMat;
+    }
+
+    _getDeptRingMaterial() {
+      if (!this._deptRingMat) {
+        this._deptRingMat = new THREE.MeshBasicMaterial({
+          color: 0xFFB800,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.9,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -3,
+          polygonOffsetUnits: -3
+        });
+        this._deptRingMat.userData = { shared: true };
+      }
+      return this._deptRingMat;
+    }
+
+    focusBuildings(bCodes) {
+      if (!Array.isArray(bCodes) || bCodes.length === 0) {
+        this.resetView();
+        return;
+      }
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      let count = 0;
+      bCodes.forEach(code => {
+        const g = this.buildingMeshes.get(code);
+        if (!g || !g.visible) return;
+        const d = (g.userData && g.userData.data && g.userData.data.dimensions) || { width: 20, depth: 20 };
+        const hw = (d.width || 20) * 0.5;
+        const hd = (d.depth || 20) * 0.5;
+        minX = Math.min(minX, g.position.x - hw);
+        maxX = Math.max(maxX, g.position.x + hw);
+        minZ = Math.min(minZ, g.position.z - hd);
+        maxZ = Math.max(maxZ, g.position.z + hd);
+        count++;
+      });
+      if (count === 0) return;
+
+      const cx = (minX + maxX) * 0.5;
+      const cz = (minZ + maxZ) * 0.5;
+      const span = Math.max(maxX - minX, maxZ - minZ, 65);
+      const dist = Math.min(Math.max(span * 1.15 + 55, 95), 420);
+      const camY = Math.min(Math.max(span * 0.72 + 45, 70), 270);
+
+      if (this.animateCameraTo) {
+        this.animateCameraTo(
+          new THREE.Vector3(cx + dist * 0.38, camY, cz + dist * 0.85),
+          new THREE.Vector3(cx, 6, cz)
+        );
+      } else {
+        this.camera.position.set(cx + dist * 0.38, camY, cz + dist * 0.85);
+        this.controls.target.set(cx, 6, cz);
+        this.controls.update();
+      }
+      this.needsRender = true;
+    }
+
     updateBuildingColors(buildingsList) {
       const bMap = new Map();
       buildingsList.forEach(b => bMap.set(b.b_code, b));
 
+      if (!this.deptFocusRings) this.deptFocusRings = new Map();
+      const isDeptFiltered = Boolean(
+        window.EnergyTwin &&
+        window.EnergyTwin.state &&
+        window.EnergyTwin.state.department &&
+        window.EnergyTwin.state.department !== 'ALL'
+      );
+      const labelsOn = !window.EnergyTwin || !window.EnergyTwin.state || window.EnergyTwin.state.showLabels !== false;
+      const ghostMat = this._getDeptGhostMaterial();
+      const ringMat = this._getDeptRingMaterial();
+
       this.buildingMeshes.forEach((group, bCode) => {
         const bData = bMap.get(bCode);
+        const labelSprite = this.labelSprites.get(bCode);
+        let ring = this.deptFocusRings.get(bCode);
+
         if (bData && group && group.userData.mainMaterial) {
+          // Restore all child meshes if previously ghosted
+          group.traverse(c => {
+            if (c.isMesh && c.userData && c.userData._deptOrigMat) {
+              c.material = c.userData._deptOrigMat;
+              c.castShadow = c.userData._deptOrigCastShadow !== undefined ? c.userData._deptOrigCastShadow : true;
+              delete c.userData._deptOrigMat;
+              delete c.userData._deptOrigCastShadow;
+            }
+          });
+
           const colorInfo = window.EnergyTwin.getColorForBuilding(bData);
           group.userData.mainMaterial.color.set(colorInfo.hex);
           group.userData.mainMaterial.opacity = 1.0;
           group.userData.mainMaterial.transparent = false;
-        } else if (group && group.userData.mainMaterial) {
-          // Softly dim buildings not in current department filter
-          group.userData.mainMaterial.color.set(0x94A3B8);
-          group.userData.mainMaterial.opacity = 0.35;
-          group.userData.mainMaterial.transparent = true;
+          group.userData.mainMaterial.depthWrite = true;
+          if (group.userData.mainMaterial.emissive) {
+            if (isDeptFiltered) {
+              group.userData.mainMaterial.emissive.set(colorInfo.hex);
+              group.userData.mainMaterial.emissiveIntensity = 0.22;
+            } else {
+              group.userData.mainMaterial.emissive.setHex(0x000000);
+              group.userData.mainMaterial.emissiveIntensity = 0.0;
+            }
+          }
+
+          // Highlight ring at building base when filtering by department
+          if (isDeptFiltered && !bData.hidden) {
+            if (!ring) {
+              const w = (bData.dimensions && bData.dimensions.width) || 20;
+              const d = (bData.dimensions && bData.dimensions.depth) || 20;
+              const rOuter = Math.max(w, d) * 0.68 + 2.5;
+              const rInner = Math.max(1, rOuter - 2.0);
+              const rGeo = new THREE.RingGeometry(rInner, rOuter, 48);
+              rGeo.rotateX(-Math.PI / 2);
+              ring = new THREE.Mesh(rGeo, ringMat);
+              this.scene.add(ring);
+              this.deptFocusRings.set(bCode, ring);
+            }
+            ring.position.set(group.position.x, 0.32, group.position.z);
+            ring.visible = true;
+          } else if (ring) {
+            ring.visible = false;
+          }
+
+          if (labelSprite) {
+            labelSprite.visible = labelsOn && !bData.hidden;
+            if (!labelSprite.userData._baseScale) {
+              labelSprite.userData._baseScale = labelSprite.scale.clone();
+            }
+            const boost = isDeptFiltered ? 1.18 : 1.0;
+            labelSprite.scale.set(
+              labelSprite.userData._baseScale.x * boost,
+              labelSprite.userData._baseScale.y * boost,
+              1
+            );
+            if (labelSprite.material) labelSprite.material.opacity = 1.0;
+          }
+        } else if (group) {
+          // Completely ghost non-matching buildings (roofs, walls, windows, annexes) so filtered dept stands out clearly
+          group.traverse(c => {
+            if (c.isMesh) {
+              if (!c.userData) c.userData = {};
+              if (!c.userData._deptOrigMat) {
+                c.userData._deptOrigMat = c.material;
+                c.userData._deptOrigCastShadow = c.castShadow;
+              }
+              c.material = ghostMat;
+              c.castShadow = false;
+            }
+          });
+
+          if (ring) ring.visible = false;
+          if (labelSprite) labelSprite.visible = false;
         }
 
         let warnSprite = this.warningSprites.get(bCode);
@@ -5704,17 +5862,36 @@
         }
       });
 
-      if (this.visualMode === 'bars') {
-        this.updateEnergyBars(buildingsList);
-      } else if (this.visualMode === 'flow') {
-        this.updateEnergyFlow(buildingsList);
+      // Soften landmark sprites while focusing on a department
+      if (this.landmarkSprites) {
+        this.landmarkSprites.forEach(s => {
+          if (s.material) s.material.opacity = isDeptFiltered ? 0.22 : 1.0;
+        });
       }
 
       this.needsRender = true;
     }
 
     setLabelsVisible(visible) {
-      this.labelSprites.forEach(sprite => { sprite.visible = visible; });
+      const isDeptFiltered = Boolean(
+        window.EnergyTwin &&
+        window.EnergyTwin.state &&
+        window.EnergyTwin.state.department &&
+        window.EnergyTwin.state.department !== 'ALL'
+      );
+      const activeCodes = isDeptFiltered && window.EnergyTwin.getBuildingsList
+        ? new Set(window.EnergyTwin.getBuildingsList().map(b => b.b_code))
+        : null;
+
+      this.labelSprites.forEach((sprite, bCode) => {
+        const grp = this.buildingMeshes.get(bCode);
+        const hiddenBld = grp && !grp.visible;
+        if (activeCodes && !activeCodes.has(bCode)) {
+          sprite.visible = false;
+        } else {
+          sprite.visible = visible && !hiddenBld;
+        }
+      });
       this.landmarkSprites.forEach(sprite => { sprite.visible = visible; });
       this.needsRender = true;
     }
