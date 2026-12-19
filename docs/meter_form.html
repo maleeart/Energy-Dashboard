@@ -7,6 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>บันทึกมิเตอร์ไฟฟ้า</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -177,7 +178,8 @@
       <span>ระบุสัปดาห์อื่น</span>
       <input type="file" id="csvFileInput" accept=".csv" style="display:none" onchange="handleCsvUpload(event)">
       <input type="file" id="ocrFileInput" accept="image/*" style="display:none" onchange="handleMeterOcrFile(event)">
-      <button class="help-btn" onclick="triggerCsvUpload(event)" title="อัปโหลดไฟล์ CSV (สัปดาห์ใหม่)" style="margin-left:auto">📤</button>
+      <button class="help-btn" id="btnExportUsage" onclick="exportWeeklyUsageExcel(event)" title="Export ตารางการใช้ไฟฟ้า (สัปดาห์ปัจจุบัน − สัปดาห์ก่อนหน้า)" style="margin-left:auto">📊</button>
+      <button class="help-btn" onclick="triggerCsvUpload(event)" title="อัปโหลดไฟล์ CSV (สัปดาห์ใหม่)" style="margin-left:0">📤</button>
       <button class="help-btn" onclick="openHelp(event)" title="วิธีใช้งาน" style="margin-left:0">?</button>
     </div>
     <div class="week-manual-row" id="manualRow">
@@ -1047,6 +1049,183 @@ async function handleMeterOcrFile(e) {
     showToast('❌ อ่านค่า OCR ไม่สำเร็จ: ' + (err?.message || err), 'error');
   } finally {
     if (camBtn) { camBtn.classList.remove('scanning'); camBtn.textContent = '📷'; }
+  }
+}
+
+// ── Export Weekly Electricity Usage Excel (Current − Previous Week) ──
+function _toKwh(val, unit) {
+  if (val === null || val === undefined) return null;
+  const s = String(val).replace(/,/g, '').trim();
+  if (!s) return null;
+  const n = parseFloat(s);
+  if (!isFinite(n)) return null;
+  return String(unit || 'kWh').trim().toUpperCase() === 'MWH' ? Math.round(n * 1000 * 1000) / 1000 : n;
+}
+function _guessPrevWeekId(w) {
+  const m = /^(\d{4})-W(\d{2})$/.exec(String(w || ''));
+  if (!m) return '';
+  const y = parseInt(m[1], 10), wn = parseInt(m[2], 10);
+  return wn > 1 ? `${y}-W${String(wn - 1).padStart(2, '0')}` : `${y - 1}-W52`;
+}
+function _buildClientUsageXlsx(currWeek, prevWeek, currRows, prevRows) {
+  if (typeof XLSX === 'undefined') throw new Error('ไม่สามารถโหลดไลบรารี Excel ได้');
+  const toMap = (rows) => {
+    const m = {};
+    (rows || []).forEach(r => {
+      if (r && r.meter_id) m[String(r.meter_id).trim()] = { kwh: _toKwh(r.raw_reading, r.raw_unit), note: r.note || '' };
+    });
+    return m;
+  };
+  const cm = toMap(currRows), pm = toMap(prevRows);
+  const diff = (id) => {
+    const c = cm[id]?.kwh ?? null, p = pm[id]?.kwh ?? null;
+    const u = (c !== null && p !== null) ? Math.round((c - p) * 100) / 100 : '';
+    return { p: p !== null ? p : '', c: c !== null ? c : '', u, note: cm[id]?.note || '' };
+  };
+  const wb = XLSX.utils.book_new();
+  const makeNumSheet = (name, title, list) => {
+    const aoa = [[title], ['ลำดับ', 'อาคาร', `สัปดาห์ก่อน (${prevWeek})`, `สัปดาห์ปัจจุบัน (${currWeek})`, 'หน่วยที่ใช้ (kWh)', 'หมายเหตุ']];
+    let sum = 0;
+    list.forEach((it, idx) => {
+      const d = diff(it[0]);
+      if (typeof d.u === 'number') sum += d.u;
+      aoa.push([idx + 1, it[1], d.p, d.c, d.u, d.note]);
+    });
+    aoa.push(['', 'รวม', '', '', Math.round(sum * 100) / 100, '']);
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{ wch: 7 }, { wch: 44 }, { wch: 16 }, { wch: 16 }, { wch: 15 }, { wch: 18 }];
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  };
+  const makeFloorSheet = (name, title, col1, list) => {
+    const aoa = [[title], [col1, `สัปดาห์ก่อน (${prevWeek})`, `สัปดาห์ปัจจุบัน (${currWeek})`, 'หน่วยที่ใช้ (kWh)', 'หมายเหตุ']];
+    let sum = 0;
+    list.forEach((it, idx) => {
+      const d = diff(it[0]);
+      if (idx > 0 && typeof d.u === 'number') sum += d.u;
+      aoa.push([it[1], d.p, d.c, d.u, d.note]);
+    });
+    aoa.push(['รวม (มิเตอร์ย่อย)', '', '', Math.round(sum * 100) / 100, '']);
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{ wch: 32 }, { wch: 16 }, { wch: 16 }, { wch: 15 }, { wch: 18 }];
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  };
+
+  makeNumSheet('ชธธ.', `ตารางการใช้ไฟฟ้า (${currWeek})`, [
+    ['T.0006__FL01__MDB', 'ท.0006 บริหารอะไหล่กังหันก๊าซ 1'],
+    ['T.0007__FL01__MDB', 'ท.0007 กองบริหาร'],
+    ['T.0008__FL01__MDB', 'ท.0008 บริหารอะไหล่กังหันก๊าซ 2'],
+    ['T.0009__FL01__MDB', 'ท.0009 ปฏิบัติการพิเศษ'],
+    ['T.0010__FL01__MDB', 'ท.0010 ทดสอบเครื่องกล'],
+    ['T.0011__FL01__MDB', 'ท.0011 เครื่องมือ อบค.'],
+    ['T.0012__FL01__MDB', 'ท.0012 บำรุงรักษาเครื่องมือกล'],
+    ['T.0014__FL01__MDB', 'ท.0014 ปฏิบัติการฝ่ายบำรุงรักษาไฟฟ้าและโยธา'],
+    ['T.0015__FL01__MDB', 'ท.0015 ศูนย์ปฏิบัติการทดสอบเคมี'],
+    ['T.0016__FL01__MDB', 'ท.0016 ปฏิบัติการเคมี'],
+    ['T.0017__FL01__MDB', 'ท.0017 พัฒนางานเชื่อมและทดสอบฝีมือช่างเชื่อมสากล (คงชส.)'],
+    ['T.0018__FL01__MDB', 'ท.0018 ศูนย์มาตรวิทยาและสอบเทียบเครื่องมือวัด กฟผ.'],
+    ['T.0019__FL01__Main', 'ท.0019 ธุรกิจบำรุงรักษา'],
+    ['T.0020__FL01__SCB_21', 'ท.0020 ศูนย์รับรองสมรรถนะงานเดินเครื่องและบำรุงรักษา'],
+    ['D.0017__FL01__MDB', 'ต.0017 โรงอาหาร'],
+    ['D.0019__FL01__MDB', 'ต.0019 นันทนาการพร้อมอาคารจอดรถ'],
+    ['D.0025__FL01__MDB', 'ต.0025 อาคารอเนกประสงค์'],
+    ['D.0026__FL01__MDB', 'ต.0026 อาคารประปา'],
+  ]);
+  makeFloorSheet('ท.0019', `ตารางการใช้ไฟฟ้าอาคาร ท.0019 ธุรกิจบำรุงรักษา (${currWeek})`, 'ชั้น / มิเตอร์', [
+    ['T.0019__FL01__Main', 'ท.0019 ธุรกิจบำรุงรักษา (MDB 1)'],
+    ['T.0019__FL01__EMDB_1', 'EMDB'],
+    ['T.0019__FL03__SCB_3', 'ชั้น 3 ชธธ.'],
+    ['T.0019__FL04__SCB_4', 'ชั้น 4 อบย.'],
+    ['T.0019__FL05__SCB_5', 'ชั้น 5 อคม. , อบฟ.'],
+    ['T.0019__FL06__SCB_6', 'ชั้น 6 อบฟ.'],
+    ['T.0019__FL07__SCB_7', 'ชั้น 7 อบฟ.'],
+    ['T.0019__FL08__SCB_8', 'ชั้น 8 อบค.'],
+    ['T.0019__FL09__SCB_9', 'ชั้น 9'],
+    ['T.0019__FL09__PPAC_1', 'รวมแอร์ PPAC 1'],
+    ['T.0019__FL09__PPAC_2', 'ชั้น 9 แอร์ PPAC 2'],
+    ['T.0019__FL09__PPAC_3', 'รวมแอร์ PPAC 3'],
+    ['T.0019__FL09__BP', 'BP'],
+    ['T.0019__FL09__PPL', 'PPL'],
+  ]);
+  makeFloorSheet('ท.0020', `ตารางการใช้ไฟฟ้าอาคาร ท.0020 (${currWeek})`, 'อาคาร / ชั้น', [
+    ['T.0020__FL01__SCB_21', 'ท.0020'],
+    ['T.0020__FL02__SCB_22', 'ชั้น 2'],
+    ['T.0020__FL03__SCB_23', 'ชั้น 3'],
+    ['T.0020__FL03__PPAC_3', 'รวมแอร์ PPAC 3'],
+  ]);
+  makeNumSheet('ขนส่ง', `ตารางการใช้ไฟฟ้า กลุ่มอาคารขนส่งและอื่นๆ (${currWeek})`, [
+    ['T.0026__FL01__MDB', 'ท.0026 บริหารการขนส่ง'],
+    ['T.0027__FL01__MDB', 'ท.0027 ปฏิบัติการกองขนส่ง'],
+    ['T.0028__FL01__MDB', 'ท.0028 กองซ่อมเครื่องจักรกลและยานพาหนะ 1'],
+    ['T.0029__FL01__MDB', 'ท.0029 กองซ่อมเครื่องจักรกลและยานพาหนะ 2'],
+    ['D.0031__FL01__MDB', 'ต.0031 โรงอาหาร'],
+    ['D.0033__FL01__MDB', 'ต.0033 อาคารปฏิบัติการงานเชื่อม'],
+    ['T.0022__FL01__MDB', 'ท.0022 ห้องกัมตภาพรังสี อบค.'],
+    ['T.0023__FL01__MDB', 'ท.0023 Construction Shop อบค.'],
+    ['T.0024__FL01__MDB', 'ท.0024 Work Shop ศูนย์ฝึกอบรมและทดสอบ'],
+    ['T.0025__FL01__MDB', 'ท.0025 อาคารเก็บอุปกรณ์ อสร.'],
+    ['D.0015__FL01__MDB', 'ต.0015 โรงซ่อมเครื่องกล อสร.'],
+    ['B.0001__FL01__MDB', 'บ.0001 แฟลต อบค.'],
+  ]);
+  const shopGroups = [
+    ['ต.0017 โรงอาหารเก่า', [
+      ['D.0017__FL01__ร้านค้า_1', 'ร้านจ๊ายตี๋', '9452023'],
+      ['D.0017__FL01__ร้านค้า_2', 'ก๋วยเตี๋ยวสะบัดเส้น', '9452032'],
+      ['D.0017__FL01__ร้านค้า_3', 'ร้านส้มตำเจ้านาย', '9452131'],
+      ['D.0017__FL01__ร้านค้า_4', 'ธ.กรุงไทย', '9629895'],
+      ['D.0017__FL01__ร้านค้า_5', 'Coffee Villa', '1905150148'],
+    ]],
+    ['ต.0019 นันทนาการ', [
+      ['D.0019__FL01__ร้านค้า_1', 'ครัวเทคแคร์', 'A061-6075911-GR'],
+      ['D.0019__FL01__ร้านค้า_2', 'ตี๋ใหญ่ข้าวมันไก่', 'A061-6075921-RP'],
+      ['D.0019__FL01__ร้านค้า_3', 'ก๋วยเตี๋ยวแก้วขวัญ', 'A061-6075981-BT'],
+      ['D.0019__FL01__ร้านค้า_4', 'ต้อมผลไม้สด', 'A061-6075982-WB'],
+      ['D.0019__FL01__ร้านค้า_5', 'ปั่นไปเรื่อย', 'A061-6075983-FD'],
+      ['D.0019__FL01__ร้านค้า_6', 'อาอิซะห์อาหารอิสลาม', 'A061-6075984-SE'],
+      ['D.0019__FL01__ร้านค้า_7', 'ร้านค้าสหกรณ์', 'A061-4066122-DZ'],
+    ]],
+    ['ต.0031 โรงอาหาร', [
+      ['D.0031__FL01__ร้านค้า_1', 'ร้านข้าวแกงคุณเพ็ญศรี', 'A061-9069920-LM'],
+    ]],
+  ];
+  const shopAoa = [[`สรุปการใช้กระแสไฟฟ้าร้านค้า (${currWeek})`], ['ลำดับ', 'ร้านค้า', 'เลขมิเตอร์', `สัปดาห์ก่อน (${prevWeek})`, `สัปดาห์ปัจจุบัน (${currWeek})`, 'หน่วยที่ใช้ (kWh)', 'หมายเหตุ']];
+  let grandShop = 0;
+  shopGroups.forEach(([gName, items]) => {
+    shopAoa.push([gName]);
+    let gSum = 0;
+    items.forEach((it, idx) => {
+      const d = diff(it[0]);
+      if (typeof d.u === 'number') gSum += d.u;
+      shopAoa.push([idx + 1, it[1], it[2], d.p, d.c, d.u, d.note]);
+    });
+    grandShop += gSum;
+    shopAoa.push(['รวม', '', '', '', '', Math.round(gSum * 100) / 100, '']);
+  });
+  shopAoa.push(['ยอดรวมทั้งหมด', '', '', '', '', Math.round(grandShop * 100) / 100, '']);
+  const wsShop = XLSX.utils.aoa_to_sheet(shopAoa);
+  wsShop['!cols'] = [{ wch: 7 }, { wch: 24 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 15 }, { wch: 18 }];
+  XLSX.utils.book_append_sheet(wb, wsShop, 'ร้านค้า');
+
+  XLSX.writeFile(wb, `ตารางการใช้ไฟฟ้า_${currWeek}.xlsx`);
+}
+
+async function exportWeeklyUsageExcel(e) {
+  if (e) e.stopPropagation();
+  if (!allRows || allRows.length === 0) {
+    showToast('กรุณาโหลดข้อมูลสัปดาห์ก่อน Export', 'error');
+    return;
+  }
+  const targetWeek = weekId || document.getElementById('weekInput')?.value?.trim() || getCurrentWeekId();
+  const prevWeek = _guessPrevWeekId(targetWeek);
+  const btn = document.getElementById('btnExportUsage');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+  try {
+    const prevRows = await fetchFromGitHubDirect(prevWeek).catch(() => []);
+    _buildClientUsageXlsx(targetWeek, prevWeek, allRows, prevRows);
+    showToast(`📊 Export ตารางการใช้ไฟฟ้า (${targetWeek} − ${prevWeek}) สำเร็จ`, 'success');
+  } catch (err) {
+    showToast('❌ Export ไม่สำเร็จ: ' + (err?.message || err), 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '📊'; }
   }
 }
 
